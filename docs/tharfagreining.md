@@ -33,7 +33,7 @@ Helstu niðurstöður:
 | Umsóknarform | Pages Function + Cloudflare Turnstile (ruslpóstvörn) + D1 gagnagrunnur (frítt) + tölvupóstur á stjórn |
 | Umsjón stjórnar | Lokað stjórnarsvæði varið með Cloudflare Access (frítt allt að 50 notendur) |
 | Netfang | Byrja með Cloudflare Email Routing (frítt áframsendi), síðar Google Workspace for Nonprofits þegar kennitala liggur fyrir |
-| Lén | `.is` lén hjá ISNIC (aðallén) — hugsanlega `.org` sem tilvísun |
+| Lén | `icelandbhutan.is` (aðallén), `islenskbutanska.is` og `icelandbhutan.org` sem tilvísanir |
 | Vefmælingar | Cloudflare Web Analytics (engar vafrakökur → enginn kökuborði) |
 
 **Hvað stöðvar okkur ekki:** Hægt er að hefja smíði strax á ókeypis `*.pages.dev` slóð. Kennitala, lén, netfang og bankareikningur eru aðeins nauðsynleg fyrir *opnun*, ekki smíði.
@@ -101,7 +101,7 @@ Sama uppbygging á öllum þremur málum. Slóðir eru sýndar á ensku til einf
 | 2b | ↳ **Samþykktir** | Samþykktir sem HTML-texti á hverju máli + PDF til niðurhals. Taka fram að íslenskur texti gildi. |
 | 3 | **Áherslusvið** | Ein yfirlitssíða með undirköflum: Viðskipti og fjárfestingar · Ferðaþjónusta og heilsuferðaþjónusta · Jarðhiti og endurnýjanleg orka · Menntun, rannsóknir og nýsköpun · Menning og verg þjóðarhamingja. |
 | 4 | **Ísland & Bútan** | Fróðleikur úr dossier: löndin hlið við hlið, sameiginleg einkenni, tengsl sem þegar eru til (2015 heimsókn forseta, ÍSOR/ESMAP 2024, DHI–Arctic Green 2025, GRÓ 2025), tækifæri til samstarfs. |
-| 5 | **Gerast félagi** | Aðildarflokkar, réttindi, árgjöld, ferli → **umsóknarform** (sjá kafla 7). |
+| 5 | **Gerast félagi** | Aðildarflokkar, réttindi, ferli, að stjórn ákveði árgjald og að lægra gjald sé fyrir námsmenn og búsetta erlendis (**engar fjárhæðir**) → **umsóknarform** (sjá kafla 7). |
 | 6 | **Viðburðir** | Komandi og liðnir viðburðir. Hver viðburður er eigin síða. |
 | 7 | **Fréttir** | Stuttar fréttir og tilkynningar (m.a. fundarboð aðalfundar). |
 | 8 | **Hafa samband** | Netfang, heimili (Reykjavík), samfélagsmiðlar, kennitala félags (þegar hún er komin). Einfalt fyrirspurnarform (valfrjálst – sama tækni og umsóknarformið). |
@@ -118,7 +118,7 @@ Sama uppbygging á öllum þremur málum. Slóðir eru sýndar á ensku til einf
 
 ### 5.3 Fastir hlutar á öllum síðum
 
-- **Haus:** merki, valmynd, tungumálaval (ÍS · EN · རྫོང་ཁ), „Gerast félagi“ hnappur.
+- **Haus:** merki, valmynd, tungumálaval (ÍS · EN, síðar རྫོང་ཁ), „Gerast félagi“ hnappur.
 - **Fótur:** fullt heiti á 3 málum, „Heimili: Reykjavík“, kennitala, netfang, samfélagsmiðlar, tengill á persónuverndarstefnu og samþykktir.
 
 ---
