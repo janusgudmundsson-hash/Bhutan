@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { UI, url, formatDate, type Lang } from '../i18n';
+import { events } from '../data/events';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+const c = {
+  is: { title: 'Viðburðir', lead: 'Fundir, kynningar, fyrirlestrar og menningarviðburðir á vegum félagsins.', join: 'Félagsmenn fá boð á alla viðburði.' },
+  en: { title: 'Events', lead: 'Meetings, presentations, lectures and cultural events organised by the Society.', join: 'Members are invited to all events.' },
+}[lang];
+---
+
+<Base lang={lang} route="events" title={c.title}>
+  <PageHead title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap narrow">
+      <h2>{t.upcoming}</h2>
+      {upcoming.length ? (
+        <ul class="list">{upcoming.map((e) => (
+          <li class="card ev">
+            <time datetime={e.date}><span class="d">{formatDate(e.date, lang)}</span>{e.time && <span>{e.time}</span>}</time>
+            <div>
+              <h3>{e.link ? <a href={e.link}>{e.title[lang]}</a> : e.title[lang]}</h3>
+              <p class="loc">{e.location[lang]}</p>
+              <p>{e.description[lang]}</p>
+            </div>
+          </li>
+        ))}</ul>
+      ) : (
+        <div class="notice"><p>{t.noEvents}</p><p><a href={url(lang, 'join')}>{c.join} {t.join} →</a></p></div>
+      )}
+      {past.length > 0 && (
+        <>
+          <h2 class="past-h">{t.past}</h2>
+          <ul class="list">{past.map((e) => (
+            <li class="ev past"><time datetime={e.date}>{formatDate(e.date, lang)}</time><div><h3>{e.title[lang]}</h3><p class="loc">{e.location[lang]}</p></div></li>
+          ))}</ul>
+        </>
+      )}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .ev { display: grid; gap: 0.5rem 1.5rem; }
+  @media (min-width: 640px) { .ev { grid-template-columns: 10rem 1fr; } }
+  .ev time { display: flex; flex-direction: column; font-weight: 600; color: var(--accent); }
+  .ev h3 { margin-bottom: 0.2rem; }
+  .loc { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.5rem; }
+  .past { padding-block: 0.75rem; border-bottom: 1px solid var(--line); }
+  .past time { color: var(--muted); }
+  .past-h { margin-top: 3rem; }
+  .notice p:last-child { margin-bottom: 0; }
+</style>

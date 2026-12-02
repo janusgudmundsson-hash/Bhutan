@@ -1,0 +1,168 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const c = {
+  is: {
+    title: 'Ísland & Bútan',
+    lead: 'Tvær fámennar þjóðir, meira en 8.000 kílómetra hvor frá annarri, sem eiga ótrúlega margt sameiginlegt.',
+    sideTitle: 'Hlið við hlið',
+    cols: ['', 'Ísland', 'Bútan'],
+    rows: [
+      ['Opinbert heiti', 'Ísland – „land elds og ísa“', 'Konungsríkið Bútan – Druk Yul, „land þrumudrekans“'],
+      ['Höfuðborg', 'Reykjavík', 'Thimphu'],
+      ['Íbúar', 'um 396.500 (mitt ár 2026)', 'um 790.700 (spá fyrir 2026)'],
+      ['Flatarmál', 'um 103.000 km²', 'um 38.400 km²'],
+      ['Stjórnarfar', 'Þingbundið lýðveldi', 'Lýðræðislegt þingbundið konungsríki'],
+      ['Þjóðþing', 'Alþingi, stofnað á Þingvöllum árið 930', 'Þing Bútans, fyrst kjörið 2008'],
+      ['Tungumál', 'Íslenska', 'Dzongkha (ríkismál) og fjölmörg önnur mál'],
+      ['Hæsti tindur', 'Hvannadalshnúkur, um 2.110 m', 'Gangkhar Puensum, um 7.570 m'],
+      ['Rafmagn', 'Nær 100% endurnýjanlegt: vatnsafl og jarðhiti', 'Nær allt vatnsafl; rafmagn er mikilvæg útflutningsvara'],
+      ['Friðarvísitala 2026', '1. sæti – eins og frá 2008', '16. sæti – efst ríkja í Suður-Asíu'],
+    ],
+    sharedTitle: 'Það sem tengir',
+    shared: [
+      ['Smáríki með sterka sjálfsmynd', 'Bæði lönd hafa varðveitt eigið tungumál og menningu og líta á sjálfsmyndina sem óaðskiljanlega fullveldinu.'],
+      ['Í nágrenni stórvelda', 'Bútan liggur milli Indlands og Kína; Ísland í Norður-Atlantshafi milli Evrópu og Norður-Ameríku.'],
+      ['Mótuð af náttúrunni', 'Jöklar, fjöll og ár móta bæði lönd. Á Íslandi gliðna flekar í sundur; í Bútan rekast þeir saman.'],
+      ['Sameiginleg loftslagsáskorun', 'Jöklar hopa í báðum löndum. Reynsla Íslands af jökulhlaupum og starf Bútans vegna jökullónaflóða skapa grundvöll fyrir vísindasamstarf.'],
+      ['Hrein orka', 'Ísland fær nær allt rafmagn úr vatnsafli og jarðhita; Bútan hefur byggt þróun sína á vatnsafli.'],
+      ['Framfarir umfram landsframleiðslu', 'Bútan hefur sýnt heiminum að hamingja skiptir máli; Ísland að jafnrétti skiptir máli.'],
+    ],
+    tiesTitle: 'Tengsl sem þegar eru til staðar',
+    ties: [
+      ['2015', 'Forsetaheimsókn', 'Ólafur Ragnar Grímsson, forseti Íslands, heimsækir Bútan, fundar með forsætisráðherra og opnar fund sem tengir norðurslóðir og Himalaja, „þriðja pólinn“.'],
+      ['2024', 'Jarðhitarannsóknir', 'Sérfræðingar ÍSOR vinna með ESMAP-áætlun Alþjóðabankans og Druk Holding and Investments að mati á hverasvæðum í Gasa og Gelephu.'],
+      ['2025', 'Viljayfirlýsing', 'DHI og Arctic Green Energy undirrita viljayfirlýsingu um jarðhitahitun og -kælingu, heilsulindir, þjálfun og tækniyfirfærslu.'],
+      ['2025', 'Þjálfun', 'Fyrsti nemandinn frá Bútan útskrifast úr sex mánaða jarðhitanámi GRÓ í Reykjavík.'],
+    ],
+    oppTitle: 'Tækifæri til samstarfs',
+    opp: [
+      'Endurnýjanleg orka – jarðhiti og vatnsafl',
+      'Jöklar, vatnafræði og aðlögun að loftslagsbreytingum',
+      'Vöktun og viðbúnaður vegna náttúruvár',
+      'Náttúruvernd og stjórnun verndarsvæða',
+      'Sjálfbær ferðaþjónusta og heilsuferðaþjónusta',
+      'Menningar- og menntasamstarf',
+      'Vísindi, tækni og nýsköpun',
+    ],
+    source: 'Heimildir: Hagstofa Íslands, National Statistics Bureau of Bhutan, Global Peace Index 2026 og opinberlega birtar upplýsingar um samstarf landanna. Tölur staðfestar í nóvember 2026.',
+  },
+  en: {
+    title: 'Iceland & Bhutan',
+    lead: 'Two small nations, more than 8,000 kilometres apart, with a remarkable amount in common.',
+    sideTitle: 'Side by side',
+    cols: ['', 'Iceland', 'Bhutan'],
+    rows: [
+      ['Official name', 'Iceland – “the land of fire and ice”', 'Kingdom of Bhutan – Druk Yul, “Land of the Thunder Dragon”'],
+      ['Capital', 'Reykjavík', 'Thimphu'],
+      ['Population', 'about 396,500 (mid-2026)', 'about 790,700 (2026 projection)'],
+      ['Area', 'about 103,000 km²', 'about 38,400 km²'],
+      ['Form of state', 'Parliamentary republic', 'Democratic constitutional monarchy'],
+      ['Parliament', 'The Althing, founded at Þingvellir in 930', 'Parliament of Bhutan, first elected in 2008'],
+      ['Language', 'Icelandic', 'Dzongkha (national language) and many others'],
+      ['Highest point', 'Hvannadalshnúkur, about 2,110 m', 'Gangkhar Puensum, about 7,570 m'],
+      ['Electricity', 'Virtually 100% renewable: hydro and geothermal', 'Almost entirely hydropower; a major export'],
+      ['Global Peace Index 2026', '1st – as in every edition since 2008', '16th – first in South Asia'],
+    ],
+    sharedTitle: 'What we share',
+    shared: [
+      ['Small states, strong identities', 'Both have preserved a distinctive language and culture, and regard that identity as inseparable from their sovereignty.'],
+      ['Living alongside great powers', 'Bhutan lies between India and China; Iceland in the North Atlantic between Europe and North America.'],
+      ['Shaped by nature', 'Glaciers, mountains and rivers define both landscapes. In Iceland tectonic plates are pulling apart; in Bhutan they are colliding.'],
+      ['A shared climate challenge', 'Glaciers are retreating in both countries. Iceland\'s experience of glacial floods and Bhutan\'s work on glacial lake outburst floods offer a natural basis for scientific exchange.'],
+      ['Clean energy from nature', 'Iceland draws almost all its electricity from hydropower and geothermal energy; Bhutan has built its development on hydropower.'],
+      ['Progress beyond GDP', 'Bhutan has shown the world that happiness matters; Iceland that equality matters.'],
+    ],
+    tiesTitle: 'Ties already in place',
+    ties: [
+      ['2015', 'Presidential visit', 'President Ólafur Ragnar Grímsson visits Bhutan, meets the Prime Minister and opens a meeting linking the Arctic and the Himalayan “Third Pole”.'],
+      ['2024', 'Geothermal survey', 'Experts from ÍSOR, Iceland\'s national geosurvey, work with the World Bank\'s ESMAP programme and Druk Holding and Investments to assess hot-spring sites in Gasa and Gelephu.'],
+      ['2025', 'Agreement', 'DHI and Iceland\'s Arctic Green Energy sign a memorandum of understanding on geothermal heating, cooling, wellness centres, training and technology transfer.'],
+      ['2025', 'Training', 'The first fellow from Bhutan graduates from the six-month GRÓ Geothermal Training Programme in Reykjavík.'],
+    ],
+    oppTitle: 'Opportunities for cooperation',
+    opp: [
+      'Renewable energy – geothermal and hydropower',
+      'Glaciers, hydrology and climate adaptation',
+      'Natural-hazard monitoring and preparedness',
+      'Nature conservation and protected areas',
+      'Sustainable tourism and geothermal wellness',
+      'Cultural and educational exchange',
+      'Science, technology and innovation',
+    ],
+    source: 'Sources: Statistics Iceland, National Statistics Bureau of Bhutan, Global Peace Index 2026 and publicly reported information on cooperation between the two countries. Figures verified November 2026.',
+  },
+}[lang];
+---
+
+<Base lang={lang} route="countries" title={c.title}>
+  <PageHead title={c.title} lead={c.lead} />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{c.sideTitle}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>{c.cols.map((h, i) => (i === 0 ? <td></td> : <th scope="col" class={i === 1 ? 'is' : 'bt'}>{h}</th>))}</tr></thead>
+          <tbody>
+            {c.rows.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>{c.sharedTitle}</h2>
+      <ul class="grid grid-2 grid-3 shared">
+        {c.shared.map(([h, p]) => <li class="card"><h3>{h}</h3><p>{p}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>{c.tiesTitle}</h2>
+        <ol class="timeline">
+          {c.ties.map(([y, h, p]) => <li><span class="year">{y}</span><div><h3>{h}</h3><p>{p}</p></div></li>)}
+        </ol>
+      </div>
+      <div>
+        <h2>{c.oppTitle}</h2>
+        <ol class="opp">{c.opp.map((o) => <li>{o}</li>)}</ol>
+      </div>
+    </div>
+    <div class="wrap"><p class="source">{c.source}</p></div>
+  </section>
+</Base>
+
+<style>
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; min-width: 36rem; font-size: 0.97rem; }
+  th, td { text-align: left; padding: 0.8rem 1rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-family: var(--font-serif); font-size: 1.15rem; }
+  thead th.is { border-bottom: 3px solid var(--blue); }
+  thead th.bt { border-bottom: 3px solid var(--saffron); }
+  tbody th { color: var(--muted); font-weight: 500; width: 22%; }
+  .shared { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .shared p { color: var(--muted); margin: 0; }
+  .two { display: grid; gap: 3rem; }
+  @media (min-width: 960px) { .two { grid-template-columns: 1.3fr 1fr; } }
+  .timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+  .timeline li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.75rem; padding: 0 0 1.5rem 1rem; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -7px; top: 0.4rem; width: 12px; height: 12px; border-radius: 50%; background: var(--saffron); border: 2px solid var(--bg); }
+  .year { font-family: var(--font-serif); font-weight: 600; font-size: 1.15rem; color: var(--accent); }
+  .timeline h3 { margin-bottom: 0.3rem; }
+  .timeline p { color: var(--muted); margin: 0; }
+  .opp { padding-left: 1.4rem; }
+  .opp li { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+  .source { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+</style>

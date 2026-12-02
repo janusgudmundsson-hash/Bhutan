@@ -1,0 +1,5 @@
+# Afrita í .dev.vars fyrir staðbundna prófun (npm run preview)
+# Prófunarlykill Turnstile (alltaf samþykkt) – krefst netaðgangs:
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Án netaðgangs má nota: TURNSTILE_SECRET=dev-skip  (virkar aðeins á localhost)
+ADMIN_DEV_BYPASS=true

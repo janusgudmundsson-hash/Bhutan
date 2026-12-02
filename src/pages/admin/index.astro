@@ -1,0 +1,292 @@
+---
+// Stjórnarsvæði. Aðgangur er varinn með Cloudflare Access (aðeins netföng stjórnarmanna).
+import '../../styles/global.css';
+import Logo from '../../components/Logo.astro';
+---
+
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Stjórnarsvæði · Board area</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div class="flagbar" aria-hidden="true"></div>
+    <header class="top">
+      <div class="wrap top-inner">
+        <a href="/is/" class="brand"><Logo size={34} /> <strong>Stjórnarsvæði</strong> <span class="muted">· Board area</span></a>
+        <span id="me" class="muted"></span>
+      </div>
+    </header>
+
+    <main class="wrap main">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="applications">Umsóknir <span class="muted">· Applications</span> <span class="badge" id="count-new"></span></button>
+        <button role="tab" aria-selected="false" data-tab="messages">Fyrirspurnir <span class="muted">· Messages</span> <span class="badge" id="count-msg"></span></button>
+      </div>
+
+      <section id="tab-applications">
+        <div class="toolbar">
+          <label>Staða · Status
+            <select id="filter">
+              <option value="new">Nýjar · New</option>
+              <option value="approved">Samþykktar, ógreitt · Approved, unpaid</option>
+              <option value="paid">Greitt · Paid</option>
+              <option value="members">Allir félagar · All members</option>
+              <option value="rejected">Synjað · Rejected</option>
+              <option value="resigned">Úrsögn · Resigned</option>
+              <option value="all">Allt · All</option>
+            </select>
+          </label>
+          <input id="search" type="search" placeholder="Leita · Search" />
+          <span class="spacer"></span>
+          <a class="btn btn-ghost btn-sm" href="/api/admin/applications.csv">Sækja allt (CSV)</a>
+          <a class="btn btn-ghost btn-sm" href="/api/admin/applications.csv?status=paid">Félagaskrá – greitt (CSV)</a>
+        </div>
+        <p id="app-empty" class="muted" hidden>Engar umsóknir í þessum flokki. · Nothing here.</p>
+        <ul id="app-list" class="list"></ul>
+      </section>
+
+      <section id="tab-messages" hidden>
+        <div class="toolbar">
+          <label class="check"><input type="checkbox" id="show-handled" /> Sýna afgreiddar · Show handled</label>
+        </div>
+        <p id="msg-empty" class="muted" hidden>Engar fyrirspurnir. · No messages.</p>
+        <ul id="msg-list" class="list"></ul>
+      </section>
+
+      <p id="error" class="error" hidden></p>
+    </main>
+
+    <template id="app-tpl">
+      <li class="item card">
+        <div class="item-head">
+          <div>
+            <strong class="title"></strong>
+            <div class="meta muted"></div>
+          </div>
+          <span class="status"></span>
+        </div>
+        <details>
+          <summary>Sjá umsókn · View application</summary>
+          <dl class="data"></dl>
+        </details>
+        <label class="note-label">Athugasemd stjórnar · Board note
+          <textarea class="note" rows="2"></textarea>
+        </label>
+        <div class="actions">
+          <button data-status="approved" class="btn btn-primary btn-sm">Samþykkja · Approve</button>
+          <button data-status="paid" class="btn btn-accent btn-sm">Greitt · Paid</button>
+          <button data-status="rejected" class="btn btn-ghost btn-sm">Synja · Reject</button>
+          <button data-status="resigned" class="btn btn-ghost btn-sm">Úrsögn · Resigned</button>
+          <button data-save class="btn btn-ghost btn-sm">Vista athugasemd · Save note</button>
+          <a class="btn btn-ghost btn-sm mail">Senda póst · Email</a>
+          <button data-delete class="btn btn-ghost btn-sm danger">Eyða · Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="msg-tpl">
+      <li class="item card">
+        <div class="item-head">
+          <div>
+            <strong class="title"></strong>
+            <div class="meta muted"></div>
+          </div>
+          <span class="status"></span>
+        </div>
+        <p class="body"></p>
+        <div class="actions">
+          <a class="btn btn-primary btn-sm reply">Svara · Reply</a>
+          <button data-handled class="btn btn-ghost btn-sm"></button>
+          <button data-delete class="btn btn-ghost btn-sm danger">Eyða · Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script>
+      type App = {
+        id: number; created_at: string; status: string; type: string; name: string; email: string;
+        org_name: string | null; country: string; board_note: string | null; decided_by: string | null;
+        data: Record<string, unknown>;
+      };
+      type Msg = { id: number; created_at: string; name: string; email: string; subject: string | null; message: string; handled: number; handled_by: string | null };
+
+      const STATUS: Record<string, string> = {
+        new: 'Ný · New', approved: 'Samþykkt · Approved', paid: 'Greitt · Paid', rejected: 'Synjað · Rejected', resigned: 'Úrsögn · Resigned',
+      };
+      const LABELS: Record<string, string> = {
+        name: 'Nafn', email: 'Netfang', phone: 'Sími', country: 'Land', address: 'Heimilisfang', kennitala: 'Kennitala',
+        student: 'Námsmaður', school: 'Skóli', interests: 'Áhugasvið', connection: 'Tengsl', heard_from: 'Heyrði af félaginu',
+        newsletter: 'Fréttabréf', agree_bylaws: 'Samþ. samþykktir', agree_privacy: 'Samþ. persónuvernd',
+        org_name: 'Fyrirtæki', org_reg_no: 'Kt./skráningarnr.', org_website: 'Vefsíða', org_field: 'Starfssvið',
+        contact_title: 'Starfsheiti tengiliðar', rep1_name: 'Fulltrúi 1', rep1_email: 'Netfang fulltrúa 1', rep1_title: 'Starfsheiti fulltrúa 1',
+        rep2_name: 'Fulltrúi 2', rep2_email: 'Netfang fulltrúa 2', rep2_title: 'Starfsheiti fulltrúa 2', in_kind: 'Framlag í stað gjalds', org_terms: 'Samþ. skilmála um merki',
+      };
+
+      const $ = <T extends HTMLElement>(s: string, r: ParentNode = document) => r.querySelector(s) as T;
+      let apps: App[] = [];
+      let msgs: Msg[] = [];
+
+      function showError(e: unknown) {
+        const el = $('#error');
+        el.hidden = false;
+        el.textContent = `Villa · Error: ${e instanceof Error ? e.message : String(e)}`;
+      }
+
+      async function api(path: string, init?: RequestInit) {
+        const res = await fetch(`/api/admin/${path}`, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) } });
+        if (res.status === 401) throw new Error('Ekki innskráð(ur) · Not signed in');
+        if (!res.ok) throw new Error(`${res.status}`);
+        return res.json();
+      }
+
+      const fmt = (iso: string) => new Date(iso).toLocaleString('is-IS', { dateStyle: 'medium', timeStyle: 'short' });
+      const val = (v: unknown) => (Array.isArray(v) ? v.join(', ') : typeof v === 'boolean' ? (v ? 'Já' : 'Nei') : String(v ?? ''));
+
+      function renderApps() {
+        const filter = $<HTMLSelectElement>('#filter').value;
+        const q = $<HTMLInputElement>('#search').value.trim().toLowerCase();
+        const list = $('#app-list');
+        list.replaceChildren();
+        const shown = apps.filter((a) => {
+          const okStatus = filter === 'all' ? true : filter === 'members' ? a.status === 'approved' || a.status === 'paid' : a.status === filter;
+          const hay = `${a.name} ${a.email} ${a.org_name ?? ''} ${a.country}`.toLowerCase();
+          return okStatus && (!q || hay.includes(q));
+        });
+        $('#app-empty').hidden = shown.length > 0;
+        $('#count-new').textContent = String(apps.filter((a) => a.status === 'new').length || '');
+        for (const a of shown) {
+          const node = ($<HTMLTemplateElement>('#app-tpl').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+          $('.title', node).textContent = a.type === 'organization' ? `${a.org_name} – ${a.name}` : a.name;
+          const d = a.data;
+          const tags = [a.type === 'organization' ? 'Aðildarfyrirtæki' : 'Einstaklingur', a.country, d.student ? 'Námsmaður' : '', a.email].filter(Boolean);
+          $('.meta', node).textContent = `${fmt(a.created_at)} · ${tags.join(' · ')}`;
+          const st = $('.status', node);
+          st.textContent = STATUS[a.status] || a.status;
+          st.dataset.s = a.status;
+          const dl = $('.data', node);
+          for (const [k, v] of Object.entries(d)) {
+            if (v === '' || v === false || (Array.isArray(v) && !v.length)) continue;
+            const dt = document.createElement('dt'); dt.textContent = LABELS[k] || k;
+            const dd = document.createElement('dd'); dd.textContent = val(v);
+            dl.append(dt, dd);
+          }
+          if (a.decided_by) {
+            const dt = document.createElement('dt'); dt.textContent = 'Síðast breytt af';
+            const dd = document.createElement('dd'); dd.textContent = a.decided_by;
+            dl.append(dt, dd);
+          }
+          const note = $<HTMLTextAreaElement>('.note', node);
+          note.value = a.board_note || '';
+          ($<HTMLAnchorElement>('.mail', node)).href = `mailto:${encodeURIComponent(a.email)}`;
+          node.querySelectorAll<HTMLButtonElement>('[data-status]').forEach((b) => {
+            if (b.dataset.status === a.status) b.disabled = true;
+            b.addEventListener('click', () => update(a.id, { status: b.dataset.status, board_note: note.value }));
+          });
+          $('[data-save]', node).addEventListener('click', () => update(a.id, { board_note: note.value }));
+          $('[data-delete]', node).addEventListener('click', async () => {
+            if (!confirm(`Eyða umsókn frá ${a.name} varanlega? · Permanently delete?`)) return;
+            try { await api(`applications/${a.id}`, { method: 'DELETE' }); await loadApps(); } catch (e) { showError(e); }
+          });
+          list.append(node);
+        }
+      }
+
+      async function update(id: number, body: object) {
+        try { await api(`applications/${id}`, { method: 'POST', body: JSON.stringify(body) }); await loadApps(); } catch (e) { showError(e); }
+      }
+
+      function renderMsgs() {
+        const showHandled = $<HTMLInputElement>('#show-handled').checked;
+        const list = $('#msg-list');
+        list.replaceChildren();
+        const shown = msgs.filter((m) => showHandled || !m.handled);
+        $('#msg-empty').hidden = shown.length > 0;
+        $('#count-msg').textContent = String(msgs.filter((m) => !m.handled).length || '');
+        for (const m of shown) {
+          const node = ($<HTMLTemplateElement>('#msg-tpl').content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+          $('.title', node).textContent = m.subject || '(ekkert efni)';
+          $('.meta', node).textContent = `${fmt(m.created_at)} · ${m.name} · ${m.email}`;
+          $('.status', node).textContent = m.handled ? `Afgreitt · Handled${m.handled_by ? ` (${m.handled_by})` : ''}` : 'Ný · New';
+          $('.status', node).dataset.s = m.handled ? 'paid' : 'new';
+          $('.body', node).textContent = m.message;
+          ($<HTMLAnchorElement>('.reply', node)).href = `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || ''))}`;
+          const hb = $<HTMLButtonElement>('[data-handled]', node);
+          hb.textContent = m.handled ? 'Merkja óafgreitt · Mark unhandled' : 'Merkja afgreitt · Mark handled';
+          hb.addEventListener('click', async () => {
+            try { await api(`messages/${m.id}`, { method: 'POST', body: JSON.stringify({ handled: !m.handled }) }); await loadMsgs(); } catch (e) { showError(e); }
+          });
+          $('[data-delete]', node).addEventListener('click', async () => {
+            if (!confirm('Eyða fyrirspurn varanlega? · Permanently delete?')) return;
+            try { await api(`messages/${m.id}`, { method: 'DELETE' }); await loadMsgs(); } catch (e) { showError(e); }
+          });
+          list.append(node);
+        }
+      }
+
+      async function loadApps() { apps = (await api('applications')).items; renderApps(); }
+      async function loadMsgs() { msgs = (await api('messages')).items; renderMsgs(); }
+
+      document.querySelectorAll<HTMLButtonElement>('[role=tab]').forEach((tab) =>
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('[role=tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          $('#tab-applications').hidden = tab.dataset.tab !== 'applications';
+          $('#tab-messages').hidden = tab.dataset.tab !== 'messages';
+        }),
+      );
+      $('#filter').addEventListener('change', renderApps);
+      $('#search').addEventListener('input', renderApps);
+      $('#show-handled').addEventListener('change', renderMsgs);
+
+      (async () => {
+        try {
+          const me = await api('me');
+          $('#me').textContent = me.email;
+          await Promise.all([loadApps(), loadMsgs()]);
+        } catch (e) { showError(e); }
+      })();
+    </script>
+
+    <style>
+      .top { border-bottom: 1px solid var(--line); background: var(--surface); }
+      .top-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4rem; gap: 1rem; flex-wrap: wrap; }
+      .brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; color: var(--ink); }
+      .muted { color: var(--muted); font-weight: 400; }
+      .main { padding-block: 2rem 4rem; }
+      .tabs { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--line); margin-bottom: 1.5rem; flex-wrap: wrap; }
+      .tabs button { font: inherit; background: none; border: 0; padding: 0.75rem 1rem; cursor: pointer; border-bottom: 3px solid transparent; color: var(--ink); }
+      .tabs button[aria-selected='true'] { border-color: var(--saffron); font-weight: 600; }
+      .badge:not(:empty) { background: var(--accent); color: #fff; border-radius: 999px; padding: 0 0.5rem; font-size: 0.8rem; margin-left: 0.25rem; }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-bottom: 1.25rem; }
+      .toolbar label { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9rem; }
+      .toolbar select, .toolbar input[type='search'] { font: inherit; padding: 0.45rem 0.7rem; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+      .spacer { flex: 1; }
+      .list { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+      .item { padding: 1.25rem; }
+      .item-head { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; }
+      .meta { font-size: 0.88rem; margin-top: 0.2rem; overflow-wrap: anywhere; }
+      .status { font-size: 0.8rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 999px; white-space: nowrap; background: var(--surface-2); }
+      .status[data-s='new'] { background: #fff4d6; color: #7a4b00; }
+      .status[data-s='approved'] { background: #dbeafe; color: #1e3a8a; }
+      .status[data-s='paid'] { background: var(--ok-bg); color: var(--ok); }
+      .status[data-s='rejected'], .status[data-s='resigned'] { background: var(--err-bg); color: var(--err); }
+      details { margin: 0.75rem 0; }
+      summary { cursor: pointer; color: var(--blue-ink); font-size: 0.92rem; }
+      .data { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0.75rem 0 0; font-size: 0.92rem; }
+      .data dt { color: var(--muted); }
+      .data dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .note-label { display: grid; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+      .note { font: inherit; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem; background: var(--bg); color: var(--ink); }
+      .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .actions button:disabled { opacity: 0.4; cursor: default; transform: none; }
+      .danger { color: var(--err); }
+      .body { white-space: pre-wrap; margin: 0.75rem 0 0; }
+      .error { background: var(--err-bg); color: var(--err); padding: 1rem; border-radius: 10px; margin-top: 1rem; }
+      .check { display: flex; gap: 0.5rem; align-items: center; }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Turnstile from '../components/Turnstile.astro';
+import '../styles/forms.css';
+import { SITE, UI, url, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const f = t.form;
+const c = {
+  is: {
+    title: 'Hafa samband',
+    lead: 'Hefur þú spurningu, hugmynd að samstarfi eða viltu koma á framfæri ábendingu? Sendu okkur línu.',
+    formTitle: 'Senda fyrirspurn',
+    name: 'Nafn', email: 'Netfang', subject: 'Efni', message: 'Skilaboð',
+    agree: 'Ég samþykki að félagið vinni upplýsingarnar til að svara fyrirspurninni, sbr.', privacyLink: 'persónuverndarstefnu',
+    ok: 'Takk fyrir! Skilaboðin hafa borist og við svörum eins fljótt og auðið er.',
+    infoTitle: 'Upplýsingar',
+    emailL: 'Netfang', seatL: 'Heimili', ktL: 'Kennitala',
+    joinQ: 'Viltu gerast félagi?', joinA: 'Sæktu um aðild hér',
+  },
+  en: {
+    title: 'Contact',
+    lead: 'Do you have a question, an idea for cooperation or a suggestion? Send us a message.',
+    formTitle: 'Send a message',
+    name: 'Name', email: 'Email', subject: 'Subject', message: 'Message',
+    agree: 'I agree that the Society may process this information in order to reply, as described in its', privacyLink: 'privacy policy',
+    ok: 'Thank you! Your message has been received and we will reply as soon as possible.',
+    infoTitle: 'Details',
+    emailL: 'Email', seatL: 'Registered seat', ktL: 'Reg. no.',
+    joinQ: 'Want to become a member?', joinA: 'Apply here',
+  },
+}[lang];
+const msgs = JSON.stringify({ ok: c.ok, error: f.errorGeneric, captcha: f.errorCaptcha, fields: f.errorFields, sending: f.sending });
+---
+
+<Base lang={lang} route="contact" title={c.title}>
+  <PageHead title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap layout">
+      <div>
+        <h2>{c.formTitle}</h2>
+        <div class="form-status" data-form-status hidden tabindex="-1" role="status" aria-live="polite"></div>
+        <form class="form" method="post" action="/api/contact" data-ajax data-msgs={msgs}>
+          <input type="hidden" name="lang" value={lang} />
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website_hp" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="fields two">
+            <div class="field"><label for="k-name">{c.name}<span class="req">({f.required})</span></label><input id="k-name" name="name" type="text" required autocomplete="name" maxlength="200" /></div>
+            <div class="field"><label for="k-email">{c.email}<span class="req">({f.required})</span></label><input id="k-email" name="email" type="email" required autocomplete="email" maxlength="200" /></div>
+            <div class="field span-2"><label for="k-subject">{c.subject}<span class="opt">({f.optional})</span></label><input id="k-subject" name="subject" type="text" maxlength="200" /></div>
+            <div class="field span-2"><label for="k-msg">{c.message}<span class="req">({f.required})</span></label><textarea id="k-msg" name="message" required maxlength="5000" rows="6"></textarea></div>
+            <div class="field span-2"><label class="check"><input type="checkbox" name="agree_privacy" value="yes" required /> <span>{c.agree} <a href={url(lang, 'privacy')} target="_blank">{c.privacyLink}</a>.</span></label></div>
+          </div>
+          <div class="submit-row">
+            <Turnstile lang={lang} />
+            <button class="btn btn-primary" type="submit">{f.submit}</button>
+          </div>
+        </form>
+      </div>
+      <aside class="card">
+        <h2>{c.infoTitle}</h2>
+        <dl>
+          <dt>{c.emailL}</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          <dt>{c.seatL}</dt><dd>{SITE.seat[lang]}</dd>
+          {SITE.kennitala && <><dt>{c.ktL}</dt><dd>{SITE.kennitala}</dd></>}
+        </dl>
+        <p class="join"><strong>{c.joinQ}</strong><br /><a href={url(lang, 'join')}>{c.joinA} →</a></p>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import '../scripts/forms';
+</script>
+
+<style>
+  .layout { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .layout { grid-template-columns: 1fr 20rem; align-items: start; } }
+  .form-status { margin-bottom: 1.5rem; }
+  aside h2 { font-size: 1.3rem; }
+  dl { margin: 0; }
+  dt { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
+  dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+  .join { margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+</style>

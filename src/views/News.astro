@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { UI, url, formatDate, type Lang } from '../i18n';
+import { news } from '../data/news';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const c = {
+  is: { title: 'Fréttir', lead: 'Fréttir og tilkynningar frá félaginu.' },
+  en: { title: 'News', lead: 'News and announcements from the Society.' },
+}[lang];
+---
+
+<Base lang={lang} route="news" title={c.title}>
+  <PageHead title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap narrow">
+      <ul class="list">
+        {items.map((n) => (
+          <li>
+            <time datetime={n.date}>{formatDate(n.date, lang)}</time>
+            <h2><a href={url(lang, 'news', n.slug)}>{n.title[lang]}</a></h2>
+            <p>{n.summary[lang]}</p>
+            <a href={url(lang, 'news', n.slug)} aria-hidden="true" tabindex="-1">{t.readMore} →</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .list li:first-child { padding-top: 0; }
+  time { color: var(--muted); font-size: 0.9rem; }
+  h2 { font-size: 1.5rem; margin: 0.3rem 0 0.5rem; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { color: var(--accent); }
+  p { color: var(--muted); }
+</style>

@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { UI, url, type Lang } from '../i18n';
+import { focusAreas } from '../data/focus';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const c = {
+  is: {
+    title: 'Áherslusvið',
+    lead: 'Samkvæmt samþykktum leggur félagið sérstaka áherslu á viðskipti og menntun og starfar á sex meginsviðum.',
+    cta: 'Hefur þú hugmynd að samstarfi eða verkefni? Hafðu samband við stjórn.',
+  },
+  en: {
+    title: 'Focus areas',
+    lead: 'Under its Articles of Association, the Society places particular emphasis on trade and education, and works in six main areas.',
+    cta: 'Do you have an idea for cooperation or a project? Get in touch with the board.',
+  },
+}[lang];
+---
+
+<Base lang={lang} route="focus" title={c.title}>
+  <PageHead title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap">
+      <div class="areas">
+        {focusAreas.map((f) => (
+          <section id={f.id} class="area">
+            <span class="icon"><Icon d={f.icon} size={28} /></span>
+            <div>
+              <h2>{f.title[lang]}</h2>
+              {f.body[lang].map((p) => <p>{p}</p>)}
+            </div>
+          </section>
+        ))}
+      </div>
+      <p class="notice">{c.cta} <a href={url(lang, 'contact')}>{t.nav.contact} →</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .areas { display: grid; gap: 0; max-width: 52rem; }
+  .area { display: grid; grid-template-columns: 3.5rem 1fr; gap: 1.25rem; padding-block: 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+  .area:first-child { padding-top: 0; }
+  .area p { color: var(--muted); }
+  .icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 14px; background: color-mix(in srgb, var(--saffron) 22%, transparent); color: var(--accent); }
+  .notice { max-width: 52rem; margin-top: 2.5rem; }
+</style>

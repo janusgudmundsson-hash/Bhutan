@@ -17,6 +17,9 @@ Drög 2 · 2. desember 2026 (uppfært með ákvörðunum formanns)
 | 6 | Samþykktir | **Birtar á vefnum** á íslensku og ensku. |
 | 7 | Netfang | Stofnað þegar lén er komið (`info@icelandbhutan.is` o.fl.). |
 | 8 | Merki | Ekki til – **verður hannað** (sjá kafla 11.1). |
+| 9 | Fyrirspurnarform | **Já** – á „Hafa samband“, vistað á stjórnarsvæði. |
+| 10 | Efnisumsjón | Stjórnarmenn fá **ekki GitHub-aðgang** strax. Efni (fréttir, viðburðir, stjórn) er uppfært í gegnum formann. Stjórnarsvæði umsókna notar Cloudflare Access og krefst ekki GitHub. |
+| 11 | Samfélagsmiðlar | **Facebook og LinkedIn** – tenglar settir inn þegar síður eru stofnaðar. |
 
 ---
 
@@ -367,14 +370,10 @@ Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `in
 
 ## 14. Opnar spurningar
 
-Svarað (sjá kafla 0): tungumál við opnun, lén, birting gjalda, greiðslumáti, aðgangur, birting samþykkta, merki.
+Öllum spurningum úr fyrri drögum hefur verið svarað (sjá kafla 0). Eftir stendur að afla:
 
-Eftir standa:
-
-1. **Fyrirspurnarform** á „Hafa samband“ eða bara netfang? (Tillaga: bara netfang í byrjun.)
-2. **GitHub-aðgangur:** hafa allir stjórnarmenn GitHub-aðgang, eða á að setja upp einfalt efnisumsjónarviðmót strax? (Allir stjórnarmenn þurfa aðgang.)
-3. **Myndir og æviágrip** stjórnarmanna og **verkaskipting stjórnar** – hver gerir hvað?
-4. **Samfélagsmiðlar** – hvaða miðlar og á hvaða heiti?
+- mynda og æviágripa stjórnarmanna og verkaskiptingar stjórnar,
+- slóða á Facebook- og LinkedIn-síður þegar þær hafa verið stofnaðar.
 
 ---
 

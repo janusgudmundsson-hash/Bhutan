@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { UI, url, type Lang } from '../i18n';
+import { board } from '../data/board';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const c = {
+  is: {
+    title: 'Stjórn',
+    lead: 'Stjórn félagsins er kjörin á aðalfundi til eins árs í senn. Samkvæmt samþykktum er leitast við að í stjórn sitji bæði íslenskir og bútanskir ríkisborgarar.',
+    bioPending: 'Æviágrip væntanlegt.',
+    term: 'Fyrsta stjórn var kjörin á stofnfundi 25. nóvember 2026.',
+    country: { IS: 'Ísland', BT: 'Bútan' },
+    contact: 'Hafa samband við stjórn',
+  },
+  en: {
+    title: 'Board',
+    lead: 'The board is elected at the Annual General Meeting for a term of one year. Under the Articles of Association, the board seeks to include both Icelandic and Bhutanese citizens.',
+    bioPending: 'Biography coming soon.',
+    term: 'The first board was elected at the founding meeting on 25 November 2026.',
+    country: { IS: 'Iceland', BT: 'Bhutan' },
+    contact: 'Contact the board',
+  },
+}[lang];
+const initials = (n: string) => {
+  const w = n.split(' ').filter(Boolean);
+  return (w[0][0] + w[w.length - 1][0]).toUpperCase();
+};
+---
+
+<Base lang={lang} route="board" title={c.title}>
+  <PageHead eyebrow={t.nav.about} title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap">
+      <ul class="board">
+        {
+          board.map((m) => (
+            <li class="card member">
+              {m.photo ? (
+                <img class="photo" src={m.photo} alt={m.name} width="160" height="160" loading="lazy" />
+              ) : (
+                <div class={`photo placeholder ${m.country === 'BT' ? 'bt' : 'is'}`} aria-hidden="true">{initials(m.name)}</div>
+              )}
+              <div>
+                <h2>{m.name}</h2>
+                <p class="role">{m.role[lang]} <span class="tag">{c.country[m.country]}</span></p>
+                <p class="bio">{m.bio ? m.bio[lang] : <em>{c.bioPending}</em>}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="term">{c.term} <a href={url(lang, 'contact')}>{c.contact} →</a></p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .board { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 760px) { .board { grid-template-columns: repeat(2, 1fr); } }
+  .member { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: start; }
+  @media (min-width: 1000px) { .member { grid-template-columns: 8rem 1fr; } }
+  .photo { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+  .placeholder {
+    display: grid; place-items: center; font-family: var(--font-serif); font-size: 1.8rem; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, #0b3d78, #2c5d97);
+  }
+  .placeholder.bt { background: linear-gradient(135deg, #f6b41a, #e5531a); color: #1b1407; }
+  .member h2 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+  .role { color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .bio { color: var(--muted); margin: 0; }
+  .term { margin-top: 2rem; color: var(--muted); }
+</style>

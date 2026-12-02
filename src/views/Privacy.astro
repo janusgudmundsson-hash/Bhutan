@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const updated = { is: '2. desember 2026', en: '2 December 2026' }[lang];
+const ctrl = `${SITE.name.is}${SITE.kennitala ? `, kt. ${SITE.kennitala}` : ''}, ${SITE.seat.is}`;
+---
+
+<Base lang={lang} route="privacy" title={lang === 'is' ? 'Persónuverndarstefna' : 'Privacy policy'}>
+  {lang === 'is' ? (
+    <>
+      <PageHead title="Persónuverndarstefna" lead={`Síðast uppfært ${updated}.`} />
+      <div class="section"><article class="wrap prose">
+        <h2>Ábyrgðaraðili</h2>
+        <p>Ábyrgðaraðili vinnslu persónuupplýsinga er {ctrl}. Fyrirspurnir um persónuvernd má senda á <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <h2>Hvaða upplýsingum er safnað?</h2>
+        <ul>
+          <li><strong>Umsókn um aðild:</strong> nafn, netfang, búsetuland og eftir atvikum símanúmer, heimilisfang, kennitala, upplýsingar um nám, áhugasvið og annað sem umsækjandi kýs að gefa upp. Fyrir aðildarfyrirtæki einnig heiti, skráningarnúmer, heimilisfang og starfssvið, ásamt nafni, netfangi og starfsheiti tengiliðar og fulltrúa.</li>
+          <li><strong>Fyrirspurnir:</strong> nafn, netfang og efni skilaboða.</li>
+        </ul>
+        <h2>Í hvaða tilgangi?</h2>
+        <ul>
+          <li>Til að afgreiða umsóknir um aðild og halda félagaskrá, sbr. 5. gr. samþykkta félagsins.</li>
+          <li>Til að boða til aðalfundar og annarra félagsfunda og innheimta félagsgjöld.</li>
+          <li>Til að svara fyrirspurnum.</li>
+          <li>Til að senda fréttabréf og tilkynningar um viðburði – aðeins ef þú hefur sérstaklega samþykkt það. Þú getur afturkallað samþykkið hvenær sem er.</li>
+        </ul>
+        <p>Vinnslan byggir á samningi (aðild að félaginu), lögmætum hagsmunum félagsins af því að svara fyrirspurnum og, hvað fréttabréf varðar, á samþykki.</p>
+        <h2>Hverjir hafa aðgang?</h2>
+        <p>Aðeins stjórn félagsins. Upplýsingar eru ekki seldar eða afhentar þriðja aðila. Vefurinn er hýstur hjá Cloudflare, sem vinnur gögn fyrir hönd félagsins sem vinnsluaðili. Upplýsingar kunna að vera vistaðar utan Evrópska efnahagssvæðisins á grundvelli viðeigandi verndarráðstafana.</p>
+        <h2>Hversu lengi?</h2>
+        <p>Upplýsingar um félagsmenn eru varðveittar á meðan aðild varir. Þeim er eytt eigi síðar en 12 mánuðum eftir úrsögn eða synjun umsóknar, nema lög krefjist annars (t.d. bókhaldsgögn). Fyrirspurnum er eytt þegar þeim hefur verið svarað og ekki er lengur þörf á þeim, að hámarki eftir 12 mánuði.</p>
+        <h2>Vafrakökur og vefmælingar</h2>
+        <p>Vefurinn notar ekki vafrakökur til rakningar. Ef notaðar eru vefmælingar eru þær án vafrakaka og án persónugreinanlegra upplýsinga. Ruslpóstvörn (Cloudflare Turnstile) á formum metur hvort notandi sé manneskja án þess að safna upplýsingum í markaðsskyni.</p>
+        <h2>Réttindi þín</h2>
+        <p>Þú átt rétt á að fá aðgang að upplýsingum um þig, fá þær leiðréttar eða þeim eytt, andmæla vinnslu og fá þær afhentar. Hafðu samband á <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Þú getur einnig kvartað til Persónuverndar (personuvernd.is).</p>
+      </article></div>
+    </>
+  ) : (
+    <>
+      <PageHead title="Privacy policy" lead={`Last updated ${updated}.`} />
+      <div class="section"><article class="wrap prose">
+        <h2>Controller</h2>
+        <p>The controller of personal data is {ctrl}. Questions about privacy can be sent to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Membership applications:</strong> name, email, country of residence and, where provided, phone number, address, Icelandic ID number, student status, interests and anything else the applicant chooses to share. For member companies also name, registration number, address and field of activity, and the name, email and job title of the contact person and representatives.</li>
+          <li><strong>Enquiries:</strong> name, email and the content of the message.</li>
+        </ul>
+        <h2>Why</h2>
+        <ul>
+          <li>To process membership applications and keep a register of members, as required by Article 5 of the Articles of Association.</li>
+          <li>To give notice of the Annual General Meeting and other meetings, and to collect membership fees.</li>
+          <li>To reply to enquiries.</li>
+          <li>To send newsletters and event announcements – only if you have specifically agreed. You may withdraw consent at any time.</li>
+        </ul>
+        <p>Processing is based on contract (membership of the Society), the Society's legitimate interest in replying to enquiries and, for newsletters, consent.</p>
+        <h2>Who has access</h2>
+        <p>Only the board of the Society. Data is never sold or passed to third parties. The website is hosted by Cloudflare, which processes data on the Society's behalf as a processor. Data may be stored outside the European Economic Area subject to appropriate safeguards.</p>
+        <h2>How long</h2>
+        <p>Member data is kept for as long as the membership lasts and deleted no later than 12 months after resignation or rejection of an application, unless the law requires otherwise (e.g. accounting records). Enquiries are deleted once answered and no longer needed, at the latest after 12 months.</p>
+        <h2>Cookies and analytics</h2>
+        <p>The website does not use tracking cookies. Any analytics used are cookie-free and do not identify individuals. Spam protection on forms (Cloudflare Turnstile) checks whether a visitor is human without collecting data for marketing.</p>
+        <h2>Your rights</h2>
+        <p>You have the right to access, rectify or erase your data, to object to processing and to data portability. Contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. You may also lodge a complaint with the Icelandic Data Protection Authority (Persónuvernd, personuvernd.is).</p>
+      </article></div>
+    </>
+  )}
+</Base>

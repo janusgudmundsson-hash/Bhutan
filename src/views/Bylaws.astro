@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { UI, type Lang } from '../i18n';
+import bylaws from '../data/bylaws.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const chapters = bylaws[lang];
+const c = {
+  is: {
+    title: 'Samþykktir',
+    lead: 'Samþykktir Íslensk-bútanska félagsins, samþykktar á stofnfundi 25. nóvember 2026.',
+    toc: 'Efnisyfirlit',
+    chapter: (n: string) => `${n}. kafli`,
+    art: (n: string) => (n.endsWith('a') ? `${n.slice(0, -1)}. gr. a` : `${n}. gr.`),
+    note: 'Samþykktirnar eru birtar á íslensku og í enskri þýðingu. Ef misræmi er á milli gildir íslenski textinn.',
+    signed: 'Samþykkt á stofnfundi í Reykjavík 25. nóvember 2026. Stjórn: Janus Arn Guðmundsson (formaður), Ngawang Gyeltshen, Valgeir Guðmundur Magnússon og Þengill Björnsson.',
+  },
+  en: {
+    title: 'Articles of Association',
+    lead: 'Articles of Association of the Iceland–Bhutan Society, adopted at the founding meeting on 25 November 2026.',
+    toc: 'Contents',
+    chapter: (n: string) => `Chapter ${n}`,
+    art: (n: string) => `Article ${n}`,
+    note: 'English translation. In the event of any discrepancy, the Icelandic text shall prevail.',
+    signed: 'Adopted at the founding meeting in Reykjavík on 25 November 2026. Board: Janus Arn Guðmundsson (chair), Ngawang Gyeltshen, Valgeir Guðmundur Magnússon and Þengill Björnsson.',
+  },
+}[lang];
+const isItem = (p: string) => /^(\(?[a-j]\)|\d\.)\s/.test(p);
+// Flokka samliggjandi liði í lista
+function blocks(body: string[]) {
+  const out: ({ type: 'p'; text: string } | { type: 'ol'; items: { label: string; text: string }[] })[] = [];
+  for (const p of body) {
+    if (isItem(p)) {
+      const m = p.match(/^(\(?[a-j]\)|\d\.)\s+(.*)$/)!;
+      const last = out[out.length - 1];
+      const item = { label: m[1], text: m[2] };
+      if (last && last.type === 'ol') last.items.push(item);
+      else out.push({ type: 'ol', items: [item] });
+    } else out.push({ type: 'p', text: p });
+  }
+  return out;
+}
+---
+
+<Base lang={lang} route="bylaws" title={c.title}>
+  <PageHead eyebrow={t.nav.about} title={c.title} lead={c.lead}>
+    <p class="note">{c.note}</p>
+  </PageHead>
+  <div class="section">
+    <div class="wrap layout">
+      <nav class="toc" aria-label={c.toc}>
+        <h2>{c.toc}</h2>
+        <ol>
+          {chapters.map((ch) => (
+            <li>
+              <span class="toc-ch">{c.chapter(ch.num)} · {ch.title}</span>
+              <ol>
+                {ch.articles.map((a) => <li><a href={`#gr-${a.num}`}>{c.art(a.num)} {a.title}</a></li>)}
+              </ol>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <article class="text">
+        {chapters.map((ch) => (
+          <section>
+            <h2 class="ch"><span>{c.chapter(ch.num)}</span>{ch.title}</h2>
+            {ch.articles.map((a) => (
+              <section id={`gr-${a.num}`} class="art">
+                <h3><span class="num">{c.art(a.num)}</span> {a.title}</h3>
+                {blocks(a.body).map((b) =>
+                  b.type === 'p' ? <p>{b.text}</p> : (
+                    <ol class="items">{b.items.map((i) => <li><span class="lbl">{i.label}</span> {i.text}</li>)}</ol>
+                  ),
+                )}
+              </section>
+            ))}
+          </section>
+        ))}
+        <p class="signed">{c.signed}</p>
+      </article>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .note { margin-top: 1rem; font-size: 0.92rem; color: var(--muted); }
+  .layout { display: grid; gap: 2.5rem; }
+  @media (min-width: 1000px) { .layout { grid-template-columns: 18rem 1fr; align-items: start; } .toc { position: sticky; top: 6rem; max-height: calc(100vh - 8rem); overflow: auto; } }
+  .toc h2 { font-size: 1rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+  .toc ol { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+  .toc > ol > li { margin-bottom: 0.8rem; }
+  .toc-ch { font-weight: 600; display: block; margin-bottom: 0.2rem; }
+  .toc ol ol li { padding-left: 0.75rem; }
+  .toc a { text-decoration: none; color: var(--muted); }
+  .toc a:hover { color: var(--blue-ink); text-decoration: underline; }
+  .text { max-width: 46rem; }
+  .ch { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--ink); }
+  .text > section:first-child .ch { margin-top: 0; }
+  .ch span { display: block; font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+  .art { scroll-margin-top: 6rem; margin-top: 1.75rem; }
+  .art h3 { font-size: 1.15rem; }
+  .num { color: var(--muted); font-weight: 500; }
+  .items { list-style: none; padding: 0; margin: 0 0 1em; }
+  .items li { display: grid; grid-template-columns: 2.2rem 1fr; margin-bottom: 0.45em; }
+  .lbl { color: var(--muted); }
+  .signed { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
+</style>

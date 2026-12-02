@@ -1,0 +1,25 @@
+# Cloudflare Pages – stillingar. Sjá README.md um uppsetningu.
+name = "iceland-bhutan-society"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-06-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ibs-db"
+# Setja inn auðkenni eftir `npx wrangler d1 create ibs-db`
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[vars]
+# Netföng stjórnar sem fá tilkynningar, aðskilin með kommu
+BOARD_EMAILS = ""
+# Sendandi tölvupósta, t.d. "Íslensk-bútanska félagið <info@icelandbhutan.is>"
+MAIL_FROM = ""
+# Cloudflare Access (stjórnarsvæði): t.d. "felagid.cloudflareaccess.com"
+ACCESS_TEAM_DOMAIN = ""
+# „Application Audience (AUD) Tag“ úr Access-forritinu
+ACCESS_AUD = ""
+
+# Leyndarmál (EKKI hér – sett með `npx wrangler pages secret put NAFN`):
+#   TURNSTILE_SECRET   – leynilykill Turnstile
+#   RESEND_API_KEY     – lykill fyrir sendingu tölvupósts (valfrjálst)

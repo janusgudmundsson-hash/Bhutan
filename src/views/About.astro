@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { SITE, UI, url, type Lang } from '../i18n';
+import bylaws from '../data/bylaws.json';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const art = (n: string) => bylaws[lang].flatMap((c) => c.articles).find((a) => a.num === n)!;
+const purpose = art('2');
+const means = art('3');
+
+const c = {
+  is: {
+    title: 'Um félagið',
+    lead: 'Íslensk-bútanska félagið var stofnað 25. nóvember 2026. Það er óháð stjórnmálasamtökum og ekki rekið í hagnaðarskyni.',
+    names: 'Heiti félagsins',
+    purpose: 'Tilgangur',
+    means: 'Leiðir að tilgangi',
+    membership: 'Aðild',
+    membershipText: 'Félagið er opið einstaklingum sem styðja tilgang þess, auk fyrirtækja, stofnana og annarra félaga sem gerast aðildarfyrirtæki. Stjórn getur einnig útnefnt heiðursfélaga.',
+    more: 'Nánar',
+    langs: ['á íslensku', 'á ensku', 'á dzongkha, ríkismáli Bútans'],
+  },
+  en: {
+    title: 'About the Society',
+    lead: 'The Iceland–Bhutan Society was founded on 25 November 2026. It is independent of political organisations and not operated for profit.',
+    names: 'Name of the Society',
+    purpose: 'Purpose',
+    means: 'How we work',
+    membership: 'Membership',
+    membershipText: 'Membership is open to individuals who support the Society\'s purpose, as well as companies, institutions and other organisations as member companies. The board may also appoint honorary members.',
+    more: 'More',
+    langs: ['in Icelandic', 'in English', 'in Dzongkha, the national language of Bhutan'],
+  },
+}[lang];
+const nameRows = [SITE.name.is, SITE.name.en, SITE.name.dz];
+---
+
+<Base lang={lang} route="about" title={c.title}>
+  <PageHead eyebrow={SITE.name[lang]} title={c.title} lead={c.lead} />
+  <div class="section">
+    <div class="wrap about">
+      <article class="prose">
+        <h2>{c.purpose}</h2>
+        {purpose.body.map((p) => (/^\(?[a-g]\)/.test(p) ? null : <p>{p}</p>))}
+        <ul>
+          {purpose.body.filter((p) => /^\(?[a-g]\)/.test(p)).map((p) => <li>{p.replace(/^\(?[a-g]\)\s*/, '')}</li>)}
+        </ul>
+
+        <h2>{c.means}</h2>
+        <p>{means.body[0]}</p>
+        <ul>
+          {means.body.slice(1).map((p) => <li>{p.replace(/^\(?[a-j]\)\s*/, '')}</li>)}
+        </ul>
+
+        <h2>{c.membership}</h2>
+        <p>{c.membershipText}</p>
+        <p><a class="btn btn-primary" href={url(lang, 'join')}>{t.join}</a></p>
+      </article>
+
+      <aside class="side">
+        <div class="card">
+          <h3>{c.names}</h3>
+          <dl class="names">
+            {nameRows.map((n, i) => (<><dt>{c.langs[i]}</dt><dd>{n}</dd></>))}
+          </dl>
+        </div>
+        <nav class="card" aria-label={c.more}>
+          <h3>{c.more}</h3>
+          <ul class="links">
+            <li><a href={url(lang, 'board')}>{t.nav.board} →</a></li>
+            <li><a href={url(lang, 'bylaws')}>{t.nav.bylaws} →</a></li>
+            <li><a href={url(lang, 'focus')}>{t.nav.focus} →</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about { display: grid; gap: 2.5rem; }
+  @media (min-width: 960px) { .about { grid-template-columns: 1fr 20rem; align-items: start; } .side { position: sticky; top: 6rem; } }
+  .side { display: grid; gap: 1.25rem; }
+  .names { margin: 0; }
+  .names dt { font-size: 0.8rem; color: var(--muted); margin-top: 0.75rem; }
+  .names dt:first-child { margin-top: 0; }
+  .names dd { margin: 0; font-weight: 600; }
+  .links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+</style>

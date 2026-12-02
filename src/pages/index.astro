@@ -1,0 +1,33 @@
+---
+// Rótarsíða: vísar á íslensku eða ensku eftir stillingu vafra.
+import { SITE } from '../i18n';
+---
+<!doctype html>
+<html lang="is">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.name.is} · {SITE.name.en}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" hreflang="is" href="https://icelandbhutan.is/is/" />
+    <link rel="alternate" hreflang="en" href="https://icelandbhutan.is/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://icelandbhutan.is/en/" />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages || [navigator.language || ''];
+        var pick = /^is\b/i.test(langs[0] || '') ? 'is' : 'en';
+        location.replace('/' + pick + '/');
+      })();
+    </script>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fbf8f2; color: #18202f; }
+      a { color: #0b3d78; font-size: 1.2rem; margin: 0 1rem; }
+    </style>
+  </head>
+  <body>
+    <p>
+      <a href="/is/" hreflang="is" lang="is">Íslenska</a>
+      <a href="/en/" hreflang="en" lang="en">English</a>
+    </p>
+  </body>
+</html>

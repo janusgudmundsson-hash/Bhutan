@@ -1,0 +1,216 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
+import { SITE, UI, url, formatDate, type Lang } from '../i18n';
+import { focusAreas } from '../data/focus';
+import { news } from '../data/news';
+import { events } from '../data/events';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
+const c = {
+  is: {
+    eyebrow: 'Ísland · Bútan',
+    title: 'Tvær fjallaþjóðir, ein vinátta',
+    lead: 'Íslensk-bútanska félagið eflir tengsl Íslands og Bútans – einkum á sviði viðskipta og menntunar – og ræktar vináttu og samskipti milli þjóðanna tveggja.',
+    cta2: 'Um félagið',
+    whyTitle: 'Langt á milli, margt sameiginlegt',
+    why: [
+      'Ísland og Bútan liggja meira en 8.000 kílómetra hvort frá öðru, en eiga ótrúlega margt sameiginlegt. Bæði eru fámenn fjallalönd, mótuð af jöklum, ám og náttúruöflum, sem búa í nágrenni við mun stærri ríki – og hafa varðveitt tungumál sitt, hefðir og sérkenni.',
+      'Bæði lönd fá nær allt sitt rafmagn úr endurnýjanlegum orkugjöfum og hvort um sig hefur gefið heiminum hugmynd: Bútan verga þjóðarhamingju og Ísland jafnrétti, allt frá kjöri Vigdísar Finnbogadóttur árið 1980.',
+    ],
+    stats: [
+      { n: '8.000+', l: 'km á milli landanna' },
+      { n: '< 1,2 m.', l: 'íbúar samanlagt' },
+      { n: '~100%', l: 'endurnýjanlegt rafmagn í báðum löndum' },
+    ],
+    focusTitle: 'Áherslusvið',
+    focusLead: 'Félagið starfar á sex meginsviðum sem byggja á samþykktum þess.',
+    newsTitle: 'Fréttir',
+    eventsTitle: 'Viðburðir',
+    joinTitle: 'Vertu með',
+    joinText: 'Félagið er opið einstaklingum, fyrirtækjum og stofnunum sem vilja efla tengsl Íslands og Bútans. Stjórn fer yfir allar umsóknir.',
+  },
+  en: {
+    eyebrow: 'Iceland · Bhutan',
+    title: 'Two mountain nations, one friendship',
+    lead: 'The Iceland–Bhutan Society strengthens ties between Iceland and Bhutan – particularly in trade and education – and fosters friendship and exchange between the two nations.',
+    cta2: 'About the Society',
+    whyTitle: 'Far apart, much alike',
+    why: [
+      'Iceland and Bhutan lie more than 8,000 kilometres apart, yet they have a remarkable amount in common. Both are small mountain nations shaped by glaciers, rivers and powerful natural forces, living alongside much larger powers – and both have kept their language, traditions and identity.',
+      'Both draw almost all their electricity from renewable sources, and each has offered the world an idea: Bhutan, Gross National Happiness; Iceland, equality – from the election of Vigdís Finnbogadóttir in 1980 onwards.',
+    ],
+    stats: [
+      { n: '8,000+', l: 'km between the two countries' },
+      { n: '< 1.2 m', l: 'people combined' },
+      { n: '~100%', l: 'renewable electricity in both' },
+    ],
+    focusTitle: 'Focus areas',
+    focusLead: 'The Society works in six main areas set out in its Articles of Association.',
+    newsTitle: 'News',
+    eventsTitle: 'Events',
+    joinTitle: 'Join us',
+    joinText: 'Membership is open to individuals, companies and institutions that want to strengthen ties between Iceland and Bhutan. The board reviews every application.',
+  },
+}[lang];
+---
+
+<Base lang={lang} route="home">
+  <section class="hero">
+    <HeroArt />
+    <div class="wrap hero-inner">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href={url(lang, 'join')}>{t.join}</a>
+        <a class="btn btn-ghost" href={url(lang, 'about')}>{c.cta2}</a>
+      </div>
+      <p class="names" lang="en">{SITE.name.is} · {SITE.name.en} · {SITE.name.dz}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap why">
+      <div>
+        <h2>{c.whyTitle}</h2>
+        {c.why.map((p) => <p>{p}</p>)}
+        <p><a href={url(lang, 'countries')}>{t.readMore} →</a></p>
+      </div>
+      <ul class="stats">
+        {c.stats.map((s) => <li><strong>{s.n}</strong><span>{s.l}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <h2>{c.focusTitle}</h2>
+      <p class="lead">{c.focusLead}</p>
+      <ul class="focus-grid">
+        {
+          focusAreas.map((f) => (
+            <li class="card focus-card">
+              <span class="focus-icon"><Icon d={f.icon} /></span>
+              <h3><a href={`${url(lang, 'focus')}#${f.id}`}>{f.title[lang]}</a></h3>
+              <p>{f.short[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid-2 feeds">
+      <div>
+        <div class="feed-head">
+          <h2>{c.newsTitle}</h2>
+          <a href={url(lang, 'news')}>{t.allNews} →</a>
+        </div>
+        <ul class="feed">
+          {
+            latest.map((n) => (
+              <li>
+                <time datetime={n.date}>{formatDate(n.date, lang)}</time>
+                <h3><a href={url(lang, 'news', n.slug)}>{n.title[lang]}</a></h3>
+                <p>{n.summary[lang]}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <div class="feed-head">
+          <h2>{c.eventsTitle}</h2>
+          <a href={url(lang, 'events')}>{t.allEvents} →</a>
+        </div>
+        {
+          upcoming.length ? (
+            <ul class="feed">
+              {upcoming.map((e) => (
+                <li>
+                  <time datetime={e.date}>{formatDate(e.date, lang)}{e.time && ` · ${e.time}`}</time>
+                  <h3>{e.title[lang]}</h3>
+                  <p>{e.location[lang]}</p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="empty">{t.noEvents}</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="join-band">
+    <div class="wrap join-inner">
+      <div>
+        <h2>{c.joinTitle}</h2>
+        <p>{c.joinText}</p>
+      </div>
+      <a class="btn btn-accent" href={url(lang, 'join')}>{t.join}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; min-height: clamp(32rem, 78vh, 44rem); display: flex; align-items: flex-start; background: linear-gradient(90deg, #dbe7f4, #f4ecdc 55%, #fbe0bf); }
+  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(90deg, #142338, #1d1f26 55%, #2a1d14); } }
+  .hero-inner { position: relative; padding-block: clamp(3rem, 7vw, 5rem) clamp(11rem, 26vw, 20rem); }
+  .hero h1 { max-width: 16ch; color: #0d1b30; }
+  .hero .lead { color: #2b3446; }
+  .hero .eyebrow { color: #9a3412; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+  .hero .btn-ghost { color: #0d1b30; }
+  .names { margin-top: 1.5rem; font-size: 0.85rem; color: #3d475a; }
+  @media (prefers-color-scheme: dark) {
+    .hero h1, .hero .btn-ghost { color: var(--ink); }
+    .hero .lead, .names { color: var(--muted); }
+    .hero .eyebrow { color: var(--accent); }
+  }
+
+  .why { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 900px) { .why { grid-template-columns: 1.4fr 1fr; } }
+  .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+  .stats li { border-left: 4px solid var(--saffron); padding: 0.5rem 0 0.5rem 1rem; }
+  .stats li:nth-child(2) { border-color: var(--blue); }
+  .stats li:nth-child(3) { border-color: var(--orange); }
+  .stats strong { display: block; font-family: var(--font-serif); font-size: 2rem; line-height: 1.1; }
+  .stats span { color: var(--muted); }
+
+  .focus-grid { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 640px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .focus-grid { grid-template-columns: repeat(3, 1fr); } }
+  .focus-card h3 { margin-top: 0.75rem; }
+  .focus-card h3 a { color: var(--ink); text-decoration: none; }
+  .focus-card h3 a:hover { color: var(--accent); }
+  .focus-card p { color: var(--muted); margin: 0; }
+  .focus-icon {
+    display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 12px;
+    background: color-mix(in srgb, var(--saffron) 22%, transparent); color: var(--accent);
+  }
+
+  .feeds { gap: 3rem; }
+  .feed-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; border-bottom: 2px solid var(--ink); margin-bottom: 1rem; }
+  .feed-head h2 { margin-bottom: 0.4rem; }
+  .feed { list-style: none; padding: 0; margin: 0; }
+  .feed li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .feed time { font-size: 0.85rem; color: var(--muted); }
+  .feed h3 { margin: 0.25rem 0 0.4rem; }
+  .feed p { margin: 0; color: var(--muted); }
+  .empty { color: var(--muted); }
+
+  .join-band { background: var(--blue); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
+  @media (prefers-color-scheme: dark) { .join-band { background: #12325c; } }
+  .join-inner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
+  .join-inner p { margin: 0; max-width: 40rem; color: #dbe6f5; }
+</style>

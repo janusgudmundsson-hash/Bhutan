@@ -1,0 +1,53 @@
+---
+// Ein slóðaskrá fyrir allar síður á öllum málum. Slóðir eru skilgreindar í src/i18n.ts.
+import { LOCALES, ROUTES, type Lang, type RouteKey } from '../../i18n';
+import { news } from '../../data/news';
+import Home from '../../views/Home.astro';
+import About from '../../views/About.astro';
+import Board from '../../views/Board.astro';
+import Bylaws from '../../views/Bylaws.astro';
+import Focus from '../../views/Focus.astro';
+import Countries from '../../views/Countries.astro';
+import Join from '../../views/Join.astro';
+import Events from '../../views/Events.astro';
+import News from '../../views/News.astro';
+import NewsArticle from '../../views/NewsArticle.astro';
+import Contact from '../../views/Contact.astro';
+import Privacy from '../../views/Privacy.astro';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const lang of LOCALES) {
+    for (const key of Object.keys(ROUTES) as RouteKey[]) {
+      const p = ROUTES[key][lang];
+      paths.push({ params: { lang, path: p || undefined }, props: { route: key, slug: undefined } });
+    }
+    for (const item of news) {
+      paths.push({
+        params: { lang, path: `${ROUTES.news[lang]}/${item.slug}` },
+        props: { route: 'news' as RouteKey, slug: item.slug },
+      });
+    }
+  }
+  return paths;
+}
+
+const lang = Astro.params.lang as Lang;
+const { route, slug } = Astro.props as { route: RouteKey; slug?: string };
+const views = {
+  home: Home,
+  about: About,
+  board: Board,
+  bylaws: Bylaws,
+  focus: Focus,
+  countries: Countries,
+  join: Join,
+  events: Events,
+  news: News,
+  contact: Contact,
+  privacy: Privacy,
+} as const;
+const View = views[route];
+---
+
+{slug ? <NewsArticle lang={lang} slug={slug} /> : <View lang={lang} />}

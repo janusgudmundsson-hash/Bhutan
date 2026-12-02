@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { UI, url, formatDate, type Lang } from '../i18n';
+import { news } from '../data/news';
+
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const t = UI[lang];
+const item = news.find((n) => n.slug === slug)!;
+---
+
+<Base lang={lang} route="news" extra={slug} title={item.title[lang]} description={item.summary[lang]}>
+  <article class="section">
+    <div class="wrap narrow">
+      <p><a href={url(lang, 'news')}>← {t.backToNews}</a></p>
+      <time datetime={item.date}>{t.published} {formatDate(item.date, lang)}</time>
+      <h1>{item.title[lang]}</h1>
+      <p class="lead">{item.summary[lang]}</p>
+      <div class="prose body">{item.body[lang].map((p) => <p>{p}</p>)}</div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  time { display: block; color: var(--muted); font-size: 0.9rem; margin: 1.5rem 0 0.5rem; }
+  .body { margin-top: 2rem; }
+</style>

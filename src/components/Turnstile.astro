@@ -1,0 +1,9 @@
+---
+// Cloudflare Turnstile ruslpóstvörn. Prófunarlykill er notaður ef PUBLIC_TURNSTILE_SITE_KEY er ekki sett.
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+---
+<div class="cf-turnstile" data-sitekey={siteKey} data-language={lang} data-theme="auto"></div>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

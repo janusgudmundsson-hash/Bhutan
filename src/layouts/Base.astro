@@ -1,0 +1,263 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { LOCALES, LANG_NAMES, LANG_SHORT, SITE, UI, url, type Lang, type RouteKey } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  route: RouteKey;
+  title?: string;
+  description?: string;
+  /** Viðbót aftan við slóð síðu (t.d. slug fréttar), sama á öllum málum. */
+  extra?: string;
+  noindex?: boolean;
+}
+
+const { lang, route, title, description, extra = '', noindex = false } = Astro.props;
+const t = UI[lang];
+const siteName = SITE.name[lang];
+const fullTitle = title ? `${title} · ${siteName}` : siteName;
+const desc =
+  description ??
+  (lang === 'is'
+    ? 'Íslensk-bútanska félagið eflir tengsl Íslands og Bútans á sviði viðskipta, menntunar, orku, ferðaþjónustu og menningar.'
+    : 'The Iceland–Bhutan Society strengthens ties between Iceland and Bhutan in trade, education, energy, tourism and culture.');
+
+const site = Astro.site!;
+const canonical = new URL(url(lang, route, extra), site).href;
+const alternates = LOCALES.map((l) => ({ lang: l, href: new URL(url(l, route, extra), site).href }));
+
+const nav: { key: RouteKey; label: string }[] = [
+  { key: 'about', label: t.nav.about },
+  { key: 'focus', label: t.nav.focus },
+  { key: 'countries', label: t.nav.countries },
+  { key: 'events', label: t.nav.events },
+  { key: 'news', label: t.nav.news },
+  { key: 'contact', label: t.nav.contact },
+];
+const isActive = (k: RouteKey) =>
+  route === k || (k === 'about' && (route === 'board' || route === 'bylaws'));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates.find((a) => a.lang === 'en')!.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0b3d78" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'is' ? 'is_IS' : 'en_GB'} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <div class="flagbar" aria-hidden="true"></div>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url(lang, 'home')} aria-label={siteName}>
+          <Logo size={42} />
+          <span class="brand-text">
+            <span class="brand-name">{siteName}</span>
+            <span class="brand-sub">{lang === 'is' ? SITE.name.en : SITE.name.is}</span>
+          </span>
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="sr-only">{t.menu}</span>
+        </button>
+
+        <nav id="site-nav" class="site-nav" aria-label={t.menu}>
+          <ul>
+            {
+              nav.map((n) => (
+                <li>
+                  <a href={url(lang, n.key)} aria-current={isActive(n.key) ? 'page' : undefined}>
+                    {n.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="nav-actions">
+            <div class="lang-switch" role="group" aria-label={t.langLabel}>
+              {
+                LOCALES.map((l) =>
+                  l === lang ? (
+                    <span class="lang current" aria-current="true" title={LANG_NAMES[l]}>
+                      {LANG_SHORT[l]}
+                    </span>
+                  ) : (
+                    <a class="lang" href={url(l, route, extra)} hreflang={l} lang={l} title={LANG_NAMES[l]}>
+                      {LANG_SHORT[l]}
+                    </a>
+                  ),
+                )
+              }
+            </div>
+            <a class="btn btn-accent btn-sm" href={url(lang, 'join')}>{t.join}</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <div class="footer-brand">
+            <Logo size={36} />
+            <div>
+              <strong>{SITE.name.is}</strong><br />
+              <span>{SITE.name.en}</span><br />
+              <span>{SITE.name.dz}</span>
+            </div>
+          </div>
+          <p class="footer-tag">{t.footer.tagline}</p>
+        </div>
+        <div>
+          <dl class="footer-facts">
+            <dt>{t.footer.seat}</dt>
+            <dd>{SITE.seat[lang]}</dd>
+            {
+              SITE.kennitala && (
+                <>
+                  <dt>{t.footer.kt}</dt>
+                  <dd>{SITE.kennitala}</dd>
+                </>
+              )
+            }
+            <dt>{t.footer.email}</dt>
+            <dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+          </dl>
+        </div>
+        <div>
+          <ul class="footer-links">
+            <li><a href={url(lang, 'about')}>{t.nav.about}</a></li>
+            <li><a href={url(lang, 'board')}>{t.nav.board}</a></li>
+            <li><a href={url(lang, 'bylaws')}>{t.footer.bylaws}</a></li>
+            <li><a href={url(lang, 'join')}>{t.join}</a></li>
+            <li><a href={url(lang, 'privacy')}>{t.footer.privacy}</a></li>
+          </ul>
+          {
+            (SITE.social.facebook || SITE.social.linkedin) && (
+              <p class="footer-social">
+                {t.footer.follow}:{' '}
+                {SITE.social.facebook && <a href={SITE.social.facebook} rel="me noopener">Facebook</a>}
+                {SITE.social.facebook && SITE.social.linkedin && ' · '}
+                {SITE.social.linkedin && <a href={SITE.social.linkedin} rel="me noopener">LinkedIn</a>}
+              </p>
+            )
+          }
+        </div>
+      </div>
+      <div class="wrap footer-bottom">© {year} {siteName}</div>
+    </footer>
+
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const nav = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        nav?.classList.toggle('open', !open);
+        document.body.classList.toggle('nav-open', !open);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav?.classList.contains('open')) {
+          btn?.click();
+          btn?.focus();
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); margin-right: auto; min-width: 0; }
+  .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-name { font-family: var(--font-serif); font-weight: 600; font-size: 1.08rem; }
+  .brand-sub { font-size: 0.78rem; color: var(--muted); }
+  @media (max-width: 380px) { .brand-sub { display: none; } }
+
+  .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
+  .site-nav ul a {
+    display: block; padding: 0.5rem 0.65rem; border-radius: 8px; color: var(--ink);
+    text-decoration: none; font-weight: 500; font-size: 0.95rem; white-space: nowrap;
+  }
+  .site-nav ul a:hover { background: var(--surface-2); }
+  .site-nav ul a[aria-current='page'] { color: var(--accent); }
+  .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
+  .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .lang { padding: 0.3rem 0.65rem; font-size: 0.8rem; font-weight: 600; text-decoration: none; color: var(--muted); }
+  .lang.current { background: var(--blue); color: #fff; }
+  a.lang:hover { background: var(--surface-2); color: var(--ink); }
+  :global(.btn-sm) { padding: 0.5rem 1rem; font-size: 0.9rem; white-space: nowrap; }
+
+  .menu-btn { display: none; }
+
+  @media (min-width: 1181px) {
+    .site-nav { display: flex; align-items: center; gap: 1rem; }
+  }
+  @media (max-width: 1180px) {
+    .menu-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
+      border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer;
+    }
+    .menu-icon, .menu-icon::before, .menu-icon::after {
+      display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.2s;
+    }
+    .menu-icon::before, .menu-icon::after { content: ''; position: absolute; left: 0; }
+    .menu-icon::before { top: -6px; }
+    .menu-icon::after { top: 6px; }
+    .menu-btn[aria-expanded='true'] .menu-icon { background: transparent; }
+    .menu-btn[aria-expanded='true'] .menu-icon::before { transform: translateY(6px) rotate(45deg); }
+    .menu-btn[aria-expanded='true'] .menu-icon::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .site-nav {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.75rem 1rem 1.25rem;
+      box-shadow: var(--shadow); max-height: calc(100dvh - 4.5rem); overflow-y: auto;
+    }
+    .site-nav.open { display: block; }
+    .site-nav ul { flex-direction: column; }
+    .site-nav ul a { padding: 0.8rem 0.5rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .nav-actions { margin-top: 1rem; justify-content: space-between; }
+  }
+
+  .site-footer { background: #0d1b30; color: #d7deea; margin-top: 0; padding-top: 3rem; font-size: 0.95rem; }
+  .site-footer a { color: #fff; }
+  .footer-grid { display: grid; gap: 2rem; }
+  @media (min-width: 760px) { .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .footer-brand { display: flex; gap: 0.75rem; align-items: flex-start; line-height: 1.4; }
+  .footer-brand span { color: #aab6c9; font-size: 0.88rem; }
+  .footer-tag { margin-top: 1rem; color: #aab6c9; max-width: 28rem; }
+  .footer-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; }
+  .footer-facts dt { color: #8f9db3; }
+  .footer-facts dd { margin: 0; }
+  .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.35rem; }
+  .footer-social { margin-top: 1rem; }
+  .footer-bottom { border-top: 1px solid #22324d; margin-top: 2.5rem; padding-block: 1.25rem; color: #8f9db3; font-size: 0.85rem; }
+</style>
