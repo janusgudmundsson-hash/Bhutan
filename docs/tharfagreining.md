@@ -1,7 +1,22 @@
 # Þarfagreining og skýrsla: vefur Íslensk-bútanska félagsins
 
 **Iceland–Bhutan Society · Iceland Bhutan Thuenlam Tshogpa**
-Drög 1 · 2. desember 2026
+Drög 2 · 2. desember 2026 (uppfært með ákvörðunum formanns)
+
+---
+
+## 0. Ákvarðanir sem liggja fyrir
+
+| # | Atriði | Ákvörðun |
+|---|---|---|
+| 1 | Tungumál við opnun | **Íslenska og enska.** Dzongkha bætist við síðar (áfangi 3). |
+| 2 | Lén | **`icelandbhutan.is`** sem aðallén, **`islenskbutanska.is`** vísar á íslensku útgáfuna og **`icelandbhutan.org`** vísar á ensku útgáfuna. Sjá kafla 9.1. |
+| 3 | Félagsgjöld á vefnum | Tekið fram að stjórn ákveði árgjald og að **lægra gjald sé fyrir námsmenn og félagsmenn búsetta erlendis** – **engar fjárhæðir birtar**. Fjárhæð kemur fram í tölvupósti eftir samþykkt umsóknar. |
+| 4 | Greiðslur | **Millifærsla** til að byrja með. |
+| 5 | Aðgangur | **Allir stjórnarmenn** fá aðgang bæði að efnisumsjón og stjórnarsvæði umsókna. |
+| 6 | Samþykktir | **Birtar á vefnum** á íslensku og ensku. |
+| 7 | Netfang | Stofnað þegar lén er komið (`info@icelandbhutan.is` o.fl.). |
+| 8 | Merki | Ekki til – **verður hannað** (sjá kafla 11.1). |
 
 ---
 
@@ -122,7 +137,7 @@ Sama uppbygging á öllum þremur málum. Slóðir eru sýndar á ensku til einf
 
 - **Letur:** dzongkha er ritað með tíbesku letri. Nota þarf vefletur sem styður það, t.d. *Noto Serif Tibetan* eða *Jomolhari* (bæði ókeypis). Línubil þarf að vera rýmra en í latnesku letri.
 - **Þýðing:** vélþýðing á dzongkha er óáreiðanleg. Þýðandi sem hefur dzongkha að móðurmáli þarf að fara yfir allan texta – eðlilegast er að leita til Ngawang Gyeltshen eða aðila í Bútan sem hann bendir á.
-- **Raunhæf áfangaskipting:** Enska er vinnumál flestra Bútana sem vefurinn höfðar til. Ef dzongkha-þýðing tefur má opna með fullri íslensku og ensku og birta dzongkha-útgáfuna um leið og þýðing er tilbúin – uppbyggingin er sú sama og ekkert þarf að endursmíða. **Þetta er ákvörðun fyrir stjórn.**
+- **Áfangaskipting (ákveðið):** Opnað er með íslensku og ensku. Uppbyggingin gerir ráð fyrir dzongkha frá upphafi (`/dz/` slóðir, letur, þýðingaskrá), svo dzongkha-útgáfan bætist við án endursmíði um leið og þýðing er tilbúin. Þangað til er dzongkha ekki sýnt í tungumálavali.
 - **Heiti félagsins á dzongkha** með tíbesku letri þarf að staðfesta (samþykktir nefna aðeins umritunina *Iceland Bhutan Thuenlam Tshogpa*).
 
 ---
@@ -203,7 +218,9 @@ Formið byrjar á vali: **Einstaklingur** eða **Fyrirtæki / stofnun / félag**
 
 ### 7.5 Greiðslur
 
-Mælt er með að **byrja einfalt**: eftir samþykkt fær félagsmaður tölvupóst með bankaupplýsingum (millifærsla) eða greiðsluseðil í heimabanka. Til þess þarf **bankareikning á kennitölu félagsins**.
+**Ákveðið: millifærsla.** Eftir samþykkt fær félagsmaður tölvupóst með fjárhæð árgjalds (eftir flokki: almennt, námsmaður, búsettur erlendis, fyrirtæki), reikningsnúmeri, kennitölu félagsins og skýringu til að setja með greiðslu. Stjórn merkir umsókn „Greitt“ þegar greiðsla berst. Til þess þarf **bankareikning á kennitölu félagsins**, og fyrir greiðslur frá Bútan einnig IBAN og SWIFT/BIC.
+
+**Á vefnum** stendur aðeins að stjórn ákveði árgjald og að lægra gjald sé fyrir námsmenn og félagsmenn búsetta erlendis – engar fjárhæðir. Fjárhæðir eru geymdar í stillingum stjórnarsvæðisins svo stjórn geti breytt þeim án þess að breyta vefnum.
 Kortagreiðslur (t.d. Stripe, sem býður lægri gjöld fyrir félagasamtök) má bæta við síðar ef erlendir félagar verða margir – millifærsla frá Bútan er óhentug.
 
 ---
@@ -254,16 +271,32 @@ Cloudflare getur sent tilkynningar á staðfest netföng stjórnar án kostnaða
 
 - Cloudflare selur **ekki** `.is` lén. `.is` lén eru keypt hjá **ISNIC** (isnic.is) og nafnaþjónum svo vísað á Cloudflare (frítt).
 - ISNIC skráir lén á kennitölu. Tveir kostir: (a) bíða eftir kennitölu félagsins, eða (b) skrá strax á kennitölu formanns og flytja síðar yfir á félagið. **Mælt er með (b) ef óskaléns gæti verið saknað**, annars (a).
-- Hugmyndir (framboð **ekki** kannað): `islenskbutanska.is`, `icelandbhutan.is`, `iceland-bhutan.is`, `icelandbhutan.org`.
-  - Íhuga að nota **enskt heiti** sem aðallén þar sem markhópurinn er að stórum hluta erlendur, t.d. `icelandbhutan.is`, og láta íslenska heitið vísa þangað.
-  - `.org` má kaupa á kostnaðarverði hjá Cloudflare Registrar sem varalén.
-- Kostnaður: árgjald ISNIC (nokkur þúsund krónur – staðfesta á isnic.is). Eini fasti kostnaðurinn í verkefninu.
+**Ákvörðun:**
+
+| Lén | Hlutverk | Hvar keypt |
+|---|---|---|
+| **`icelandbhutan.is`** | Aðallén. Allar síður og netföng (`info@icelandbhutan.is`). | ISNIC |
+| **`islenskbutanska.is`** | Vísar á `icelandbhutan.is/is/` – íslenska heitið á t.d. bréfsefni og í íslenskri umfjöllun. | ISNIC |
+| **`icelandbhutan.org`** | Vísar á `icelandbhutan.is/en/` – þekkt endingu fyrir félagasamtök erlendis, ver heitið. | Cloudflare Registrar (kostnaðarverð) |
+
+**Rökstuðningur:**
+- `.is` undirstrikar að félagið er íslenskt með heimili í Reykjavík og er traustvekjandi gagnvart íslenskum stjórnvöldum og fyrirtækjum.
+- Enska heitið sem aðallén er skiljanlegt öllum markhópum – líka Bútönum, sem eiga erfitt með *íslensk-bútanska* – og forðast séríslenska stafi í netföngum.
+- Eitt aðallén og tilvísanir frá hinum: ein útgáfa af hverri síðu fyrir leitarvélar, netföng á einu léni.
+- **Bútanskt lén (`.bt`) er ekki valið:** skráning krefst að jafnaði aðila með skráningu í Bútan og er flóknari og dýrari. Má endurskoða ef samstarfsaðili í Bútan vill halda utan um það.
+- `.org` er valfrjálst – ef spara á má sleppa því.
+
+**Varakostir** ef aðallén er ekki laust (framboð hefur **ekki** verið kannað): `iceland-bhutan.is`, `icelandbhutansociety.is`, `icelandbhutan.com`.
+
+**Kostnaður:** árgjöld ISNIC fyrir tvö `.is` lén og um 10 USD á ári fyrir `.org` – eini fasti kostnaðurinn í verkefninu. Staðfesta verð á isnic.is.
+
+**Næsta skref:** kanna framboð á isnic.is og cloudflare.com og kaupa sem fyrst (`.is` á kennitölu formanns ef kennitala félagsins er ekki komin, og flytja síðar).
 
 ### 9.2 Netfang
 
 | Áfangi | Lausn | Kostnaður |
 |---|---|---|
-| Strax (þegar lén er komið) | **Cloudflare Email Routing**: `info@`, `stjorn@`, `formadur@` áframsend á persónuleg netföng stjórnarmanna | Frítt |
+| Strax (þegar lén er komið) – tillaga: `info@`, `stjorn@`, `formadur@`, `felagar@` | **Cloudflare Email Routing**: `info@`, `stjorn@`, `formadur@` áframsend á persónuleg netföng stjórnarmanna | Frítt |
 | Þegar kennitala er komin | **Google Workspace for Nonprofits** (eða Microsoft 365 for Nonprofits): raunveruleg pósthólf, sameiginlegt drif, dagatal | Frítt fyrir viðurkennd félagasamtök – krefst staðfestingar á skráningu |
 
 Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `info@…` þarf annaðhvort Workspace eða SMTP-sendiþjónustu.
@@ -274,7 +307,8 @@ Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `in
 
 - **Persónuverndarstefna** á öllum þremur málum: hvaða gögnum er safnað, til hvers (félagaskrá, boðun funda, innheimta), hver hefur aðgang (stjórn), hversu lengi (t.d. eytt 12 mán. eftir úrsögn/synjun) og réttur til aðgangs og eyðingar. Ábyrgðaraðili: Íslensk-bútanska félagið.
 - **Safna aðeins því sem þarf** – kennitala valfrjáls.
-- **Engar kennitölur, fæðingardagar eða heimilisföng stjórnarmanna á vefnum**, þó þau komi fram í stofnskjölum. Birta á samþykktir án undirritunarsíðu, eða með kennitölum yfirstrikuðum.
+- **Engar kennitölur, fæðingardagar eða heimilisföng stjórnarmanna á vefnum**, þó þau komi fram í stofnskjölum.
+- **Samþykktir (ákveðið að birta):** birtar sem HTML-texti á íslensku og ensku og sem PDF. Undir lokin kemur „Samþykktar á stofnfundi 25. nóvember 2026“ og nöfn stjórnarmanna – **án kennitalna og fæðingardags**. Þó að undirrituð eintök fáist úr fyrirtækjaskrá Skattsins er munur á því að skjal sé fáanlegt þar gegn beiðni og að kennitölur liggi opnar á vef sem leitarvélar lesa. Ekki birta Docusign-eintakið óbreytt.
 - **Myndir:** ljósmyndir Hákonar Broder Lund í dossier – fá skriflegt leyfi til notkunar á vef og geta ljósmyndara. Samþykki stjórnarmanna fyrir birtingu mynda af þeim.
 - **Vafrakökur:** með Cloudflare Web Analytics og engum þriðja aðila rakningum þarf ekki kökuborða.
 - **Merki félagsins** og merki aðildarfyrirtækja – birting með samþykki (5. gr. b).
@@ -285,9 +319,18 @@ Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `in
 ## 11. Útlit og ásýnd
 
 - Byggja litaspjald á **fánum beggja landa**: gult og appelsínugult (Bútan), blátt og rautt (Ísland), með hvítu sem grunni.
-- Ef félagið hefur ekki merki þarf að gera það, eða að minnsta kosti einfalt orðmerki til bráðabirgða. Merkið þarf að virka með tíbesku letri.
+- Félagið hefur ekki merki – sjá 11.1.
 - Myndrænt: landslag beggja landa (jöklar, fjöll, jarðhiti, dzong-byggingar), sbr. dossier.
 - Kröfur: snjallsímavænt, WCAG 2.1 AA aðgengi, hraðvirkt (stefna á 95+ í Lighthouse).
+
+### 11.1 Hönnunarforsendur fyrir merki
+
+- **Hugmynd:** tengja löndin tvö – t.d. fjall/jökull (bæði fjallalönd), dreki Bútans (Druk) og landvættadrekinn í skjaldarmerki Íslands, eða jarðhiti og vatnsorka.
+- **Litir:** úr fánum beggja landa (gult/appelsínugult og blátt/rautt) en þó einfaldaðir – merkið þarf líka að virka í einum lit.
+- **Útgáfur:** tákn eitt og sér (fyrir favicon og samfélagsmiðla), tákn + íslenskt heiti, tákn + enskt heiti, og síðar tákn + dzongkha.
+- **Snið:** SVG (vefur), PNG í nokkrum stærðum, svart/hvít útgáfa.
+- **Varúð:** forðast trúarleg tákn og þjóðartákn Bútans í óbreyttri mynd (t.d. drekann af fánanum) – þau eru viðkvæm og stundum háð reglum. Fá álit Ngawang á tillögum.
+- Hægt er að gera einfalt **orðmerki til bráðabirgða** svo hönnun merkis tefji ekki vefinn, og skipta því út síðar.
 
 ---
 
@@ -298,7 +341,7 @@ Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `in
 | **0. Undirbúningur** | Ákvarðanir stjórnar (kafli 14), texti á íslensku og ensku, myndir og leyfi | – |
 | **1. Grunnur** | Astro-verkefni, Cloudflare Pages á `*.pages.dev`, útlit, fjöltyngisuppbygging, allar síður í 5.1 með íslensku og ensku | Ekkert – má hefjast strax |
 | **2. Umsóknarform** | Form, Turnstile, D1, tilkynningapóstur, stjórnarsvæði með Access, CSV-útflutningur, persónuverndarstefna | Netföng stjórnar |
-| **3. Dzongkha** | Þýðing og prófun á tíbesku letri | Þýðandi |
+| **3. Dzongkha** (eftir opnun) | Þýðing og prófun á tíbesku letri | Þýðandi |
 | **4. Opnun** | Lén tengt, Email Routing, staðfestingarpóstur til umsækjenda, kennitala í fót, greiðsluupplýsingar | Kennitala, lén, bankareikningur |
 | **5. Eftir opnun** | Efnisumsjónarviðmót, aðildarfyrirtæki, ráðgjafarnefnd, fréttabréf, skráning á chamber.is | – |
 
@@ -308,29 +351,30 @@ Athugið: Email Routing tekur aðeins *á móti* pósti. Til að *svara* sem `in
 
 - [ ] Kennitala félagsins frá Skattinum (umsókn í vinnslu)
 - [ ] Kerfiskennitala fyrir Ngawang Gyeltshen (RSK 17.62, í vinnslu)
-- [ ] Bankareikningur á kennitölu félagsins
-- [ ] Lén keypt og nafnaþjónum vísað á Cloudflare
+- [ ] Bankareikningur á kennitölu félagsins (með IBAN/SWIFT)
+- [ ] Fjárhæðir lægri gjalda ákveðnar af stjórn (birtast ekki á vef, aðeins í tölvupósti)
+- [ ] Lén keypt: `icelandbhutan.is`, `islenskbutanska.is` (ISNIC), `icelandbhutan.org` (valfrjálst) – nafnaþjónum vísað á Cloudflare
 - [ ] Cloudflare-aðgangur stofnaður (helst á sameiginlegt netfang félagsins, ekki persónulegt)
 - [ ] Netfang/-föng félagsins
-- [ ] Merki félagsins
+- [ ] Merki félagsins (hanna – orðmerki til bráðabirgða dugar fyrir opnun)
 - [ ] Texti á íslensku og ensku
-- [ ] Dzongkha-þýðandi
+- [ ] Dzongkha-þýðandi (ekki nauðsynlegt fyrir opnun)
 - [ ] Myndir og leyfi (þ.m.t. Hákon Broder Lund)
 - [ ] Myndir og stutt æviágrip stjórnarmanna, verkaskipting stjórnar (ákveðin á fyrsta stjórnarfundi)
 - [ ] Samfélagsmiðlar (Facebook, LinkedIn, Instagram?) – stofna aðganga með sama nafni
 
 ---
 
-## 14. Opnar spurningar fyrir stjórn
+## 14. Opnar spurningar
 
-1. **Dzongkha við opnun eða síðar?** Má opna á íslensku og ensku og bæta dzongkha við?
-2. **Aðallén:** íslenskt eða enskt heiti? `.is` eða `.org`?
-3. **Lægra gjald** fyrir námsmenn og félagsmenn búsetta erlendis – á að birta það strax á vefnum, og hvaða fjárhæð?
-4. **Greiðslur:** dugar millifærsla/greiðsluseðill í byrjun, eða þarf kortagreiðslu strax vegna félaga í Bútan?
-5. **Hver sér um efni** (fréttir, viðburði) og hver hefur aðgang að stjórnarsvæðinu?
-6. **Á að birta samþykktir sem PDF með undirritunum?** (Mælt með: án persónuupplýsinga.)
-7. **Fyrirspurnarform** á „Hafa samband“ eða bara netfang?
-8. Er til **merki** eða þarf að hanna það?
+Svarað (sjá kafla 0): tungumál við opnun, lén, birting gjalda, greiðslumáti, aðgangur, birting samþykkta, merki.
+
+Eftir standa:
+
+1. **Fyrirspurnarform** á „Hafa samband“ eða bara netfang? (Tillaga: bara netfang í byrjun.)
+2. **GitHub-aðgangur:** hafa allir stjórnarmenn GitHub-aðgang, eða á að setja upp einfalt efnisumsjónarviðmót strax? (Allir stjórnarmenn þurfa aðgang.)
+3. **Myndir og æviágrip** stjórnarmanna og **verkaskipting stjórnar** – hver gerir hvað?
+4. **Samfélagsmiðlar** – hvaða miðlar og á hvaða heiti?
 
 ---
 
