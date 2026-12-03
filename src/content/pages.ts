@@ -126,8 +126,10 @@ export const PAGE_DEFAULTS = {
       cta2: 'About the Society',
       whyTitle: 'What brings us together',
       why: [
-        'More than 8,000 kilometres separate Iceland and Bhutan, yet the two nations have much in common. Both are small nations living alongside great powers, and both have preserved their languages, cultures and identities. Nature has shaped the history of both countries and the lives of their people.',
-        'Both countries generate almost all their electricity from renewable sources. Their histories also demonstrate that a nation’s influence is not determined by its size. Iceland helped pave the way for the 200-nautical-mile fisheries limit and became the first country to elect a woman as head of state by popular vote when Vigdís Finnbogadóttir was elected president in 1980. Bhutan has gained international recognition for its emphasis on Gross National Happiness and human wellbeing. In these and many other areas, the two nations can learn from one another.',
+        'More than 8,000 kilometres separate Iceland and Bhutan, yet the two nations have much in common. Both are small nations living alongside great powers, and both have preserved their languages, cultures and identities. Nature has shaped their history and the lives of their people, and both countries generate almost all their electricity from renewable sources.',
+        'Their histories also show that influence on the international stage is not always determined by size. Bhutan has drawn worldwide attention by making Gross National Happiness a guiding principle in policymaking, taking into account health, education, living standards and the use of time, among other factors. At Bhutan’s initiative, the United Nations adopted a resolution in 2011 recognising the importance of happiness and wellbeing in development.',
+        'Iceland, one of the happiest nations in the world, broke new ground by extending its fisheries limit to 200 nautical miles, and in 1980 marked a milestone for gender equality when Vigdís Finnbogadóttir became the first woman in the world to be elected head of state in a national election.',
+        'The parallels extend to the two nations’ cultural heritage. The raven, Bhutan’s national bird, holds a special place in Norse mythology, Icelandic folklore and the sagas. These many parallels offer opportunities to strengthen ties between the two nations, deepen cooperation and learn from one another.',
       ],
       stats: [
         { n: '8,000+', l: 'km between the two countries' },
