@@ -20,20 +20,20 @@ body.admin { background: var(--bg); min-height: 100vh; }
 /* Uppsetning */
 .shell { display: grid; grid-template-columns: 17rem 1fr; min-height: calc(100vh - 4px); }
 .sidebar {
-  background: #0d1b30; color: #d7deea; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--night, #0E1B2E); color: #e8e3d6; position: sticky; top: 0; height: 100vh; overflow-y: auto;
   display: flex; flex-direction: column; padding: 1rem 0.75rem;
 }
-.sidebar a { color: #d7deea; text-decoration: none; }
-.side-brand { display: flex; justify-content: space-between; align-items: center; padding: 0 0.5rem 1rem; border-bottom: 1px solid #22324d; margin-bottom: 0.5rem; }
+.sidebar a { color: #e8e3d6; text-decoration: none; }
+.side-brand { display: flex; justify-content: space-between; align-items: center; padding: 0 0.5rem 1rem; border-bottom: 1px solid #23344b; margin-bottom: 0.5rem; }
 .side-logo { display: flex; gap: 0.6rem; align-items: center; line-height: 1.25; color: #fff !important; }
-.side-logo .muted { color: #8f9db3; }
+.side-logo .muted { color: #9aa6b2; }
 .side-close { display: none; background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; }
-.side-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: #8f9db3; margin: 1.1rem 0.5rem 0.35rem; }
+.side-h { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: #9aa6b2; margin: 1.1rem 0.5rem 0.35rem; }
 .side-group { list-style: none; padding: 0; margin: 0; }
 .side-group a { display: flex; justify-content: space-between; align-items: center; padding: 0.42rem 0.6rem; border-radius: 8px; font-size: 0.93rem; }
-.side-group a:hover { background: #18294a; }
-.side-group a.active { background: #f6b41a; color: #1b1407; font-weight: 600; }
-.side-user { margin-top: auto; padding: 1rem 0.5rem 0; border-top: 1px solid #22324d; display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.88rem; }
+.side-group a:hover { background: #15354c; }
+.side-group a.active { background: #D2942D; color: #0E1B2E; font-weight: 600; }
+.side-user { margin-top: auto; padding: 1rem 0.5rem 0; border-top: 1px solid #23344b; display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.88rem; }
 .side-user .linkish { color: #fff; }
 .badge:not(:empty) { background: var(--accent); color: #fff; border-radius: 999px; padding: 0 0.45rem; font-size: 0.75rem; font-weight: 600; }
 .main-col { min-width: 0; }
@@ -117,7 +117,7 @@ summary { cursor: pointer; color: var(--blue-ink); font-size: 0.92rem; }
 .img-field img { width: 6rem; height: 6rem; object-fit: cover; border-radius: 50%; background: var(--surface-2); }
 .check-row { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; }
 
-.toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: #0d1b30; color: #fff; padding: 0.8rem 1.1rem; border-radius: 10px; box-shadow: var(--shadow); z-index: 30; max-width: 22rem; }
+.toast { position: fixed; bottom: 1.25rem; right: 1.25rem; background: var(--night, #0E1B2E); color: #fff; padding: 0.8rem 1.1rem; border-radius: 10px; box-shadow: var(--shadow); z-index: 30; max-width: 22rem; }
 .toast.err { background: var(--err); }
 .dialog { border: 0; border-radius: var(--radius); padding: 1.5rem; max-width: 28rem; width: calc(100% - 2rem); background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
 .dialog::backdrop { background: rgb(0 0 0 / 0.45); }

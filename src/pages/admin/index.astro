@@ -12,7 +12,9 @@ import Logo from '../../components/Logo.astro';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <title>Stjórnborð · Íslensk-bútanska félagið</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body class="admin">
     <div class="flagbar" aria-hidden="true"></div>
@@ -45,7 +47,7 @@ import Logo from '../../components/Logo.astro';
     <div id="app" class="shell" hidden>
       <aside class="sidebar" id="sidebar">
         <div class="side-brand">
-          <a href="#/" class="side-logo"><Logo size={34} /><span><strong>Stjórnborð</strong><br /><span class="muted small">Íslensk-bútanska félagið</span></span></a>
+          <a href="#/" class="side-logo"><Logo size={38} variant="reverse" /><span><strong>Stjórnborð</strong><br /><span class="muted small">Íslensk-bútanska félagið</span></span></a>
           <button class="side-close" type="button" aria-label="Loka valmynd">×</button>
         </div>
         <nav aria-label="Stjórnborð">

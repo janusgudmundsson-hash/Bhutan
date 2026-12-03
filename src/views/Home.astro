@@ -183,28 +183,28 @@ const c = await getPage(Astro, 'home', lang);
   }
   .hero-photo::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(90deg, rgb(8 18 34 / 0.78) 0%, rgb(8 18 34 / 0.5) 45%, rgb(8 18 34 / 0.05) 80%),
-      linear-gradient(0deg, rgb(8 18 34 / 0.35), transparent 30%);
+    background: linear-gradient(90deg, rgb(14 27 46 / 0.78) 0%, rgb(14 27 46 / 0.5) 45%, rgb(14 27 46 / 0.05) 80%),
+      linear-gradient(0deg, rgb(14 27 46 / 0.35), transparent 30%);
   }
   .hero-photo .hero-inner { z-index: 1; padding-bottom: clamp(4rem, 10vw, 7rem); align-self: center; }
   .hero.hero-photo h1, .hero.hero-photo .btn-ghost { color: #fff; }
   .hero.hero-photo .lead, .hero.hero-photo .names { color: rgb(255 255 255 / 0.88); }
-  .hero.hero-photo .eyebrow { color: #f6b41a; }
+  .hero.hero-photo .eyebrow { color: var(--gold); }
   .hero.hero-photo .btn-ghost { border-color: rgb(255 255 255 / 0.7); }
   .hero.hero-photo .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
   @media (max-width: 700px) {
-    .hero-photo::after { background: linear-gradient(0deg, rgb(8 18 34 / 0.85) 0%, rgb(8 18 34 / 0.55) 60%, rgb(8 18 34 / 0.35) 100%); }
+    .hero-photo::after { background: linear-gradient(0deg, rgb(14 27 46 / 0.85) 0%, rgb(14 27 46 / 0.55) 60%, rgb(14 27 46 / 0.35) 100%); }
   }
 
-  .hero { position: relative; overflow: hidden; min-height: clamp(32rem, 78vh, 44rem); display: flex; align-items: flex-start; background: linear-gradient(90deg, #dbe7f4, #f4ecdc 55%, #fbe0bf); }
-  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(90deg, #142338, #1d1f26 55%, #2a1d14); } }
+  .hero { position: relative; overflow: hidden; min-height: clamp(32rem, 78vh, 44rem); display: flex; align-items: flex-start; background: linear-gradient(90deg, #e4e8ec, var(--ivory) 55%, #f3e4c6); }
+  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(90deg, #15354c, var(--night) 55%, #241c12); } }
   .hero-inner { position: relative; padding-block: clamp(3rem, 7vw, 5rem) clamp(11rem, 26vw, 20rem); }
-  .hero h1 { max-width: 16ch; color: #0d1b30; }
-  .hero .lead { color: #2b3446; }
-  .hero .eyebrow { color: #9a3412; }
+  .hero h1 { max-width: 16ch; color: var(--navy); }
+  .hero .lead { color: #2c4256; }
+  .hero .eyebrow { color: var(--accent); }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-  .hero .btn-ghost { color: #0d1b30; }
-  .names { margin-top: 1.5rem; font-size: 0.85rem; color: #3d475a; }
+  .hero .btn-ghost { color: var(--navy); }
+  .names { margin-top: 1.5rem; font-size: 0.85rem; color: #4f5d6b; }
   @media (prefers-color-scheme: dark) {
     .hero h1, .hero .btn-ghost { color: var(--ink); }
     .hero .lead, .names { color: var(--muted); }
@@ -217,9 +217,9 @@ const c = await getPage(Astro, 'home', lang);
   .why { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 900px) { .why { grid-template-columns: 1.4fr 1fr; } }
   .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
-  .stats li { border-left: 4px solid var(--saffron); padding: 0.5rem 0 0.5rem 1rem; }
-  .stats li:nth-child(2) { border-color: var(--blue); }
-  .stats li:nth-child(3) { border-color: var(--orange); }
+  .stats li { border-left: 4px solid var(--gold); padding: 0.5rem 0 0.5rem 1rem; }
+  .stats li:nth-child(2) { border-color: var(--navy); }
+  .stats li:nth-child(3) { border-color: var(--gold); }
   .stats strong { display: block; font-family: var(--font-serif); font-size: 2rem; line-height: 1.1; }
   .stats span { color: var(--muted); }
 
@@ -232,7 +232,7 @@ const c = await getPage(Astro, 'home', lang);
   .focus-card p { color: var(--muted); margin: 0; }
   .focus-icon {
     display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 12px;
-    background: color-mix(in srgb, var(--saffron) 22%, transparent); color: var(--accent);
+    background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--accent);
   }
 
   .feeds { gap: 3rem; }
@@ -248,8 +248,8 @@ const c = await getPage(Astro, 'home', lang);
   .feed p { margin: 0; color: var(--muted); }
   .empty { color: var(--muted); }
 
-  .join-band { background: var(--blue); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
-  @media (prefers-color-scheme: dark) { .join-band { background: #12325c; } }
+  .join-band { background: var(--navy); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
+  @media (prefers-color-scheme: dark) { .join-band { background: #15354c; } }
   .join-inner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
-  .join-inner p { margin: 0; max-width: 40rem; color: #dbe6f5; }
+  .join-inner p { margin: 0; max-width: 40rem; color: #e8e3d6; }
 </style>

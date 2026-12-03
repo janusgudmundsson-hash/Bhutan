@@ -1,51 +1,59 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+/* Letur samkvæmt merkjahandbók: Noto Serif í fyrirsagnir, Lato í texta */
+@import '@fontsource-variable/noto-serif';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/400-italic.css';
+@import '@fontsource/lato/700.css';
 
+/* Litir samkvæmt merkjahandbók félagsins (Brand & Communication Guide v0.1, des. 2026):
+   Raven navy #15354C · Raven gold #D2942D · Warm ivory #F8F5ED · Deep night #0E1B2E · White */
 :root {
-  --bg: #fbf8f2;
+  --navy: #15354c;
+  --gold: #d2942d;
+  --ivory: #f8f5ed;
+  --night: #0e1b2e;
+
+  --bg: var(--ivory);
   --surface: #ffffff;
-  --surface-2: #f3eee4;
-  --ink: #18202f;
-  --muted: #586174;
-  --line: #e4ddd0;
-  --blue: #0b3d78;
-  --blue-ink: #0b3d78;
-  --saffron: #f6b41a;
-  --orange: #e5531a;
-  --red: #c8102e;
-  --accent: #c2410c;
+  --surface-2: #efe9dc;
+  --ink: var(--navy);
+  --muted: #4f5d6b;
+  --line: #e3dccd;
+  --blue: var(--navy);
+  --blue-ink: var(--navy);
+  --saffron: var(--gold);
+  --orange: var(--gold);
+  --red: var(--gold);
+  /* Gull er áhersla, ekki textalitur – dekkri gullbrúnn fyrir smáletur (yfirlínur o.fl.) */
+  --accent: #9a5a1c;
   --focus: #2563eb;
   --ok: #166534;
   --ok-bg: #e8f5ec;
   --err: #9f1239;
   --err-bg: #fdecef;
-  --logo-bg: #fff;
-  --logo-ring: #0b3d78;
 
-  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Noto Serif Variable', 'Noto Serif', Georgia, 'Times New Roman', serif;
   --radius: 14px;
   --wrap: 72rem;
-  --shadow: 0 1px 2px rgb(24 32 47 / 0.05), 0 8px 24px rgb(24 32 47 / 0.06);
+  --shadow: 0 1px 2px rgb(21 53 76 / 0.05), 0 8px 24px rgb(21 53 76 / 0.06);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f141d;
-    --surface: #161d29;
-    --surface-2: #1c2533;
-    --ink: #eef1f6;
-    --muted: #a5aec0;
-    --line: #2a3445;
-    --blue-ink: #8fb8ee;
-    --accent: #fb923c;
+    --bg: var(--night);
+    --surface: #152438;
+    --surface-2: #122033;
+    --ink: #f3efe5;
+    --muted: #a9b5c3;
+    --line: #26384e;
+    --blue-ink: #e2b866;
+    --accent: #e2b866;
     --focus: #93c5fd;
     --ok: #86efac;
     --ok-bg: #12291c;
     --err: #fda4af;
     --err-bg: #2d1419;
-    --logo-bg: #f8f6f1;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
     color-scheme: dark;
   }
@@ -71,7 +79,7 @@ body {
 h1, h2, h3, h4 {
   font-family: var(--font-serif);
   line-height: 1.2;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: -0.01em;
   margin: 0 0 0.6em;
   text-wrap: balance;
@@ -109,13 +117,13 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .btn:hover { transform: translateY(-1px); text-decoration: none; }
 .btn-primary { background: var(--blue); color: #fff; }
-.btn-primary:hover { background: #082e5b; }
-.btn-accent { background: var(--saffron); color: #1b1407; }
-.btn-accent:hover { background: #f0a500; }
+.btn-primary:hover { background: #0f2a3e; }
+.btn-accent { background: var(--gold); color: var(--navy); }
+.btn-accent:hover { background: #dda345; }
 .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
 @media (prefers-color-scheme: dark) {
-  .btn-primary { background: #2f6bb5; }
-  .btn-primary:hover { background: #3b7cc9; }
+  .btn-primary { background: var(--gold); color: var(--night); }
+  .btn-primary:hover { background: #dda345; }
 }
 
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
@@ -153,5 +161,5 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Fáni-rönd */
-.flagbar { height: 4px; background: linear-gradient(90deg, var(--blue) 0 25%, var(--red) 25% 37.5%, var(--blue) 37.5% 50%, var(--saffron) 50% 75%, var(--orange) 75% 100%); }
+.flagbar { height: 5px; background: linear-gradient(90deg, var(--navy) 0 50%, var(--gold) 50% 100%); }
 .btn-sm { padding: 0.5rem 1rem; font-size: 0.9rem; white-space: nowrap; }
