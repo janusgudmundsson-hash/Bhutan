@@ -1,9 +1,11 @@
 ---
-// Cloudflare Turnstile ruslpóstvörn. Prófunarlykill er notaður ef PUBLIC_TURNSTILE_SITE_KEY er ekki sett.
+// Cloudflare Turnstile ruslpóstvörn. Opinber lykill (site key) má vera í kóða; leynilykillinn er TURNSTILE_SECRET á Worker.
+// Á localhost er prófunarlykill notaður.
 import type { Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+const local = ['localhost', '127.0.0.1'].includes(Astro.url.hostname);
+const siteKey = local ? '1x00000000000000000000AA' : import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGeIdVkACFedSxfr';
 ---
 <div class="cf-turnstile" data-sitekey={siteKey} data-language={lang} data-theme="auto"></div>
 <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

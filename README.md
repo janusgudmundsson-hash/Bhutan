@@ -75,9 +75,9 @@ Allt neðangreint er innan ókeypis þjónustu Cloudflare.
 3. **Worker tengdur GitHub (Workers Builds):** Workers & Pages → Create → Import a repository → þessi geymsla.
    Build command `npm run build`, deploy command `npx wrangler deploy`. Hver ný útgáfa á framleiðslugreininni fer sjálfkrafa í loftið.
    Ekki kveikja á „Protect with Cloudflare Access“ – stjórnborðið hefur eigin innskráningu.
-4. **Turnstile (ruslpóstvörn):** Turnstile → Add widget → lén vefsins (og `*.workers.dev` slóðin).
-   - Site key → *build*-breyta `PUBLIC_TURNSTILE_SITE_KEY` (Settings → Build → Variables).
-   - Secret key → leyndarmál `TURNSTILE_SECRET` (Settings → Variables and Secrets).
+4. **Turnstile (ruslpóstvörn):** widget „icelandbhutan“ er til (workers.dev-slóðin, icelandbhutan.is, islenskbutanska.is, icelandbhutan.org, localhost).
+   Opinberi lykillinn er í `src/components/Turnstile.astro`; leynilykillinn er leyndarmálið `TURNSTILE_SECRET` á Worker-num.
+   Nýtt lén? Bæta því við undir Turnstile → icelandbhutan → Hostnames.
 5. **Tölvupóstur úr formum (valfrjálst, krefst léns):** Resend-aðgangur, staðfest lén og:
    - `RESEND_API_KEY` (leyndarmál), `MAIL_FROM` t.d. `Íslensk-bútanska félagið <info@icelandbhutan.is>`,
    - `BOARD_EMAILS` – netföng stjórnar sem fá tilkynningu um nýjar umsóknir og fyrirspurnir.
