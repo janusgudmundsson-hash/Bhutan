@@ -113,7 +113,7 @@ export const PAGE_DEFAULTS = {
       newsTitle: 'Fréttir',
       eventsTitle: 'Viðburðir',
       joinTitle: 'Vertu með',
-      joinText: 'Við bjóðum einstaklinga, fyrirtæki og stofnanir sem vilja leggja sitt af mörkum til að efla tengsl Íslands og Bútans velkomin til þátttöku. Stjórn félagsins tekur umsóknir um aðild til afgreiðslu.',
+      joinText: 'Við bjóðum einstaklinga, fyrirtæki og stofnanir sem vilja leggja sitt af mörkum við að efla tengsl Íslands og Bútans að taka þátt í starfsemi félagsins.',
     },
     en: {
       whyImageIS: '',
@@ -137,7 +137,7 @@ export const PAGE_DEFAULTS = {
       newsTitle: 'News',
       eventsTitle: 'Events',
       joinTitle: 'Join us',
-      joinText: 'Membership is open to individuals, companies and institutions that want to strengthen ties between Iceland and Bhutan. The board reviews every application.',
+      joinText: 'We invite individuals, companies and institutions who want to help strengthen ties between Iceland and Bhutan to take part in the Society\'s work.',
     },
   },
   about: {
