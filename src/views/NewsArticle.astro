@@ -1,13 +1,19 @@
 ---
-import { getPage, getCollection, markdown } from '../../server/content';
+import { getPage, getCollection, getMedia, markdown } from '../../server/content';
 import type { NewsItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import { url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
 const t = await getPage(Astro, 'common', lang);
 const item = (await getCollection<NewsItem>(Astro, 'news')).find((n) => n.slug === slug)!;
+const gallery = (
+  await Promise.all((item.gallery ?? []).map(async (g) => ({ ...g, m: await getMedia(Astro, g.id) })))
+).filter((g) => g.m);
+const alt = (m: NonNullable<(typeof gallery)[number]['m']>) => (lang === 'en' ? m.alt_en || m.alt_is : m.alt_is || m.alt_en) ?? '';
+const credit = (c?: string | null) => (c && lang === 'en' ? c.replace(/^Ljósmynd:\s*/i, 'Photo: ') : c);
 ---
 
 <Base lang={lang} route="news" extra={slug} title={item.title[lang]} description={item.summary[lang]}>
@@ -17,12 +23,46 @@ const item = (await getCollection<NewsItem>(Astro, 'news')).find((n) => n.slug =
       <time datetime={item.date}>{t.published} {formatDate(item.date, lang)}</time>
       <h1>{item.title[lang]}</h1>
       <p class="lead">{item.summary[lang]}</p>
+    </div>
+    {item.image && <div class="wrap cover"><Photo id={item.image} lang={lang} eager /></div>}
+    <div class="wrap narrow">
       <div class="prose body" set:html={markdown(item.body[lang])} />
     </div>
+    {
+      gallery.length > 0 && (
+        <div class="wrap gallery">
+          {gallery.map((g) => {
+            const cap = g.caption?.[lang] || (lang === 'en' ? g.caption?.is : g.caption?.en) || '';
+            const by = credit(g.m!.credit);
+            return (
+              <figure>
+                <a href={`/media/${g.id}`} target="_blank" rel="noopener">
+                  <img src={`/media/${g.id}`} alt={cap || alt(g.m!)} width={g.m!.width ?? undefined} height={g.m!.height ?? undefined} loading="lazy" decoding="async" />
+                </a>
+                {(cap || by) && (
+                  <figcaption>
+                    {cap}
+                    {by && <span class="by">{by}</span>}
+                  </figcaption>
+                )}
+              </figure>
+            );
+          })}
+        </div>
+      )
+    }
   </article>
 </Base>
 
 <style>
   time { display: block; color: var(--muted); font-size: 0.9rem; margin: 1.5rem 0 0.5rem; }
   .body { margin-top: 2rem; }
+  .cover { margin-top: 2rem; max-width: 64rem; }
+  .cover :global(.photo) { aspect-ratio: 3 / 2; }
+  .gallery { margin-top: 3rem; max-width: 64rem; columns: 2 20rem; column-gap: 1.25rem; }
+  .gallery figure { break-inside: avoid; margin: 0 0 1.25rem; }
+  .gallery img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--surface-2); }
+  .gallery a:hover img { opacity: 0.92; }
+  .gallery figcaption { font-size: 0.9rem; color: var(--ink); margin-top: 0.45rem; line-height: 1.45; }
+  .gallery .by { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
 </style>

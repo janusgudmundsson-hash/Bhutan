@@ -34,6 +34,17 @@ function cleanItem(def: CollectionDef, input: Record<string, unknown>): { data?:
   const out: Record<string, unknown> = {};
   for (const f of def.fields) {
     const max = f.type === 'markdown' || f.type === 'textarea' ? 20000 : 500;
+    if (f.type === 'gallery') {
+      const arr = Array.isArray(input[f.key]) ? (input[f.key] as Record<string, unknown>[]) : [];
+      out[f.key] = arr
+        .filter((g) => g && typeof g.id === 'string' && /^[a-f0-9]{32}$/.test(g.id))
+        .slice(0, 40)
+        .map((g) => {
+          const c = (g.caption ?? {}) as Record<string, unknown>;
+          return { id: g.id as string, caption: { is: str(c.is, 400).trim(), en: str(c.en, 400).trim() } };
+        });
+      continue;
+    }
     if (f.bilingual) {
       const v = (input[f.key] ?? {}) as Record<string, unknown>;
       out[f.key] = { is: str(v.is, max).trim(), en: str(v.en, max).trim() };

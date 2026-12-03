@@ -145,3 +145,13 @@ summary { cursor: pointer; color: var(--blue-ink); font-size: 0.92rem; }
 .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
 .modal-head h2 { margin: 0; font-size: 1.3rem; }
 .img-field img.wide { width: 16rem; height: 9rem; border-radius: 10px; }
+
+/* Myndir með frétt */
+.admin .gallery-ed { display: grid; gap: 0.6rem; margin: 0.4rem 0 0.6rem; }
+.admin .gal-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 0.8rem; align-items: center; padding: 0.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--surface, #fff); }
+.admin .gal-row img { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; }
+.admin .gal-cap { display: grid; gap: 0.35rem; }
+.admin .gal-cap label { display: flex; gap: 0.5rem; align-items: center; }
+.admin .gal-cap input { flex: 1; }
+.admin .gal-act { display: flex; gap: 0.2rem; }
+@media (max-width: 640px) { .admin .gal-row { grid-template-columns: 80px 1fr; } .admin .gal-row img { width: 80px; height: 60px; } .admin .gal-act { grid-column: 1 / -1; justify-content: flex-end; } }

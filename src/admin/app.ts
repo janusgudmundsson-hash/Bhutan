@@ -494,7 +494,8 @@ async function viewCollection(key: string) {
   const v = setView(def.label, h('a', { class: 'btn btn-primary btn-sm', href: `#/c/${key}/new`, text: `+ Nýr ${def.itemLabel}`.replace('Nýr frétt', 'Ný frétt') }));
   let items: Item[] = (await api(`collections/${key}`)).items;
   const hasDate = def.fields.some((f) => f.key === 'date');
-  const hasPhoto = def.fields.some((f) => f.type === 'image');
+  const imgKey = def.fields.find((f) => f.type === 'image')?.key ?? '';
+  const hasPhoto = !!imgKey;
   const draw = () => {
     if (!items.length) {
       v.replaceChildren(h('p', { class: 'empty', text: `Ekkert hér enn. Smelltu á „+ Nýr ${def.itemLabel}“ til að bæta við.` }));
@@ -516,7 +517,7 @@ async function viewCollection(key: string) {
     v.replaceChildren(h('div', { class: 'table-wrap' }, h('table', { class: 'table' },
       h('thead', null, h('tr', null, hasPhoto ? h('th', null) : null, h('th', { text: 'Heiti' }), hasDate ? h('th', { text: 'Dagsetning' }) : null, h('th', { text: 'Staða' }), h('th'))),
       h('tbody', null, ...items.map((it, i) => h('tr', null,
-        hasPhoto ? h('td', null, it.photo ? h('img', { class: 'thumb', src: `/media/${it.photo}`, alt: '' }) : h('span', { class: 'thumb', style: 'display:inline-block' })) : null,
+        hasPhoto ? h('td', null, it[imgKey] ? h('img', { class: 'thumb', src: `/media/${it[imgKey]}?s=t`, alt: '' }) : h('span', { class: 'thumb', style: 'display:inline-block' })) : null,
         h('td', null, h('a', { href: `#/c/${key}/${it._id}`, text: titleOf(def, it) })),
         hasDate ? h('td', { text: it.date ? new Date(it.date).toLocaleDateString('is-IS') : '' }) : null,
         h('td', null, h('span', { class: 'status', 'data-s': it._published ? 'paid' : 'draft', text: it._published ? 'Birt' : 'Falið' })),
@@ -721,7 +722,7 @@ async function viewItem(key: string, id: string) {
   const data: Record<string, Json> = {};
   for (const f of def.fields) {
     const cur = item?.[f.key];
-    data[f.key] = f.bilingual ? { is: cur?.is ?? '', en: cur?.en ?? '' } : cur ?? (f.type === 'select' ? f.options?.[0]?.value ?? '' : f.type === 'date' && isNew ? new Date().toISOString().slice(0, 10) : '');
+    data[f.key] = f.type === 'gallery' ? (Array.isArray(cur) ? cur.map((g: Json) => ({ id: g.id, caption: { is: g.caption?.is ?? '', en: g.caption?.en ?? '' } })) : []) : f.bilingual ? { is: cur?.is ?? '', en: cur?.en ?? '' } : cur ?? (f.type === 'select' ? f.options?.[0]?.value ?? '' : f.type === 'date' && isNew ? new Date().toISOString().slice(0, 10) : '');
   }
   const published = h('input', { type: 'checkbox', checked: item ? item._published : true });
   const saveBtn = h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: 'Vista' });
@@ -744,6 +745,34 @@ async function viewItem(key: string, id: string) {
       const type = f.type === 'date' ? 'date' : f.type === 'time' ? 'time' : f.type === 'url' ? 'url' : 'text';
       return h('input', { type, value: val, placeholder: f.type === 'url' ? 'https://' : '', on });
     };
+    if (f.type === 'gallery') {
+      const list: { id: string; caption: { is: string; en: string } }[] = data[f.key];
+      const box = h('div', { class: 'gallery-ed' });
+      const files = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+      const move = (i: number, d: number) => { const j = i + d; if (j < 0 || j >= list.length) return; [list[i], list[j]] = [list[j], list[i]]; changed(); draw(); };
+      const draw = () => box.replaceChildren(
+        ...list.map((g, i) => h('div', { class: 'gal-row' },
+          h('img', { src: `/media/${g.id}?s=t`, alt: '' }),
+          h('div', { class: 'gal-cap' }, ...LANGS.map((l) => h('label', null, h('span', { class: 'lang-tag', text: LANG_NAME[l] }),
+            h('input', { type: 'text', value: g.caption[l], placeholder: 'Myndatexti', on: { input: (e: Event) => { g.caption[l] = (e.target as HTMLInputElement).value; changed(); } } })))),
+          h('div', { class: 'gal-act' },
+            h('button', { class: 'icon-btn', type: 'button', text: '↑', title: 'Færa upp', disabled: i === 0, on: { click: () => move(i, -1) } }),
+            h('button', { class: 'icon-btn', type: 'button', text: '↓', title: 'Færa niður', disabled: i === list.length - 1, on: { click: () => move(i, 1) } }),
+            h('button', { class: 'icon-btn', type: 'button', text: '×', title: 'Taka úr fréttinni', on: { click: () => { list.splice(i, 1); changed(); draw(); } } })))),
+        list.length ? '' : h('p', { class: 'muted small', text: 'Engar myndir enn.' }));
+      files.addEventListener('change', async () => {
+        const fl = [...(files.files || [])];
+        for (const [n, x] of fl.entries()) {
+          try { toast(`Hleð upp mynd ${n + 1} af ${fl.length}…`); list.push({ id: await uploadImage(x), caption: { is: '', en: '' } }); changed(); draw(); } catch (e) { fail(e); }
+        }
+        files.value = '';
+        toast('Myndir komnar – mundu að vista.');
+      });
+      draw();
+      return h('div', { class: 'fld' }, lbl, box, h('div', { class: 'actions' },
+        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: '+ Velja úr myndabanka', on: { click: async () => { const m = await pickImage(); if (m) { list.push({ id: m.id, caption: { is: '', en: '' } }); changed(); draw(); } } } }),
+        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: '+ Hlaða upp myndum', on: { click: () => files.click() } }), files));
+    }
     if (f.type === 'image') {
       const wide = key !== 'board';
       const img = h('img', { alt: '', class: wide ? 'wide' : '', src: data[f.key] ? `/media/${data[f.key]}?s=t` : '', hidden: !data[f.key] });

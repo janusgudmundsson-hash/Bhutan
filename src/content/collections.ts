@@ -6,7 +6,7 @@ import { events } from '../data/events';
 import { focusAreas, FOCUS_ICONS } from '../data/focus';
 
 export type Bi = { is: string; en: string };
-export type FieldType = 'text' | 'textarea' | 'markdown' | 'date' | 'time' | 'url' | 'select' | 'image' | 'slug';
+export type FieldType = 'text' | 'textarea' | 'markdown' | 'date' | 'time' | 'url' | 'select' | 'image' | 'gallery' | 'slug';
 export type FieldDef = {
   key: string;
   label: string;
@@ -28,7 +28,8 @@ export type CollectionDef = {
   defaults: () => Record<string, unknown>[];
 };
 
-export type NewsItem = { slug: string; date: string; title: Bi; summary: Bi; body: Bi };
+export type GalleryItem = { id: string; caption: Bi };
+export type NewsItem = { slug: string; date: string; title: Bi; summary: Bi; body: Bi; image?: string; gallery?: GalleryItem[] };
 export type EventItem = { date: string; time?: string; title: Bi; location: Bi; description: Bi; link?: string };
 export type BoardItem = { name: string; role: Bi; country: 'IS' | 'BT'; bio?: Bi; photo?: string };
 export type FocusItem = { slug: string; icon: string; title: Bi; short: Bi; body: Bi };
@@ -73,6 +74,8 @@ export const COLLECTIONS: Record<string, CollectionDef> = {
       { key: 'slug', label: 'Slóð', type: 'slug', help: 'Myndast sjálfkrafa úr íslensku fyrirsögninni ef autt.' },
       { key: 'summary', label: 'Inngangur', type: 'textarea', bilingual: true, required: true },
       { key: 'body', label: 'Meginmál', type: 'markdown', bilingual: true },
+      { key: 'image', label: 'Aðalmynd', type: 'image', help: 'Birtist efst í fréttinni og í fréttalistanum. Lýsing og höfundur koma úr myndabankanum.' },
+      { key: 'gallery', label: 'Myndir með fréttinni', type: 'gallery', help: 'Birtast neðst í fréttinni. Hægt er að skrifa myndatexta á íslensku og ensku við hverja mynd.' },
     ],
     defaults: () => news.map((n) => ({ ...n, body: { is: n.body.is.join('\n\n'), en: n.body.en.join('\n\n') } })),
   },

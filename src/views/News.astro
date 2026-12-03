@@ -3,6 +3,7 @@ import { getPage, getCollection } from '../../server/content';
 import type { NewsItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
 import { url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -18,11 +19,14 @@ const c = await getPage(Astro, 'news', lang);
     <div class="wrap narrow">
       <ul class="list">
         {items.map((n) => (
-          <li>
+          <li class:list={[{ 'has-img': n.image }]}>
+            {n.image && <a class="thumb" href={url(lang, 'news', n.slug)} tabindex="-1" aria-hidden="true"><Photo id={n.image} lang={lang} credit="" /></a>}
+            <div>
             <time datetime={n.date}>{formatDate(n.date, lang)}</time>
             <h2><a href={url(lang, 'news', n.slug)}>{n.title[lang]}</a></h2>
             <p>{n.summary[lang]}</p>
             <a href={url(lang, 'news', n.slug)} aria-hidden="true" tabindex="-1">{t.readMore} →</a>
+            </div>
           </li>
         ))}
       </ul>
@@ -34,6 +38,9 @@ const c = await getPage(Astro, 'news', lang);
   .list { list-style: none; padding: 0; margin: 0; }
   .list li { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
   .list li:first-child { padding-top: 0; }
+  .list li.has-img { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; align-items: start; }
+  .thumb :global(.photo) { aspect-ratio: 3 / 2; }
+  @media (max-width: 600px) { .list li.has-img { grid-template-columns: 1fr; gap: 0.8rem; } }
   time { color: var(--muted); font-size: 0.9rem; }
   h2 { font-size: 1.5rem; margin: 0.3rem 0 0.5rem; }
   h2 a { color: var(--ink); text-decoration: none; }

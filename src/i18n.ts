@@ -53,12 +53,16 @@ export const SITE = {
 };
 
 
+const MONTHS: Record<Lang, string[]> = {
+  is: ['janúar', 'febrúar', 'mars', 'apríl', 'maí', 'júní', 'júlí', 'ágúst', 'september', 'október', 'nóvember', 'desember'],
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+};
+
+// Sniðið er smíðað handvirkt því keyrsluumhverfi Cloudflare styður ekki íslensk dagsetningasnið.
 export function formatDate(iso: string, lang: Lang): string {
-  const d = new Date(iso + 'T12:00:00Z');
-  return d.toLocaleDateString(lang === 'is' ? 'is-IS' : 'en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  if (!m) return iso;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const month = MONTHS[lang]?.[mo - 1] ?? MONTHS.en[mo - 1];
+  return lang === 'is' ? `${d}. ${month} ${y}` : `${d} ${month} ${y}`;
 }
