@@ -101,7 +101,10 @@ export const PAGE_DEFAULTS = {
       whyTitle: 'Margt sameinar þjóðirnar',
       why: [
         'Þótt meira en 8.000 kílómetrar skilji Ísland og Bútan að eiga þjóðirnar margt sameiginlegt. Báðar eru fámennar, búa í nágrenni stórvelda og hafa varðveitt tungu sína, menningu og sérkenni. Náttúran hefur sett svip sinn á sögu beggja landa og mótað líf fólksins sem þar býr.',
-        'Bæði löndin framleiða nær allt rafmagn sitt úr endurnýjanlegum orkugjöfum. Saga þeirra sýnir jafnframt að áhrif þjóða ráðast ekki af stærð þeirra. Ísland ruddi brautina með útfærslu fiskveiðilögsögunnar í 200 sjómílur og varð fyrst ríkja til að kjósa konu forseta í almennum kosningum þegar Vigdís Finnbogadóttir var kjörin árið 1980. Bútan hefur vakið athygli um allan heim fyrir áherslu sína á verga þjóðarhamingju og velferð fólks. Á þessum og fjölmörgum öðrum sviðum geta þjóðirnar lært hvor af annarri.',
+        'Bútan og Ísland eiga margt sameiginlegt. Bæði eru smáríki á milli stórvelda og framleiða nær allt rafmagn sitt úr endurnýjanlegum orkugjöfum. Þau hafa jafnframt sýnt að stærð þjóða takmarkar ekki áhrif þeirra á alþjóðavettvangi.',
+        'Bútan hefur vakið heimsathygli með því að gera verga þjóðarhamingju (e. Gross National Happiness) að leiðarljósi í stefnumótun, þar sem meðal annars er horft til heilsu, menntunar, lífskjara og nýtingar tíma. Að frumkvæði Bútans samþykktu Sameinuðu þjóðirnar árið 2011 ályktun um mikilvægi hamingju og velferðar í samfélagsþróun.',
+        'Ísland, sem er meðal hamingjusömustu þjóða heims, hefur einnig rutt brautina á alþjóðavettvangi með útfærslu fiskveiðilögsögunnar í 200 sjómílur. Þá markaði Ísland tímamót í jafnréttisbaráttunni árið 1980 þegar Vigdís Finnbogadóttir varð fyrst kvenna í heiminum til að hljóta kjör sem þjóðhöfðingi í almennum kosningum.',
+        'Þrátt fyrir mikla landfræðilega fjarlægð má finna fjölmargar hliðstæður í sögu og menningu þjóðanna, ekki síst í áherslu þeirra á sjálfstæði, varðveislu menningararfs og nánum tengslum við náttúruna. Jafnvel hrafninn skipar sérstakan sess í menningararfi beggja þjóða. Í þessum hliðstæðum felast fjölmörg tækifæri til samstarfs og þjóðirnar geta jafnframt lært mikið hvor af annarri.',
       ],
       stats: [
         { n: '8.000+', l: 'km á milli landanna' },
