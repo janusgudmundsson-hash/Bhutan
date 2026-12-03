@@ -39,25 +39,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: var(--night);
-    --surface: #152438;
-    --surface-2: #122033;
-    --ink: #f3efe5;
-    --muted: #a9b5c3;
-    --line: #26384e;
-    --blue-ink: #e2b866;
-    --accent: #e2b866;
-    --focus: #93c5fd;
-    --ok: #86efac;
-    --ok-bg: #12291c;
-    --err: #fda4af;
-    --err-bg: #2d1419;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.25);
-    color-scheme: dark;
-  }
-}
 
 *,
 *::before,
@@ -121,10 +102,6 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-accent { background: var(--gold); color: var(--navy); }
 .btn-accent:hover { background: #dda345; }
 .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
-@media (prefers-color-scheme: dark) {
-  .btn-primary { background: var(--gold); color: var(--night); }
-  .btn-primary:hover { background: #dda345; }
-}
 
 .section { padding-block: clamp(3rem, 7vw, 5.5rem); }
 .section-alt { background: var(--surface-2); }
