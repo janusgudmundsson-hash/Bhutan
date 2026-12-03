@@ -25,7 +25,7 @@ export const news: NewsItem[] = [
       is: [
         'Íslensk-bútanska félagið var stofnað miðvikudaginn 25. nóvember 2026. Stofnfundurinn fór fram með fjarfundarbúnaði og sátu hann fjórir stofnendur félagsins. Á fundinum var gengið frá samþykktum félagsins á íslensku og ensku og fyrsta stjórn þess kjörin.',
         'Markmið félagsins er að efla tengsl Íslands og Bútans og skapa vettvang fyrir aukið samstarf þjóðanna, ekki síst á sviði viðskipta og menntunar. Þá verður lögð áhersla á samstarf á sviði orkumála, ferðaþjónustu, menningar, rannsókna og nýsköpunar.',
-        'Janus Arn Guðmundsson var kjörinn formaður félagsins. Með honum í stjórn sitja Ngawang Gyeltshen, Valgeir Guðmundur Magnússon og Þengill Björnsson.',
+        'Janus Arn Guðmundsson var kjörinn formaður stjórnar félagsins. Með honum í stjórn sitja Ngawang Gyeltshen, Valgeir Guðmundur Magnússon og Þengill Björnsson.',
         'Félagið er óháð stjórnmálasamtökum og ekki rekið í hagnaðarskyni. Einstaklingar, fyrirtæki og stofnanir sem vilja taka þátt í starfi þess geta sótt um aðild hér á vefnum.',
       ],
       en: [
