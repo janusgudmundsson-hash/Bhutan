@@ -100,11 +100,10 @@ export const PAGE_DEFAULTS = {
       cta2: 'Um félagið',
       whyTitle: 'Margt sameinar þjóðirnar',
       why: [
-        'Þótt meira en 8.000 kílómetrar skilji Ísland og Bútan að eiga þjóðirnar margt sameiginlegt. Báðar eru fámennar, búa í nágrenni stórvelda og hafa varðveitt tungu sína, menningu og sérkenni. Náttúran hefur sett svip sinn á sögu beggja landa og mótað líf fólksins sem þar býr.',
-        'Bútan og Ísland eiga margt sameiginlegt. Bæði eru smáríki á milli stórvelda og framleiða nær allt rafmagn sitt úr endurnýjanlegum orkugjöfum. Þau hafa jafnframt sýnt að stærð þjóða takmarkar ekki áhrif þeirra á alþjóðavettvangi.',
-        'Bútan hefur vakið heimsathygli með því að gera verga þjóðarhamingju (e. Gross National Happiness) að leiðarljósi í stefnumótun, þar sem meðal annars er horft til heilsu, menntunar, lífskjara og nýtingar tíma. Að frumkvæði Bútans samþykktu Sameinuðu þjóðirnar árið 2011 ályktun um mikilvægi hamingju og velferðar í samfélagsþróun.',
-        'Ísland, sem er meðal hamingjusömustu þjóða heims, hefur einnig rutt brautina á alþjóðavettvangi með útfærslu fiskveiðilögsögunnar í 200 sjómílur. Þá markaði Ísland tímamót í jafnréttisbaráttunni árið 1980 þegar Vigdís Finnbogadóttir varð fyrst kvenna í heiminum til að hljóta kjör sem þjóðhöfðingi í almennum kosningum.',
-        'Þrátt fyrir mikla landfræðilega fjarlægð má finna fjölmargar hliðstæður í sögu og menningu þjóðanna, ekki síst í áherslu þeirra á sjálfstæði, varðveislu menningararfs og nánum tengslum við náttúruna. Jafnvel hrafninn skipar sérstakan sess í menningararfi beggja þjóða. Í þessum hliðstæðum felast fjölmörg tækifæri til samstarfs og þjóðirnar geta jafnframt lært mikið hvor af annarri.',
+        'Þótt meira en 8.000 kílómetrar skilji Ísland og Bútan að eiga þjóðirnar margt sameiginlegt. Báðar eru fámennar, búa í nágrenni stórvelda og hafa varðveitt tungu sína, menningu og sérkenni. Náttúran hefur mótað sögu þeirra og líf íbúanna og bæði löndin framleiða nær allt rafmagn sitt úr endurnýjanlegum orkugjöfum.',
+        'Saga þjóðanna sýnir jafnframt að áhrif á alþjóðavettvangi ráðast ekki af stærð þeirra. Bútan hefur vakið heimsathygli með því að gera verga þjóðarhamingju (e. Gross National Happiness) að leiðarljósi í stefnumótun, þar sem meðal annars er horft til heilsu, menntunar, lífskjara og nýtingar tíma. Að frumkvæði Bútans samþykktu Sameinuðu þjóðirnar árið 2011 ályktun um mikilvægi hamingju og velferðar í samfélagsþróun.',
+        'Ísland, sem er meðal hamingjusömustu þjóða heims, ruddi brautina með útfærslu fiskveiðilögsögunnar í 200 sjómílur og markaði tímamót í jafnréttisbaráttunni árið 1980 þegar Vigdís Finnbogadóttir varð fyrst kvenna í heiminum til að hljóta kjör sem þjóðhöfðingi í almennum kosningum.',
+        'Hliðstæðurnar ná einnig til menningararfs þjóðanna. Hrafninn, þjóðarfugl Bútans, skipar sérstakan sess í íslenskri goðafræði, þjóðsögum og bókmenntum. Í þessum fjölbreyttu hliðstæðum felast tækifæri til að styrkja tengsl þjóðanna, efla samstarf og læra hvor af annarri.',
       ],
       stats: [
         { n: '8.000+', l: 'km á milli landanna' },
