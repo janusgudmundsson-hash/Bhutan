@@ -64,7 +64,7 @@ const c = await getPage(Astro, 'countries', lang);
     table, tbody, tr, th, td { display: block; }
     tbody tr { padding: 0.9rem 1rem; border-bottom: 1px solid var(--line); }
     tbody tr:last-child { border-bottom: 0; }
-    tbody th { padding: 0 0 0.45rem !important; border: 0 !important; font-weight: 700; color: var(--ink); }
+    tbody th { padding: 0 0 0.45rem !important; border: 0 !important; width: auto !important; font-weight: 700; color: var(--ink) !important; }
     tbody td { padding: 0.2rem 0 0.2rem 4.5rem !important; border: 0 !important; position: relative; }
     tbody td::before { content: attr(data-label); position: absolute; left: 0; top: 0.2rem; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
   }
