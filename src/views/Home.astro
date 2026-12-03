@@ -38,7 +38,7 @@ const c = await getPage(Astro, 'home', lang);
                 decoding="async"
               />
               {(s.caption?.[lang] || s.credit) && (
-                <figcaption>{[s.caption?.[lang], s.credit].filter(Boolean).join(' · ')}</figcaption>
+                <figcaption>{[s.caption?.[lang], lang === 'en' ? s.credit?.replace(/^Ljósmynd:\s*/i, 'Photo: ') : s.credit].filter(Boolean).join(' · ')}</figcaption>
               )}
             </figure>
           ))}

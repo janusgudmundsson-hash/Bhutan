@@ -7,7 +7,8 @@ interface Props { id?: string | null; lang: Lang; class?: string; alt?: string; 
 const { id, lang, class: cls, alt, credit, eager, position } = Astro.props;
 const m = await getMedia(Astro, id);
 const altText = alt ?? (lang === 'en' ? m?.alt_en || m?.alt_is : m?.alt_is || m?.alt_en) ?? '';
-const by = credit ?? m?.credit;
+const raw = credit ?? m?.credit;
+const by = raw && lang === 'en' ? raw.replace(/^Ljósmynd:\s*/i, 'Photo: ') : raw;
 ---
 {
   m && (
