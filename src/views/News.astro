@@ -40,7 +40,7 @@ const c = await getPage(Astro, 'news', lang);
   .list li:first-child { padding-top: 0; }
   .list li.has-img { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem; align-items: start; }
   .thumb :global(.photo) { aspect-ratio: 3 / 2; }
-  @media (max-width: 600px) { .list li.has-img { grid-template-columns: 1fr; gap: 0.8rem; } }
+  @media (max-width: 600px) { .list li.has-img { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; } .list h2 { font-size: 1.25rem; } }
   time { color: var(--muted); font-size: 0.9rem; }
   h2 { font-size: 1.5rem; margin: 0.3rem 0 0.5rem; }
   h2 a { color: var(--ink); text-decoration: none; }

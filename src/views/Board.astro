@@ -46,7 +46,8 @@ const initials = (n: string) => {
 <style>
   .board { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
   @media (min-width: 760px) { .board { grid-template-columns: repeat(2, 1fr); } }
-  .member { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1.25rem; align-items: start; }
+  .member { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+  @media (max-width: 420px) { .member { grid-template-columns: 4.75rem minmax(0, 1fr); gap: 1rem; } }
   @media (min-width: 1000px) { .member { grid-template-columns: 8rem 1fr; } }
   .photo { width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
   .placeholder {
@@ -54,7 +55,7 @@ const initials = (n: string) => {
     background: linear-gradient(135deg, #0b3d78, #2c5d97);
   }
   .placeholder.bt { background: linear-gradient(135deg, #f6b41a, #e5531a); color: #1b1407; }
-  .member h2 { font-size: 1.3rem; margin-bottom: 0.2rem; }
+  .member h2 { font-size: 1.3rem; margin-bottom: 0.2rem; overflow-wrap: break-word; hyphens: auto; }
   .role { color: var(--accent); font-weight: 600; margin-bottom: 0.6rem; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
   .bio { color: var(--muted); margin: 0; }
   .term { margin-top: 2rem; color: var(--muted); }
