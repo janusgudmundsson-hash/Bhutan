@@ -1,7 +1,8 @@
 ---
+import { getPage } from '../../server/content';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
-import { LOCALES, LANG_NAMES, LANG_SHORT, SITE, UI, url, type Lang, type RouteKey } from '../i18n';
+import { LOCALES, LANG_NAMES, LANG_SHORT, SITE, url, type Lang, type RouteKey } from '../i18n';
 
 interface Props {
   lang: Lang;
@@ -14,7 +15,7 @@ interface Props {
 }
 
 const { lang, route, title, description, extra = '', noindex = false } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
 const siteName = SITE.name[lang];
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const desc =

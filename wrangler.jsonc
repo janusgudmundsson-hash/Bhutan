@@ -1,0 +1,28 @@
+// Cloudflare Workers – stillingar. Sjá README.md um uppsetningu.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "icelandbhutan",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "assets": { "binding": "ASSETS", "directory": "./dist" },
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ibs-db",
+      // Stofnaður 3. des. 2026 í Vestur-Evrópu (WEUR)
+      "database_id": "7f996a6a-cebf-4a45-b18f-6894b3a8d1cb",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Netföng stjórnar sem fá tilkynningar, aðskilin með kommu
+    "BOARD_EMAILS": "",
+    // Sendandi tölvupósta, t.d. "Íslensk-bútanska félagið <info@icelandbhutan.is>"
+    "MAIL_FROM": ""
+  }
+  // Leyndarmál (sett í stjórnborði Cloudflare eða með `npx wrangler secret put NAFN`):
+  //   TURNSTILE_SECRET – leynilykill Turnstile
+  //   RESEND_API_KEY   – lykill fyrir sendingu tölvupósts (valfrjálst)
+}

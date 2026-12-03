@@ -1,17 +1,15 @@
 ---
+import { getPage, getCollection } from '../../server/content';
+import type { NewsItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { UI, url, formatDate, type Lang } from '../i18n';
-import { news } from '../data/news';
+import { url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
-const items = [...news].sort((a, b) => b.date.localeCompare(a.date));
-const c = {
-  is: { title: 'Fréttir', lead: 'Fréttir og tilkynningar frá félaginu.' },
-  en: { title: 'News', lead: 'News and announcements from the Society.' },
-}[lang];
+const t = await getPage(Astro, 'common', lang);
+const items = await getCollection<NewsItem>(Astro, 'news');
+const c = await getPage(Astro, 'news', lang);
 ---
 
 <Base lang={lang} route="news" title={c.title}>

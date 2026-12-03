@@ -1,5 +1,5 @@
 // Tungumál og slóðir vefsins.
-// Til að bæta dzongkha við: bæta 'dz' í LOCALES, slóðum í ROUTES og texta í UI.
+// Til að bæta dzongkha við: bæta 'dz' í LOCALES og slóðum í ROUTES, og texta í src/content/pages.ts.
 
 export const LOCALES = ['is', 'en'] as const;
 export type Lang = (typeof LOCALES)[number];
@@ -52,94 +52,6 @@ export const SITE = {
   },
 };
 
-export const UI = {
-  is: {
-    skip: 'Fara beint í efni',
-    menu: 'Valmynd',
-    close: 'Loka',
-    join: 'Gerast félagi',
-    langLabel: 'Tungumál',
-    nav: {
-      about: 'Um félagið',
-      board: 'Stjórn',
-      bylaws: 'Samþykktir',
-      focus: 'Áherslusvið',
-      countries: 'Ísland & Bútan',
-      events: 'Viðburðir',
-      news: 'Fréttir',
-      contact: 'Hafa samband',
-    },
-    footer: {
-      tagline: 'Óháð félag sem eflir tengsl Íslands og Bútans. Ekki rekið í hagnaðarskyni.',
-      seat: 'Heimili',
-      kt: 'Kennitala',
-      email: 'Netfang',
-      privacy: 'Persónuverndarstefna',
-      bylaws: 'Samþykktir',
-      follow: 'Fylgdu okkur',
-    },
-    readMore: 'Lesa meira',
-    allNews: 'Allar fréttir',
-    allEvents: 'Allir viðburðir',
-    published: 'Birt',
-    upcoming: 'Á döfinni',
-    past: 'Liðnir viðburðir',
-    noEvents: 'Engir viðburðir eru á dagskrá eins og er. Félagsmenn fá tilkynningu þegar næsti viðburður er ákveðinn.',
-    backToNews: 'Til baka í fréttir',
-    form: {
-      required: 'skylda',
-      optional: 'valfrjálst',
-      submit: 'Senda',
-      sending: 'Sendi…',
-      errorGeneric: 'Ekki tókst að senda. Reyndu aftur eða sendu okkur tölvupóst.',
-      errorCaptcha: 'Staðfesting mistókst. Endurhlaðið síðunni og reynið aftur.',
-      errorFields: 'Vinsamlega fylltu út reiti sem eru merktir sem skylda.',
-    },
-  },
-  en: {
-    skip: 'Skip to content',
-    menu: 'Menu',
-    close: 'Close',
-    join: 'Become a member',
-    langLabel: 'Language',
-    nav: {
-      about: 'About',
-      board: 'Board',
-      bylaws: 'Articles of Association',
-      focus: 'Focus areas',
-      countries: 'Iceland & Bhutan',
-      events: 'Events',
-      news: 'News',
-      contact: 'Contact',
-    },
-    footer: {
-      tagline: 'An independent association strengthening ties between Iceland and Bhutan. Not for profit.',
-      seat: 'Registered seat',
-      kt: 'Reg. no.',
-      email: 'Email',
-      privacy: 'Privacy policy',
-      bylaws: 'Articles of Association',
-      follow: 'Follow us',
-    },
-    readMore: 'Read more',
-    allNews: 'All news',
-    allEvents: 'All events',
-    published: 'Published',
-    upcoming: 'Upcoming',
-    past: 'Past events',
-    noEvents: 'There are no events scheduled at the moment. Members are notified as soon as the next event is confirmed.',
-    backToNews: 'Back to news',
-    form: {
-      required: 'required',
-      optional: 'optional',
-      submit: 'Send',
-      sending: 'Sending…',
-      errorGeneric: 'Something went wrong. Please try again or email us.',
-      errorCaptcha: 'Verification failed. Please reload the page and try again.',
-      errorFields: 'Please fill in all fields marked as required.',
-    },
-  },
-} as const;
 
 export function formatDate(iso: string, lang: Lang): string {
   const d = new Date(iso + 'T12:00:00Z');

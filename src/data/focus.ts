@@ -107,3 +107,16 @@ export const focusAreas: FocusArea[] = [
     },
   },
 ];
+
+
+/** Tákn sem hægt er að velja fyrir áherslusvið (SVG-slóðir, 24×24). */
+export const FOCUS_ICONS: Record<string, { label: string; path: string }> = {
+  business: { label: 'Bygging (viðskipti)', path: 'M4 20h16M6 20V9l6-4 6 4v11M10 20v-5h4v5' },
+  energy: { label: 'Sól (orka)', path: 'M12 3v4M12 17v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M3 12h4M17 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8M12 9a3 3 0 100 6 3 3 0 000-6z' },
+  tourism: { label: 'Fjöll (ferðaþjónusta)', path: 'M3 20l6-10 4 6 3-4 5 8H3zM16 6a2 2 0 100-4 2 2 0 000 4z' },
+  education: { label: 'Hattur (menntun)', path: 'M2 9l10-5 10 5-10 5L2 9zM6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6' },
+  culture: { label: 'Hjarta (menning)', path: 'M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z' },
+  projects: { label: 'Stjarna (verkefni)', path: 'M12 2l2.9 6.9L22 10l-5.5 4.7L18.2 22 12 18.3 5.8 22l1.7-7.3L2 10l7.1-1.1z' },
+  globe: { label: 'Hnöttur', path: 'M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z' },
+  leaf: { label: 'Lauf (umhverfi)', path: 'M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7' },
+};

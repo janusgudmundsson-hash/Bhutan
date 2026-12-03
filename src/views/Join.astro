@@ -1,110 +1,19 @@
 ---
+import { getPage, getCollection } from '../../server/content';
+import type { FocusItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Turnstile from '../components/Turnstile.astro';
 import '../styles/forms.css';
-import { UI, url, type Lang } from '../i18n';
-import { focusAreas } from '../data/focus';
+import { url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
 const f = t.form;
 
-const c = {
-  is: {
-    title: 'Gerast félagi',
-    lead: 'Félagið er opið öllum sem vilja efla tengsl Íslands og Bútans – einstaklingum, fyrirtækjum og stofnunum.',
-    typesTitle: 'Aðildarflokkar',
-    types: [
-      { h: 'Almennir félagsmenn', p: 'Einstaklingar sem styðja tilgang félagsins. Hafa málfrelsi, tillögurétt og atkvæðisrétt á félagsfundum.' },
-      { h: 'Aðildarfyrirtæki', p: 'Fyrirtæki, stofnanir og önnur félög. Tilnefna allt að tvo fulltrúa sem taka þátt í starfi, viðburðum og nefndum félagsins og hafa málfrelsi og tillögurétt á félagsfundum.' },
-      { h: 'Heiðursfélagar', p: 'Stjórn útnefnir heiðursfélaga fyrir sérstök störf í þágu tengsla landanna. Ekki er sótt um heiðursaðild.' },
-    ],
-    feeTitle: 'Árgjald',
-    fee: 'Félagsmenn greiða árlegt félagsgjald sem stjórn ákveður. Lægra gjald er fyrir námsmenn og félagsmenn búsetta erlendis. Upplýsingar um gjald og greiðslu berast í tölvupósti þegar stjórn hefur samþykkt umsókn.',
-    processTitle: 'Hvernig fer umsókn fram?',
-    process: [
-      'Þú fyllir út umsóknina hér að neðan.',
-      'Þú færð staðfestingu á að umsókn hafi borist.',
-      'Stjórn fer yfir umsóknina, sbr. 5. gr. samþykkta.',
-      'Þegar umsókn er samþykkt færðu upplýsingar um árgjald og greiðslu með millifærslu.',
-    ],
-    formTitle: 'Umsókn um aðild',
-    applyAs: 'Ég sæki um sem',
-    asPerson: 'Einstaklingur', asPersonHint: 'Almennur félagsmaður',
-    asOrg: 'Fyrirtæki eða stofnun', asOrgHint: 'Aðildarfyrirtæki',
-    you: 'Upplýsingar um þig',
-    name: 'Fullt nafn', email: 'Netfang', emailHint: 'Notað m.a. til að boða aðalfund.', phone: 'Símanúmer',
-    country: 'Búsetuland', address: 'Heimilisfang',
-    kt: 'Kennitala', ktHint: 'Ef þú hefur íslenska kennitölu.',
-    student: 'Ég er í námi', school: 'Skóli',
-    org: 'Upplýsingar um fyrirtæki eða stofnun',
-    orgName: 'Heiti', orgReg: 'Kennitala / skráningarnúmer', orgCountry: 'Land', orgAddress: 'Heimilisfang', orgWeb: 'Vefsíða',
-    orgField: 'Starfssvið', orgFieldHint: 'Stutt lýsing á starfsemi.',
-    contactPerson: 'Tengiliður', cName: 'Nafn', cTitle: 'Starfsheiti', cEmail: 'Netfang', cPhone: 'Sími',
-    reps: 'Fulltrúar í starfi félagsins', repsHint: 'Allt að tveir fulltrúar, sbr. 5. gr. b. Getur verið sami aðili og tengiliður.',
-    rep: (n: number) => `Fulltrúi ${n}`,
-    inKind: 'Við höfum áhuga á að leggja fram aðstöðu, þjónustu eða vinnu í stað félagsgjalds (sbr. 6. gr.)',
-    orgTerms: 'Ég staðfesti að aðild veitir ekki heimild til að koma fram í nafni félagsins eða nota heiti þess eða merki í markaðsskyni nema með samþykki stjórnar.',
-    more: 'Áhugi og tengsl',
-    interests: 'Áhugasvið', other: 'Annað',
-    connection: 'Tengsl við Bútan eða Ísland', connectionHint: 'Segðu okkur stuttlega frá áhuga þínum eða tengslum.',
-    heard: 'Hvernig heyrðir þú af félaginu?',
-    consent: 'Samþykki',
-    agreeBylaws: 'Ég styð tilgang félagsins og hef kynnt mér', bylawsLink: 'samþykktir þess',
-    agreePrivacy: 'Ég hef lesið', privacyLink: 'persónuverndarstefnu félagsins',
-    newsletter: 'Ég vil fá fréttabréf og tilkynningar um viðburði í tölvupósti.',
-    submit: 'Senda umsókn',
-    ok: 'Takk fyrir! Umsókn þín hefur borist. Stjórn fer yfir hana og hefur samband við þig í tölvupósti.',
-  },
-  en: {
-    title: 'Become a member',
-    lead: 'The Society is open to everyone who wants to strengthen ties between Iceland and Bhutan – individuals, companies and institutions.',
-    typesTitle: 'Membership categories',
-    types: [
-      { h: 'Ordinary members', p: 'Individuals who support the purpose of the Society. They may speak, make proposals and vote at general meetings.' },
-      { h: 'Member companies', p: 'Companies, institutions and other organisations. Each appoints up to two representatives who take part in the Society\'s work, events and committees, and may speak and make proposals at general meetings.' },
-      { h: 'Honorary members', p: 'Appointed by the board for outstanding contributions to relations between the two countries. Honorary membership cannot be applied for.' },
-    ],
-    feeTitle: 'Annual fee',
-    fee: 'Members pay an annual fee set by the board. A reduced fee applies to students and to members resident outside Iceland. Details of the fee and how to pay are sent by email once the board has approved your application.',
-    processTitle: 'How it works',
-    process: [
-      'Fill in the application below.',
-      'You receive a confirmation that we have received it.',
-      'The board reviews the application, as set out in Article 5 of the Articles of Association.',
-      'Once approved, you receive details of the annual fee and how to pay by bank transfer.',
-    ],
-    formTitle: 'Membership application',
-    applyAs: 'I am applying as',
-    asPerson: 'An individual', asPersonHint: 'Ordinary member',
-    asOrg: 'A company or institution', asOrgHint: 'Member company',
-    you: 'About you',
-    name: 'Full name', email: 'Email', emailHint: 'Used, among other things, for notice of the Annual General Meeting.', phone: 'Phone',
-    country: 'Country of residence', address: 'Address',
-    kt: 'Icelandic ID number (kennitala)', ktHint: 'Only if you have one.',
-    student: 'I am a student', school: 'School / university',
-    org: 'About the company or institution',
-    orgName: 'Name', orgReg: 'Registration number', orgCountry: 'Country', orgAddress: 'Address', orgWeb: 'Website',
-    orgField: 'Field of activity', orgFieldHint: 'A short description.',
-    contactPerson: 'Contact person', cName: 'Name', cTitle: 'Job title', cEmail: 'Email', cPhone: 'Phone',
-    reps: 'Representatives', repsHint: 'Up to two representatives, cf. Article 5(b). May be the same person as the contact.',
-    rep: (n: number) => `Representative ${n}`,
-    inKind: 'We are interested in contributing facilities, services or work in place of the membership fee (cf. Article 6)',
-    orgTerms: 'I confirm that membership does not entitle us to act on behalf of the Society or to use its name or logo for marketing purposes without the consent of the board.',
-    more: 'Interests',
-    interests: 'Areas of interest', other: 'Other',
-    connection: 'Connection to Bhutan or Iceland', connectionHint: 'Tell us briefly about your interest or connection.',
-    heard: 'How did you hear about the Society?',
-    consent: 'Consent',
-    agreeBylaws: 'I support the purpose of the Society and have read its', bylawsLink: 'Articles of Association',
-    agreePrivacy: 'I have read the Society\'s', privacyLink: 'privacy policy',
-    newsletter: 'I would like to receive newsletters and event announcements by email.',
-    submit: 'Submit application',
-    ok: 'Thank you! Your application has been received. The board will review it and get back to you by email.',
-  },
-}[lang];
+const c = await getPage(Astro, 'join', lang);
+const focusAreas = await getCollection<FocusItem>(Astro, 'focus');
 
 const msgs = JSON.stringify({ ok: c.ok, error: f.errorGeneric, captcha: f.errorCaptcha, fields: f.errorFields, sending: f.sending });
 ---
@@ -184,7 +93,7 @@ const msgs = JSON.stringify({ ok: c.ok, error: f.errorGeneric, captcha: f.errorC
           <p class="hint">{c.repsHint}</p>
           {[1, 2].map((n) => (
             <div class="fields two rep">
-              <div class="field span-2 rep-h">{c.rep(n)}{n === 1 ? <span class="req">({f.required})</span> : <span class="opt">({f.optional})</span>}</div>
+              <div class="field span-2 rep-h">{`${c.rep} ${n}`}{n === 1 ? <span class="req">({f.required})</span> : <span class="opt">({f.optional})</span>}</div>
               <div class="field"><label for={`r${n}-name`}>{c.cName}</label><input id={`r${n}-name`} name={`rep${n}_name`} type="text" required={n === 1} maxlength="200" /></div>
               <div class="field"><label for={`r${n}-email`}>{c.cEmail}</label><input id={`r${n}-email`} name={`rep${n}_email`} type="email" required={n === 1} maxlength="200" /></div>
               <div class="field span-2"><label for={`r${n}-title`}>{c.cTitle}</label><input id={`r${n}-title`} name={`rep${n}_title`} type="text" maxlength="200" /></div>
@@ -201,7 +110,7 @@ const msgs = JSON.stringify({ ok: c.ok, error: f.errorGeneric, captcha: f.errorC
           <div class="field">
             <span class="label">{c.interests}<span class="opt">({f.optional})</span></span>
             <div class="checks cols">
-              {focusAreas.map((a) => <label class="check"><input type="checkbox" name="interests" value={a.id} /> {a.title[lang]}</label>)}
+              {focusAreas.map((a) => <label class="check"><input type="checkbox" name="interests" value={a.slug} /> {a.title[lang]}</label>)}
               <label class="check"><input type="checkbox" name="interests" value="other" /> {c.other}</label>
             </div>
           </div>

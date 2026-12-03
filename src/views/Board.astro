@@ -1,30 +1,15 @@
 ---
+import { getPage, getCollection } from '../../server/content';
+import type { BoardItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { UI, url, type Lang } from '../i18n';
-import { board } from '../data/board';
+import { url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
-const c = {
-  is: {
-    title: 'Stjórn',
-    lead: 'Stjórn félagsins er kjörin á aðalfundi til eins árs í senn. Samkvæmt samþykktum er leitast við að í stjórn sitji bæði íslenskir og bútanskir ríkisborgarar.',
-    bioPending: 'Æviágrip væntanlegt.',
-    term: 'Fyrsta stjórn var kjörin á stofnfundi 25. nóvember 2026.',
-    country: { IS: 'Ísland', BT: 'Bútan' },
-    contact: 'Hafa samband við stjórn',
-  },
-  en: {
-    title: 'Board',
-    lead: 'The board is elected at the Annual General Meeting for a term of one year. Under the Articles of Association, the board seeks to include both Icelandic and Bhutanese citizens.',
-    bioPending: 'Biography coming soon.',
-    term: 'The first board was elected at the founding meeting on 25 November 2026.',
-    country: { IS: 'Iceland', BT: 'Bhutan' },
-    contact: 'Contact the board',
-  },
-}[lang];
+const t = await getPage(Astro, 'common', lang);
+const c = await getPage(Astro, 'board', lang);
+const board = await getCollection<BoardItem>(Astro, 'board');
 const initials = (n: string) => {
   const w = n.split(' ').filter(Boolean);
   return (w[0][0] + w[w.length - 1][0]).toUpperCase();
@@ -40,14 +25,14 @@ const initials = (n: string) => {
           board.map((m) => (
             <li class="card member">
               {m.photo ? (
-                <img class="photo" src={m.photo} alt={m.name} width="160" height="160" loading="lazy" />
+                <img class="photo" src={`/media/${m.photo}`} alt={m.name} width="160" height="160" loading="lazy" />
               ) : (
                 <div class={`photo placeholder ${m.country === 'BT' ? 'bt' : 'is'}`} aria-hidden="true">{initials(m.name)}</div>
               )}
               <div>
                 <h2>{m.name}</h2>
                 <p class="role">{m.role[lang]} <span class="tag">{c.country[m.country]}</span></p>
-                <p class="bio">{m.bio ? m.bio[lang] : <em>{c.bioPending}</em>}</p>
+                <p class="bio">{m.bio?.[lang] ? m.bio[lang] : <em>{c.bioPending}</em>}</p>
               </div>
             </li>
           ))

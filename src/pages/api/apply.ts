@@ -1,10 +1,13 @@
 // POST /api/apply – umsókn um aðild.
-import { asLang, boardEmails, clean, EMAIL_RE, respond, sendMail, verifyTurnstile, type Env } from '../../server/lib';
-import { SITE } from '../../src/i18n';
+import { asLang, boardEmails, clean, EMAIL_RE, respond, sendMail, verifyTurnstile} from '../../../server/lib';
+import { getEnv } from '../../../server/env';
+import type { APIRoute } from 'astro';
+import { SITE } from '../../i18n';
 
-const INTERESTS = ['business', 'energy', 'tourism', 'education', 'culture', 'projects', 'other'];
+const INTEREST_RE = /^[a-z0-9-]{1,60}$/;
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const POST: APIRoute = async ({ request }) => {
+  const env = getEnv();
   let form: FormData;
   try {
     form = await request.formData();
@@ -30,7 +33,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     phone: g('phone', 50),
     country: g('country', 100),
     address: g('address', 300),
-    interests: form.getAll('interests').map(String).filter((x) => INTERESTS.includes(x)),
+    interests: form.getAll('interests').map(String).filter((x) => INTEREST_RE.test(x)).slice(0, 20),
     connection: g('connection', 2000),
     heard_from: g('heard_from', 300),
     newsletter: yes('newsletter'),

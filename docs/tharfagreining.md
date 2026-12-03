@@ -20,6 +20,7 @@ Drög 2 · 2. desember 2026 (uppfært með ákvörðunum formanns)
 | 9 | Fyrirspurnarform | **Já** – á „Hafa samband“, vistað á stjórnarsvæði. |
 | 10 | Efnisumsjón | Stjórnarmenn fá **ekki GitHub-aðgang** strax. Efni (fréttir, viðburðir, stjórn) er uppfært í gegnum formann. Stjórnarsvæði umsókna notar Cloudflare Access og krefst ekki GitHub. |
 | 11 | Samfélagsmiðlar | **Facebook og LinkedIn** – tenglar settir inn þegar síður eru stofnaðar. |
+| 12 | Stjórnborð (breytt 3. des.) | **Eigið stjórnborð með valmynd vinstra megin**: allur texti allra síða, fréttir, viðburðir, stjórn (með myndum) og áherslusvið eru uppfærð þar á íslensku og ensku. Stjórnandi bætir við notendum. Innskráning með netfangi og lykilorði; Cloudflare Access er ekki notað. Vefurinn keyrir því á **Cloudflare Workers** (í stað Pages) með efni í D1. Lýsingar á Pages/Access í köflum hér að neðan eiga við upphaflegu tillöguna. |
 
 ---
 

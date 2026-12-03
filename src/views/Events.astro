@@ -1,19 +1,18 @@
 ---
+import { getPage, getCollection, markdown } from '../../server/content';
+import type { EventItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { UI, url, formatDate, type Lang } from '../i18n';
-import { events } from '../data/events';
+import { url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
+const events = await getCollection<EventItem>(Astro, 'events');
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
-const c = {
-  is: { title: 'Viðburðir', lead: 'Fundir, kynningar, fyrirlestrar og menningarviðburðir á vegum félagsins.', join: 'Félagsmenn fá boð á alla viðburði.' },
-  en: { title: 'Events', lead: 'Meetings, presentations, lectures and cultural events organised by the Society.', join: 'Members are invited to all events.' },
-}[lang];
+const c = await getPage(Astro, 'events', lang);
 ---
 
 <Base lang={lang} route="events" title={c.title}>
@@ -28,7 +27,7 @@ const c = {
             <div>
               <h3>{e.link ? <a href={e.link}>{e.title[lang]}</a> : e.title[lang]}</h3>
               <p class="loc">{e.location[lang]}</p>
-              <p>{e.description[lang]}</p>
+              <div class="desc" set:html={markdown(e.description?.[lang])} />
             </div>
           </li>
         ))}</ul>

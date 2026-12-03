@@ -1,65 +1,23 @@
 ---
+import { getPage, getCollection } from '../../server/content';
+import type { EventItem, FocusItem, NewsItem } from '../content/collections';
+import { FOCUS_ICONS } from '../data/focus';
 import Base from '../layouts/Base.astro';
 import HeroArt from '../components/HeroArt.astro';
 import Icon from '../components/Icon.astro';
-import { SITE, UI, url, formatDate, type Lang } from '../i18n';
-import { focusAreas } from '../data/focus';
-import { news } from '../data/news';
-import { events } from '../data/events';
+import { SITE, url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
+const focusAreas = await getCollection<FocusItem>(Astro, 'focus');
+const news = await getCollection<NewsItem>(Astro, 'news');
+const events = await getCollection<EventItem>(Astro, 'events');
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
-const latest = [...news].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+const latest = news.slice(0, 3);
 
-const c = {
-  is: {
-    eyebrow: 'Ísland · Bútan',
-    title: 'Tvær fjallaþjóðir, ein vinátta',
-    lead: 'Íslensk-bútanska félagið eflir tengsl Íslands og Bútans – einkum á sviði viðskipta og menntunar – og ræktar vináttu og samskipti milli þjóðanna tveggja.',
-    cta2: 'Um félagið',
-    whyTitle: 'Langt á milli, margt sameiginlegt',
-    why: [
-      'Ísland og Bútan liggja meira en 8.000 kílómetra hvort frá öðru, en eiga ótrúlega margt sameiginlegt. Bæði eru fámenn fjallalönd, mótuð af jöklum, ám og náttúruöflum, sem búa í nágrenni við mun stærri ríki – og hafa varðveitt tungumál sitt, hefðir og sérkenni.',
-      'Bæði lönd fá nær allt sitt rafmagn úr endurnýjanlegum orkugjöfum og hvort um sig hefur gefið heiminum hugmynd: Bútan verga þjóðarhamingju og Ísland jafnrétti, allt frá kjöri Vigdísar Finnbogadóttur árið 1980.',
-    ],
-    stats: [
-      { n: '8.000+', l: 'km á milli landanna' },
-      { n: '< 1,2 m.', l: 'íbúar samanlagt' },
-      { n: '~100%', l: 'endurnýjanlegt rafmagn í báðum löndum' },
-    ],
-    focusTitle: 'Áherslusvið',
-    focusLead: 'Félagið starfar á sex meginsviðum sem byggja á samþykktum þess.',
-    newsTitle: 'Fréttir',
-    eventsTitle: 'Viðburðir',
-    joinTitle: 'Vertu með',
-    joinText: 'Félagið er opið einstaklingum, fyrirtækjum og stofnunum sem vilja efla tengsl Íslands og Bútans. Stjórn fer yfir allar umsóknir.',
-  },
-  en: {
-    eyebrow: 'Iceland · Bhutan',
-    title: 'Two mountain nations, one friendship',
-    lead: 'The Iceland–Bhutan Society strengthens ties between Iceland and Bhutan – particularly in trade and education – and fosters friendship and exchange between the two nations.',
-    cta2: 'About the Society',
-    whyTitle: 'Far apart, much alike',
-    why: [
-      'Iceland and Bhutan lie more than 8,000 kilometres apart, yet they have a remarkable amount in common. Both are small mountain nations shaped by glaciers, rivers and powerful natural forces, living alongside much larger powers – and both have kept their language, traditions and identity.',
-      'Both draw almost all their electricity from renewable sources, and each has offered the world an idea: Bhutan, Gross National Happiness; Iceland, equality – from the election of Vigdís Finnbogadóttir in 1980 onwards.',
-    ],
-    stats: [
-      { n: '8,000+', l: 'km between the two countries' },
-      { n: '< 1.2 m', l: 'people combined' },
-      { n: '~100%', l: 'renewable electricity in both' },
-    ],
-    focusTitle: 'Focus areas',
-    focusLead: 'The Society works in six main areas set out in its Articles of Association.',
-    newsTitle: 'News',
-    eventsTitle: 'Events',
-    joinTitle: 'Join us',
-    joinText: 'Membership is open to individuals, companies and institutions that want to strengthen ties between Iceland and Bhutan. The board reviews every application.',
-  },
-}[lang];
+const c = await getPage(Astro, 'home', lang);
 ---
 
 <Base lang={lang} route="home">
@@ -98,8 +56,8 @@ const c = {
         {
           focusAreas.map((f) => (
             <li class="card focus-card">
-              <span class="focus-icon"><Icon d={f.icon} /></span>
-              <h3><a href={`${url(lang, 'focus')}#${f.id}`}>{f.title[lang]}</a></h3>
+              <span class="focus-icon"><Icon d={FOCUS_ICONS[f.icon]?.path ?? FOCUS_ICONS.globe.path} /></span>
+              <h3><a href={`${url(lang, 'focus')}#${f.slug}`}>{f.title[lang]}</a></h3>
               <p>{f.short[lang]}</p>
             </li>
           ))

@@ -1,7 +1,10 @@
 // POST /api/contact – fyrirspurn af „Hafa samband“.
-import { asLang, boardEmails, clean, EMAIL_RE, respond, sendMail, verifyTurnstile, type Env } from '../../server/lib';
+import { asLang, boardEmails, clean, EMAIL_RE, respond, sendMail, verifyTurnstile} from '../../../server/lib';
+import { getEnv } from '../../../server/env';
+import type { APIRoute } from 'astro';
 
-export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+export const POST: APIRoute = async ({ request }) => {
+  const env = getEnv();
   let form: FormData;
   try {
     form = await request.formData();

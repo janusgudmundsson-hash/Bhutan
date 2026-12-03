@@ -1,25 +1,17 @@
 ---
+import { getPage, getCollection, markdown } from '../../server/content';
+import type { FocusItem } from '../content/collections';
+import { FOCUS_ICONS } from '../data/focus';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
-import { UI, url, type Lang } from '../i18n';
-import { focusAreas } from '../data/focus';
+import { url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
-const c = {
-  is: {
-    title: 'Áherslusvið',
-    lead: 'Samkvæmt samþykktum leggur félagið sérstaka áherslu á viðskipti og menntun og starfar á sex meginsviðum.',
-    cta: 'Hefur þú hugmynd að samstarfi eða verkefni? Hafðu samband við stjórn.',
-  },
-  en: {
-    title: 'Focus areas',
-    lead: 'Under its Articles of Association, the Society places particular emphasis on trade and education, and works in six main areas.',
-    cta: 'Do you have an idea for cooperation or a project? Get in touch with the board.',
-  },
-}[lang];
+const t = await getPage(Astro, 'common', lang);
+const c = await getPage(Astro, 'focus', lang);
+const focusAreas = await getCollection<FocusItem>(Astro, 'focus');
 ---
 
 <Base lang={lang} route="focus" title={c.title}>
@@ -28,11 +20,11 @@ const c = {
     <div class="wrap">
       <div class="areas">
         {focusAreas.map((f) => (
-          <section id={f.id} class="area">
-            <span class="icon"><Icon d={f.icon} size={28} /></span>
+          <section id={f.slug} class="area">
+            <span class="icon"><Icon d={FOCUS_ICONS[f.icon]?.path ?? FOCUS_ICONS.globe.path} size={28} /></span>
             <div>
               <h2>{f.title[lang]}</h2>
-              {f.body[lang].map((p) => <p>{p}</p>)}
+              <div set:html={markdown(f.body[lang])} />
             </div>
           </section>
         ))}

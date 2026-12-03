@@ -1,38 +1,16 @@
 ---
+import { getPage } from '../../server/content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Turnstile from '../components/Turnstile.astro';
 import '../styles/forms.css';
-import { SITE, UI, url, type Lang } from '../i18n';
+import { SITE, url, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
 const f = t.form;
-const c = {
-  is: {
-    title: 'Hafa samband',
-    lead: 'Hefur þú spurningu, hugmynd að samstarfi eða viltu koma á framfæri ábendingu? Sendu okkur línu.',
-    formTitle: 'Senda fyrirspurn',
-    name: 'Nafn', email: 'Netfang', subject: 'Efni', message: 'Skilaboð',
-    agree: 'Ég samþykki að félagið vinni upplýsingarnar til að svara fyrirspurninni, sbr.', privacyLink: 'persónuverndarstefnu',
-    ok: 'Takk fyrir! Skilaboðin hafa borist og við svörum eins fljótt og auðið er.',
-    infoTitle: 'Upplýsingar',
-    emailL: 'Netfang', seatL: 'Heimili', ktL: 'Kennitala',
-    joinQ: 'Viltu gerast félagi?', joinA: 'Sæktu um aðild hér',
-  },
-  en: {
-    title: 'Contact',
-    lead: 'Do you have a question, an idea for cooperation or a suggestion? Send us a message.',
-    formTitle: 'Send a message',
-    name: 'Name', email: 'Email', subject: 'Subject', message: 'Message',
-    agree: 'I agree that the Society may process this information in order to reply, as described in its', privacyLink: 'privacy policy',
-    ok: 'Thank you! Your message has been received and we will reply as soon as possible.',
-    infoTitle: 'Details',
-    emailL: 'Email', seatL: 'Registered seat', ktL: 'Reg. no.',
-    joinQ: 'Want to become a member?', joinA: 'Apply here',
-  },
-}[lang];
+const c = await getPage(Astro, 'contact', lang);
 const msgs = JSON.stringify({ ok: c.ok, error: f.errorGeneric, captcha: f.errorCaptcha, fields: f.errorFields, sending: f.sending });
 ---
 

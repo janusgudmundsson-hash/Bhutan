@@ -1,12 +1,13 @@
 ---
+import { getPage, getCollection, markdown } from '../../server/content';
+import type { NewsItem } from '../content/collections';
 import Base from '../layouts/Base.astro';
-import { UI, url, formatDate, type Lang } from '../i18n';
-import { news } from '../data/news';
+import { url, formatDate, type Lang } from '../i18n';
 
 interface Props { lang: Lang; slug: string }
 const { lang, slug } = Astro.props;
-const t = UI[lang];
-const item = news.find((n) => n.slug === slug)!;
+const t = await getPage(Astro, 'common', lang);
+const item = (await getCollection<NewsItem>(Astro, 'news')).find((n) => n.slug === slug)!;
 ---
 
 <Base lang={lang} route="news" extra={slug} title={item.title[lang]} description={item.summary[lang]}>
@@ -16,7 +17,7 @@ const item = news.find((n) => n.slug === slug)!;
       <time datetime={item.date}>{t.published} {formatDate(item.date, lang)}</time>
       <h1>{item.title[lang]}</h1>
       <p class="lead">{item.summary[lang]}</p>
-      <div class="prose body">{item.body[lang].map((p) => <p>{p}</p>)}</div>
+      <div class="prose body" set:html={markdown(item.body[lang])} />
     </div>
   </article>
 </Base>

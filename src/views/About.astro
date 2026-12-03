@@ -1,40 +1,18 @@
 ---
+import { getPage } from '../../server/content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { SITE, UI, url, type Lang } from '../i18n';
+import { SITE, url, type Lang } from '../i18n';
 import bylaws from '../data/bylaws.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
 const art = (n: string) => bylaws[lang].flatMap((c) => c.articles).find((a) => a.num === n)!;
 const purpose = art('2');
 const means = art('3');
 
-const c = {
-  is: {
-    title: 'Um félagið',
-    lead: 'Íslensk-bútanska félagið var stofnað 25. nóvember 2026. Það er óháð stjórnmálasamtökum og ekki rekið í hagnaðarskyni.',
-    names: 'Heiti félagsins',
-    purpose: 'Tilgangur',
-    means: 'Leiðir að tilgangi',
-    membership: 'Aðild',
-    membershipText: 'Félagið er opið einstaklingum sem styðja tilgang þess, auk fyrirtækja, stofnana og annarra félaga sem gerast aðildarfyrirtæki. Stjórn getur einnig útnefnt heiðursfélaga.',
-    more: 'Nánar',
-    langs: ['á íslensku', 'á ensku', 'á dzongkha, ríkismáli Bútans'],
-  },
-  en: {
-    title: 'About the Society',
-    lead: 'The Iceland–Bhutan Society was founded on 25 November 2026. It is independent of political organisations and not operated for profit.',
-    names: 'Name of the Society',
-    purpose: 'Purpose',
-    means: 'How we work',
-    membership: 'Membership',
-    membershipText: 'Membership is open to individuals who support the Society\'s purpose, as well as companies, institutions and other organisations as member companies. The board may also appoint honorary members.',
-    more: 'More',
-    langs: ['in Icelandic', 'in English', 'in Dzongkha, the national language of Bhutan'],
-  },
-}[lang];
+const c = await getPage(Astro, 'about', lang);
 const nameRows = [SITE.name.is, SITE.name.en, SITE.name.dz];
 ---
 

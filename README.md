@@ -2,46 +2,45 @@
 
 **Iceland–Bhutan Society · Iceland Bhutan Thuenlam Tshogpa**
 
-Kyrrstæður vefur (Astro) á **Cloudflare Pages** með umsóknarformi, fyrirspurnarformi og lokuðu stjórnarsvæði.
+Vefur (Astro) á **Cloudflare Workers** með gagnagrunni (D1), umsóknarformi, fyrirspurnarformi og stjórnborði þar sem stjórn breytir öllum texta og efni.
 Þarfagreining: [`docs/tharfagreining.md`](docs/tharfagreining.md).
 
 ## Uppbygging
 
 | Mappa / skrá | Innihald |
 |---|---|
-| `src/i18n.ts` | Tungumál, slóðir, heiti, netfang, kennitala, samfélagsmiðlar og fastur texti |
-| `src/data/board.ts` | Stjórn – nöfn, hlutverk, myndir og æviágrip |
-| `src/data/news.ts` | Fréttir |
-| `src/data/events.ts` | Viðburðir |
-| `src/data/focus.ts` | Áherslusvið |
-| `src/data/bylaws.json` | Samþykktir (íslenska og enska), unnar úr undirrituðu skjali – án kennitalna |
-| `src/views/` | Ein skrá fyrir hverja síðu, með texta á báðum málum |
-| `src/pages/admin/` | Stjórnarsvæði |
-| `functions/api/` | Bakendi: `apply` (umsókn), `contact` (fyrirspurn), `admin/*` |
-| `server/lib.ts` | Sameiginleg föll (Turnstile, tölvupóstur, innskráning stjórnar) |
+| `src/content/pages.ts` | Sjálfgefinn texti allra síðna (íslenska og enska). Breytingar í stjórnborði vistast í D1 ofan á þennan texta. |
+| `src/content/collections.ts` | Fréttir, viðburðir, stjórn og áherslusvið – reitir og upphafsgögn |
+| `src/data/` | Upphafsgögn og samþykktir (`bylaws.json`, án kennitalna) |
+| `src/i18n.ts` | Tungumál, slóðir, netfang, kennitala, samfélagsmiðlar |
+| `src/views/` | Útlit hverrar síðu |
+| `src/pages/admin/`, `src/admin/app.ts` | Stjórnborð |
+| `src/pages/api/` | Bakendi: `apply`, `contact`, `admin/*` |
+| `server/` | Innskráning (`auth.ts`), efni úr gagnagrunni (`content.ts`), Turnstile og tölvupóstur (`lib.ts`) |
 | `migrations/` | Gagnagrunnstöflur (Cloudflare D1) |
+| `scripts/create-admin.mjs` | Býr til fyrsta stjórnanda |
 
 Slóðir: `/is/…` og `/en/…`. Dzongkha (`/dz/`) bætist við síðar – sjá athugasemd efst í `src/i18n.ts`.
 
-## Algengar breytingar
+## Stjórnborðið – `/admin`
 
-- **Kennitala komin:** setja í `SITE.kennitala` í `src/i18n.ts` – birtist sjálfkrafa í fæti, á „Hafa samband“ og í persónuverndarstefnu.
-- **Mynd og æviágrip stjórnarmanns:** setja mynd í `public/images/board/<nafn>.jpg` (ferningur, a.m.k. 600×600) og fylla út `photo` og `bio` í `src/data/board.ts`.
-- **Ný frétt:** bæta við efst í `src/data/news.ts` (sama `slug` á báðum málum).
-- **Nýr viðburður:** bæta við í `src/data/events.ts`. Liðnir viðburðir færast sjálfkrafa neðar.
-- **Facebook / LinkedIn:** setja slóðir í `SITE.social` í `src/i18n.ts`.
+Innskráning með netfangi og lykilorði. Valmynd vinstra megin:
+
+- **Yfirlit** – fjöldi nýrra umsókna, félaga og fyrirspurna.
+- **Umsóknir** – *Ný → Samþykkt → Greitt*, eða *Synjað / Úrsögn*; athugasemd stjórnar; félagaskrá sem CSV.
+- **Fyrirspurnir** – af „Hafa samband“, með „Svara“ og „Merkja afgreitt“.
+- **Efni** – Fréttir, Viðburðir, Stjórn (með myndum) og Áherslusvið: bæta við, breyta, fela, raða og eyða.
+- **Texti á síðum** – allur texti allra síðna, íslenska og enska hlið við hlið. „Færa aftur í upphaflegan texta“ afturkallar breytingar.
+- **Notendur** (aðeins stjórnendur) – bæta við stjórnarmönnum; þeir fá bráðabirgðalykilorð og velja sér nýtt við fyrstu innskráningu. Gleymt lykilorð: stjórnandi smellir á „Nýtt lykilorð“.
+- **Aðgangurinn minn** – skipta um lykilorð.
+
+Hlutverk: *Stjórnandi* getur allt; *Ritstjóri* getur allt nema haft umsjón með notendum.
 
 ## Staðbundin keyrsla
 
 ```bash
 npm install
 ```
-
-```bash
-npm run dev
-```
-
-Til að prófa form og stjórnarsvæði með gagnagrunni:
 
 ```bash
 cp .dev.vars.example .dev.vars
@@ -52,48 +51,39 @@ npm run db:migrate:local
 ```
 
 ```bash
-npm run build && npm run preview
+node scripts/create-admin.mjs netfang@daemi.is "Nafn" --local
 ```
 
-Þá er vefurinn á http://localhost:8788 og stjórnarsvæðið á http://localhost:8788/admin/.
+```bash
+npm run preview
+```
+
+Vefurinn er þá á http://localhost:8787 og stjórnborðið á http://localhost:8787/admin.
 
 ## Uppsetning á Cloudflare (einu sinni)
 
 Allt neðangreint er innan ókeypis þjónustu Cloudflare.
 
-1. **Cloudflare-aðgangur** – helst stofnaður á sameiginlegt netfang félagsins. Bjóða stjórnarmönnum aðgang ef þörf krefur.
-2. **Gagnagrunnur (D1):**
-   ```bash
-   npx wrangler d1 create ibs-db
-   ```
-   Setja `database_id` sem birtist í `wrangler.toml`, og keyra síðan:
+1. **Gagnagrunnur (D1)** `ibs-db` er til (Vestur-Evrópa); auðkenni hans er í `wrangler.jsonc`. Eftir nýjar töflur:
    ```bash
    npm run db:migrate:remote
    ```
-3. **Pages-verkefni:** Workers & Pages → Create → Pages → tengja GitHub-geymsluna.
-   Build command: `npm run build` · Build output: `dist`.
-   Undir *Settings → Bindings* tengja D1-grunninn `ibs-db` sem `DB` (ef það kemur ekki sjálfkrafa úr `wrangler.toml`).
-4. **Turnstile (ruslpóstvörn):** Turnstile → Add widget → lén vefsins.
-   - Site key → umhverfisbreyta `PUBLIC_TURNSTILE_SITE_KEY` (Build-breyta í Pages).
-   - Secret key → leyndarmál `TURNSTILE_SECRET`.
-5. **Stjórnarsvæði (Cloudflare Access / Zero Trust):** Access → Applications → Add → Self-hosted.
-   - Slóðir: `<lén>/admin/*` og `<lén>/api/admin/*` (líka `*.pages.dev` slóðin).
-   - Policy: *Allow* – *Emails* – netföng allra stjórnarmanna. Innskráning með einnota kóða í tölvupósti.
-   - Setja `ACCESS_TEAM_DOMAIN` (t.d. `felagid.cloudflareaccess.com`) og `ACCESS_AUD` (Application Audience Tag) í breytur verkefnisins.
-6. **Tölvupóstur úr formum (valfrjálst, krefst léns):** stofna aðgang hjá Resend, staðfesta lénið og setja:
+2. **Fyrsti stjórnandi:**
+   ```bash
+   node scripts/create-admin.mjs netfang@daemi.is "Nafn"
+   ```
+3. **Worker tengdur GitHub (Workers Builds):** Workers & Pages → Create → Import a repository → þessi geymsla.
+   Build command `npm run build`, deploy command `npx wrangler deploy`. Hver ný útgáfa á framleiðslugreininni fer sjálfkrafa í loftið.
+   Ekki kveikja á „Protect with Cloudflare Access“ – stjórnborðið hefur eigin innskráningu.
+4. **Turnstile (ruslpóstvörn):** Turnstile → Add widget → lén vefsins (og `*.workers.dev` slóðin).
+   - Site key → *build*-breyta `PUBLIC_TURNSTILE_SITE_KEY` (Settings → Build → Variables).
+   - Secret key → leyndarmál `TURNSTILE_SECRET` (Settings → Variables and Secrets).
+5. **Tölvupóstur úr formum (valfrjálst, krefst léns):** Resend-aðgangur, staðfest lén og:
    - `RESEND_API_KEY` (leyndarmál), `MAIL_FROM` t.d. `Íslensk-bútanska félagið <info@icelandbhutan.is>`,
    - `BOARD_EMAILS` – netföng stjórnar sem fá tilkynningu um nýjar umsóknir og fyrirspurnir.
-   Án þessa vistast umsóknir samt og sjást á stjórnarsvæðinu.
-7. **Lén:** Pages → Custom domains → `icelandbhutan.is`. Fyrir `islenskbutanska.is` og `icelandbhutan.org`: bæta lénum við Cloudflare og búa til *Redirect Rules* á `https://icelandbhutan.is/is/` og `/en/`.
-8. **Netföng:** Email → Email Routing → `info@`, `stjorn@` o.fl. áframsend á netföng stjórnarmanna.
-9. **Vefmælingar:** Web Analytics → kveikja fyrir verkefnið (engar vafrakökur).
+   Án þessa vistast umsóknir samt og sjást í stjórnborðinu.
+6. **Lén:** Worker → Settings → Domains & Routes → `icelandbhutan.is`. Fyrir `islenskbutanska.is` og `icelandbhutan.org`: *Redirect Rules* á `https://icelandbhutan.is/is/` og `/en/`.
+7. **Netföng:** Email → Email Routing → `info@`, `stjorn@` o.fl. áframsend á netföng stjórnarmanna.
+8. **Vefmælingar:** Web Analytics (engar vafrakökur).
 
-## Stjórnarsvæðið
-
-`/admin/` – aðeins fyrir netföng sem skráð eru í Access.
-
-- Umsóknir flokkaðar eftir stöðu: *Ný → Samþykkt → Greitt*, eða *Synjað / Úrsögn*.
-- Athugasemd stjórnar við hverja umsókn; skráð er hver breytti stöðu síðast.
-- **Félagaskrá** sótt sem CSV (opnast í Excel og Google Sheets).
-- Fyrirspurnir af „Hafa samband“ með „Svara“ og „Merkja afgreitt“.
-- Hægt er að eyða umsókn eða fyrirspurn varanlega (t.d. að beiðni viðkomandi eða 12 mánuðum eftir úrsögn, sbr. persónuverndarstefnu).
+Persónuupplýsingum í umsóknum og fyrirspurnum má eyða varanlega í stjórnborðinu (t.d. að beiðni viðkomandi eða 12 mánuðum eftir úrsögn, sbr. persónuverndarstefnu).

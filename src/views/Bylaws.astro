@@ -1,33 +1,17 @@
 ---
+import { getPage } from '../../server/content';
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { UI, type Lang } from '../i18n';
+import { type Lang } from '../i18n';
 import bylaws from '../data/bylaws.json';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = UI[lang];
+const t = await getPage(Astro, 'common', lang);
 const chapters = bylaws[lang];
-const c = {
-  is: {
-    title: 'Samþykktir',
-    lead: 'Samþykktir Íslensk-bútanska félagsins, samþykktar á stofnfundi 25. nóvember 2026.',
-    toc: 'Efnisyfirlit',
-    chapter: (n: string) => `${n}. kafli`,
-    art: (n: string) => (n.endsWith('a') ? `${n.slice(0, -1)}. gr. a` : `${n}. gr.`),
-    note: 'Samþykktirnar eru birtar á íslensku og í enskri þýðingu. Ef misræmi er á milli gildir íslenski textinn.',
-    signed: 'Samþykkt á stofnfundi í Reykjavík 25. nóvember 2026. Stjórn: Janus Arn Guðmundsson (formaður), Ngawang Gyeltshen, Valgeir Guðmundur Magnússon og Þengill Björnsson.',
-  },
-  en: {
-    title: 'Articles of Association',
-    lead: 'Articles of Association of the Iceland–Bhutan Society, adopted at the founding meeting on 25 November 2026.',
-    toc: 'Contents',
-    chapter: (n: string) => `Chapter ${n}`,
-    art: (n: string) => `Article ${n}`,
-    note: 'English translation. In the event of any discrepancy, the Icelandic text shall prevail.',
-    signed: 'Adopted at the founding meeting in Reykjavík on 25 November 2026. Board: Janus Arn Guðmundsson (chair), Ngawang Gyeltshen, Valgeir Guðmundur Magnússon and Þengill Björnsson.',
-  },
-}[lang];
+const c = await getPage(Astro, 'bylaws', lang);
+const chapterLabel = (n: string) => c.chapter.replace('{n}', n);
+const artLabel = (n: string) => c.art.replace('{n}', n.replace(/a$/, '')).replace('{a}', n.endsWith('a') ? c.artSuffix : '');
 const isItem = (p: string) => /^(\(?[a-j]\)|\d\.)\s/.test(p);
 // Flokka samliggjandi liði í lista
 function blocks(body: string[]) {
@@ -56,9 +40,9 @@ function blocks(body: string[]) {
         <ol>
           {chapters.map((ch) => (
             <li>
-              <span class="toc-ch">{c.chapter(ch.num)} · {ch.title}</span>
+              <span class="toc-ch">{chapterLabel(ch.num)} · {ch.title}</span>
               <ol>
-                {ch.articles.map((a) => <li><a href={`#gr-${a.num}`}>{c.art(a.num)} {a.title}</a></li>)}
+                {ch.articles.map((a) => <li><a href={`#gr-${a.num}`}>{artLabel(a.num)} {a.title}</a></li>)}
               </ol>
             </li>
           ))}
@@ -67,10 +51,10 @@ function blocks(body: string[]) {
       <article class="text">
         {chapters.map((ch) => (
           <section>
-            <h2 class="ch"><span>{c.chapter(ch.num)}</span>{ch.title}</h2>
+            <h2 class="ch"><span>{chapterLabel(ch.num)}</span>{ch.title}</h2>
             {ch.articles.map((a) => (
               <section id={`gr-${a.num}`} class="art">
-                <h3><span class="num">{c.art(a.num)}</span> {a.title}</h3>
+                <h3><span class="num">{artLabel(a.num)}</span> {a.title}</h3>
                 {blocks(a.body).map((b) =>
                   b.type === 'p' ? <p>{b.text}</p> : (
                     <ol class="items">{b.items.map((i) => <li><span class="lbl">{i.label}</span> {i.text}</li>)}</ol>

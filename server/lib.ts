@@ -1,6 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-// Sameiginleg föll fyrir Cloudflare Pages Functions.
-import { createRemoteJWKSet, jwtVerify } from 'jose';
+// Sameiginleg föll fyrir bakenda (Cloudflare Workers).
 import { url, type Lang, type RouteKey } from '../src/i18n';
 
 export interface Env {
@@ -9,9 +8,6 @@ export interface Env {
   RESEND_API_KEY?: string;
   MAIL_FROM?: string;
   BOARD_EMAILS?: string;
-  ACCESS_TEAM_DOMAIN?: string;
-  ACCESS_AUD?: string;
-  ADMIN_DEV_BYPASS?: string;
 }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -87,29 +83,4 @@ export async function sendMail(
 
 export function boardEmails(env: Env): string[] {
   return (env.BOARD_EMAILS || '').split(',').map((s) => s.trim()).filter(Boolean);
-}
-
-/**
- * Staðfestir að beiðni komi í gegnum Cloudflare Access og skilar netfangi stjórnarmanns.
- * Access ver /admin/* og /api/admin/* á jaðrinum; þetta er aukavörn.
- */
-const jwksCache = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
-export async function requireBoard(req: Request, env: Env): Promise<string | null> {
-  const host = new URL(req.url).hostname;
-  if (env.ADMIN_DEV_BYPASS === 'true' && (host === 'localhost' || host === '127.0.0.1')) return 'dev@localhost';
-  if (!env.ACCESS_TEAM_DOMAIN || !env.ACCESS_AUD) return null;
-  const token = req.headers.get('Cf-Access-Jwt-Assertion');
-  if (!token) return null;
-  const issuer = `https://${env.ACCESS_TEAM_DOMAIN}`;
-  let jwks = jwksCache.get(issuer);
-  if (!jwks) {
-    jwks = createRemoteJWKSet(new URL(`${issuer}/cdn-cgi/access/certs`));
-    jwksCache.set(issuer, jwks);
-  }
-  try {
-    const { payload } = await jwtVerify(token, jwks, { issuer, audience: env.ACCESS_AUD });
-    return typeof payload.email === 'string' ? payload.email : 'unknown';
-  } catch {
-    return null;
-  }
 }
