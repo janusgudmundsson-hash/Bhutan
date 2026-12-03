@@ -108,10 +108,13 @@ const c = await getPage(Astro, 'home', lang);
         <ul class="feed">
           {
             latest.map((n) => (
-              <li>
-                <time datetime={n.date}>{formatDate(n.date, lang)}</time>
-                <h3><a href={url(lang, 'news', n.slug)}>{n.title[lang]}</a></h3>
-                <p>{n.summary[lang]}</p>
+              <li class:list={[{ 'has-img': n.image }]}>
+                {n.image && <a class="feed-img" href={url(lang, 'news', n.slug)} tabindex="-1" aria-hidden="true"><Photo id={n.image} lang={lang} credit="" /></a>}
+                <div>
+                  <time datetime={n.date}>{formatDate(n.date, lang)}</time>
+                  <h3><a href={url(lang, 'news', n.slug)}>{n.title[lang]}</a></h3>
+                  <p>{n.summary[lang]}</p>
+                </div>
               </li>
             ))
           }
@@ -237,6 +240,8 @@ const c = await getPage(Astro, 'home', lang);
   .feed-head h2 { margin-bottom: 0.4rem; }
   .feed { list-style: none; padding: 0; margin: 0; }
   .feed li { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+  .feed li.has-img { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; align-items: start; }
+  .feed-img :global(.photo) { aspect-ratio: 1; }
   .feed time { font-size: 0.85rem; color: var(--muted); }
   .feed h3 { margin: 0.25rem 0 0.4rem; }
   .feed p { margin: 0; color: var(--muted); }
