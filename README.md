@@ -29,7 +29,8 @@ Innskráning með netfangi og lykilorði. Valmynd vinstra megin:
 - **Yfirlit** – fjöldi nýrra umsókna, félaga og fyrirspurna.
 - **Umsóknir** – *Ný → Samþykkt → Greitt*, eða *Synjað / Úrsögn*; athugasemd stjórnar; félagaskrá sem CSV.
 - **Fyrirspurnir** – af „Hafa samband“, með „Svara“ og „Merkja afgreitt“.
-- **Efni** – Fréttir, Viðburðir, Stjórn (með myndum) og Áherslusvið: bæta við, breyta, fela, raða og eyða.
+- **Efni** – Forsíðumyndir, Fréttir, Viðburðir, Stjórn (með myndum) og Áherslusvið: bæta við, breyta, fela, raða og eyða.
+- **Myndabanki** – hlaða upp mörgum myndum í einu (minnkaðar sjálfkrafa í mest 2000 px), skrá ljósmyndara/heimild og lýsingu, og eyða. Mynd sem er í notkun verður ekki eytt.
 - **Texti á síðum** – allur texti allra síðna, íslenska og enska hlið við hlið. „Færa aftur í upphaflegan texta“ afturkallar breytingar.
 - **Notendur** (aðeins stjórnendur) – bæta við stjórnarmönnum; þeir fá bráðabirgðalykilorð og velja sér nýtt við fyrstu innskráningu. Gleymt lykilorð: stjórnandi smellir á „Nýtt lykilorð“.
 - **Aðgangurinn minn** – skipta um lykilorð.

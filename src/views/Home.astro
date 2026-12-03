@@ -1,6 +1,6 @@
 ---
 import { getPage, getCollection } from '../../server/content';
-import type { EventItem, FocusItem, NewsItem } from '../content/collections';
+import type { EventItem, FocusItem, HeroItem, NewsItem } from '../content/collections';
 import { FOCUS_ICONS } from '../data/focus';
 import Base from '../layouts/Base.astro';
 import HeroArt from '../components/HeroArt.astro';
@@ -13,6 +13,7 @@ const t = await getPage(Astro, 'common', lang);
 const focusAreas = await getCollection<FocusItem>(Astro, 'focus');
 const news = await getCollection<NewsItem>(Astro, 'news');
 const events = await getCollection<EventItem>(Astro, 'events');
+const slides = (await getCollection<HeroItem>(Astro, 'hero')).filter((s) => s.image).slice(0, 8);
 const today = new Date().toISOString().slice(0, 10);
 const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
 const latest = news.slice(0, 3);
@@ -21,8 +22,30 @@ const c = await getPage(Astro, 'home', lang);
 ---
 
 <Base lang={lang} route="home">
-  <section class="hero">
-    <HeroArt />
+  <section class:list={['hero', { 'hero-photo': slides.length }]}>
+    {
+      slides.length ? (
+        <div class="slides" data-slides={slides.length}>
+          {slides.map((s, i) => (
+            <figure class:list={['slide', { on: i === 0 }]}>
+              <img
+                src={`/media/${s.image}`}
+                alt={s.alt?.[lang] || s.alt?.is || ''}
+                style={`object-position: ${s.position || 'center'}`}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+              {(s.caption?.[lang] || s.credit) && (
+                <figcaption>{[s.caption?.[lang], s.credit].filter(Boolean).join(' · ')}</figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <HeroArt />
+      )
+    }
     <div class="wrap hero-inner">
       <p class="eyebrow">{c.eyebrow}</p>
       <h1>{c.title}</h1>
@@ -120,7 +143,47 @@ const c = await getPage(Astro, 'home', lang);
   </section>
 </Base>
 
+<script>
+  // Forsíðumyndir skiptast hægt; ekki ef notandi vill minni hreyfingu.
+  const box = document.querySelector<HTMLElement>('.slides');
+  const slides = box ? [...box.querySelectorAll<HTMLElement>('.slide')] : [];
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      slides[i].classList.remove('on');
+      i = (i + 1) % slides.length;
+      const img = slides[i].querySelector('img');
+      if (img) img.loading = 'eager';
+      slides[i].classList.add('on');
+    }, 7000);
+  }
+</script>
+
 <style>
+  .slides { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.6s ease; }
+  .slide.on { opacity: 1; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide figcaption {
+    position: absolute; right: 1rem; bottom: 0.75rem; max-width: min(36rem, 70%); text-align: right;
+    font-size: 0.75rem; color: rgb(255 255 255 / 0.88); text-shadow: 0 1px 3px rgb(0 0 0 / 0.6);
+  }
+  .hero-photo::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(90deg, rgb(8 18 34 / 0.78) 0%, rgb(8 18 34 / 0.5) 45%, rgb(8 18 34 / 0.05) 80%),
+      linear-gradient(0deg, rgb(8 18 34 / 0.35), transparent 30%);
+  }
+  .hero-photo .hero-inner { z-index: 1; padding-bottom: clamp(4rem, 10vw, 7rem); align-self: center; }
+  .hero.hero-photo h1, .hero.hero-photo .btn-ghost { color: #fff; }
+  .hero.hero-photo .lead, .hero.hero-photo .names { color: rgb(255 255 255 / 0.88); }
+  .hero.hero-photo .eyebrow { color: #f6b41a; }
+  .hero.hero-photo .btn-ghost { border-color: rgb(255 255 255 / 0.7); }
+  .hero.hero-photo .btn-ghost:hover { background: rgb(255 255 255 / 0.12); }
+  @media (max-width: 700px) {
+    .hero-photo::after { background: linear-gradient(0deg, rgb(8 18 34 / 0.85) 0%, rgb(8 18 34 / 0.55) 60%, rgb(8 18 34 / 0.35) 100%); }
+  }
+
   .hero { position: relative; overflow: hidden; min-height: clamp(32rem, 78vh, 44rem); display: flex; align-items: flex-start; background: linear-gradient(90deg, #dbe7f4, #f4ecdc 55%, #fbe0bf); }
   @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(90deg, #142338, #1d1f26 55%, #2a1d14); } }
   .hero-inner { position: relative; padding-block: clamp(3rem, 7vw, 5rem) clamp(11rem, 26vw, 20rem); }

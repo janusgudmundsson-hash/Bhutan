@@ -264,15 +264,77 @@ const handler: APIRoute = async ({ request, params, locals }) => {
     }
   }
 
-  // ---------- Myndir ----------
-  if (res === 'media' && method === 'POST') {
-    const type = (request.headers.get('Content-Type') || '').split(';')[0];
-    if (!['image/jpeg', 'image/png', 'image/webp'].includes(type)) return err('Aðeins JPEG, PNG eða WebP.');
-    const buf = await request.arrayBuffer();
-    if (buf.byteLength > 1_500_000) return err('Mynd er of stór (hámark 1,5 MB).');
-    const id = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
-    await db.prepare('INSERT INTO media (id, mime, data, created_by) VALUES (?, ?, ?, ?)').bind(id, type, buf, who).run();
-    return json({ ok: true, id });
+  // ---------- Myndabanki ----------
+  if (res === 'media') {
+    const MAX = 1_850_000; // D1 leyfir mest 2 MB í röð
+    const mediaId = a && /^[a-f0-9]{32}$/.test(a) ? a : null;
+    if (method === 'GET' && !a) {
+      const { results } = await db
+        .prepare('SELECT id, mime, name, alt_is, alt_en, credit, width, height, size, created_at, created_by FROM media ORDER BY created_at DESC')
+        .all<Record<string, unknown>>();
+      // Hvar er hver mynd notuð? Leitað í söfnum og texta síðna.
+      const used: Record<string, string[]> = {};
+      const [items, pagesRows] = await db.batch([
+        db.prepare('SELECT collection, data FROM items'),
+        db.prepare('SELECT page, data FROM page_content'),
+      ]);
+      const hay = [
+        ...(items.results as { collection: string; data: string }[]).map((x) => [COLLECTIONS[x.collection]?.label || x.collection, x.data]),
+        ...(pagesRows.results as { page: string; data: string }[]).map((x) => [PAGE_META[x.page as keyof typeof PAGE_META]?.label || x.page, x.data]),
+      ];
+      for (const m of results) {
+        const id = String(m.id);
+        used[id] = [...new Set(hay.filter(([, d]) => d.includes(id)).map(([l]) => l))];
+      }
+      return json({ items: results.map((m) => ({ ...m, used: used[String(m.id)] })) });
+    }
+    if (method === 'POST' && !a) {
+      let file: File | null = null;
+      let thumb: File | null = null;
+      const meta: Record<string, string> = {};
+      const ctype = (request.headers.get('Content-Type') || '').split(';')[0];
+      if (ctype === 'multipart/form-data') {
+        const form = await request.formData();
+        const f = form.get('file');
+        const t = form.get('thumb');
+        file = f instanceof File ? f : null;
+        thumb = t instanceof File ? t : null;
+        for (const k of ['name', 'alt_is', 'alt_en', 'credit', 'width', 'height']) meta[k] = String(form.get(k) ?? '').slice(0, 300);
+      } else {
+        const buf = await request.arrayBuffer();
+        file = new File([buf], 'mynd', { type: ctype });
+      }
+      if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return err('Aðeins JPEG, PNG eða WebP.');
+      const data = await file.arrayBuffer();
+      const tdata = thumb && thumb.type === 'image/jpeg' && thumb.size < 150_000 ? await thumb.arrayBuffer() : null;
+      if (data.byteLength + (tdata?.byteLength ?? 0) > MAX) return err('Mynd er of stór (hámark um 1,8 MB).');
+      const id = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join('');
+      const int = (v: string) => (/^\d{1,5}$/.test(v) ? Number(v) : null);
+      await db
+        .prepare('INSERT INTO media (id, mime, data, thumb, name, alt_is, alt_en, credit, width, height, size, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+        .bind(id, file.type, data, tdata, meta.name || null, meta.alt_is || null, meta.alt_en || null, meta.credit || null, int(meta.width || ''), int(meta.height || ''), data.byteLength, who)
+        .run();
+      return json({ ok: true, id });
+    }
+    if (mediaId && method === 'PUT') {
+      const body = await readJson(request);
+      const s = (k: string) => (typeof body[k] === 'string' ? (body[k] as string).trim().slice(0, 300) : null);
+      await db.prepare('UPDATE media SET name = ?, alt_is = ?, alt_en = ?, credit = ? WHERE id = ?').bind(s('name'), s('alt_is'), s('alt_en'), s('credit'), mediaId).run();
+      return json({ ok: true });
+    }
+    if (mediaId && method === 'DELETE') {
+      const [items, pagesRows] = await db.batch([
+        db.prepare("SELECT collection FROM items WHERE data LIKE ?").bind(`%${mediaId}%`),
+        db.prepare("SELECT page FROM page_content WHERE data LIKE ?").bind(`%${mediaId}%`),
+      ]);
+      const where = [
+        ...(items.results as { collection: string }[]).map((x) => COLLECTIONS[x.collection]?.label || x.collection),
+        ...(pagesRows.results as { page: string }[]).map((x) => x.page),
+      ];
+      if (where.length) return err(`Myndin er í notkun (${[...new Set(where)].join(', ')}). Fjarlægðu hana þar fyrst.`, 409);
+      await db.prepare('DELETE FROM media WHERE id = ?').bind(mediaId).run();
+      return json({ ok: true });
+    }
   }
 
   // ---------- Notendur (aðeins stjórnendur) ----------

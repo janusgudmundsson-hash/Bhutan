@@ -1,0 +1,9 @@
+-- Myndabanki: lýsing, höfundur, stærð og smámynd.
+ALTER TABLE media ADD COLUMN name TEXT;
+ALTER TABLE media ADD COLUMN alt_is TEXT;
+ALTER TABLE media ADD COLUMN alt_en TEXT;
+ALTER TABLE media ADD COLUMN credit TEXT;
+ALTER TABLE media ADD COLUMN width INTEGER;
+ALTER TABLE media ADD COLUMN height INTEGER;
+ALTER TABLE media ADD COLUMN size INTEGER;
+ALTER TABLE media ADD COLUMN thumb BLOB;

@@ -169,7 +169,10 @@ async function boot() {
   labels = p.labels;
   collections = c.collections;
   $('#nav-pages').replaceChildren(...pages.map((pg) => h('li', null, h('a', { href: `#/page/${pg.key}`, text: pg.label }))));
-  $('#nav-collections').replaceChildren(...collections.map((col) => h('li', null, h('a', { href: `#/c/${col.key}`, text: col.label }))));
+  $('#nav-collections').replaceChildren(
+    ...collections.map((col) => h('li', null, h('a', { href: `#/c/${col.key}`, text: col.label }))),
+    h('li', null, h('a', { href: '#/media', text: 'Myndabanki' })),
+  );
   refreshBadges();
   route();
 }
@@ -213,6 +216,7 @@ function route() {
     if (a === 'page' && b) return viewPage(b);
     if (a === 'c' && b && c) return viewItem(b, c);
     if (a === 'c' && b) return viewCollection(b);
+    if (a === 'media') return viewMedia();
     if (a === 'users') return viewUsers();
     if (a === 'account') return viewAccount();
     setView('Fannst ekki').append(h('p', { text: 'Þessi síða er ekki til.' }));
@@ -516,9 +520,8 @@ async function viewCollection(key: string) {
   draw();
 }
 
-/** Minnkar mynd í vafranum (hámark 800 px á lengri hlið) og vistar sem JPEG. */
-async function shrinkImage(file: File, max = 800): Promise<Blob> {
-  const bmp = await createImageBitmap(file);
+/** Minnkar mynd í vafranum og skilar JPEG. */
+function toJpeg(bmp: ImageBitmap, max: number, quality: number): Promise<Blob> {
   const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bmp.width * scale);
@@ -526,8 +529,166 @@ async function shrinkImage(file: File, max = 800): Promise<Blob> {
   const ctx = canvas.getContext('2d')!;
   ctx.fillStyle = '#fff';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height);
-  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('Tókst ekki að vinna myndina.'))), 'image/jpeg', 0.85));
+  return new Promise((res, rej) => canvas.toBlob((b) => (b ? res(b) : rej(new Error('Tókst ekki að vinna myndina.'))), 'image/jpeg', quality));
+}
+
+type Media = {
+  id: string; name: string | null; alt_is: string | null; alt_en: string | null; credit: string | null;
+  width: number | null; height: number | null; size: number | null; created_at: string; created_by: string | null; used?: string[];
+};
+
+/** Hleður mynd í myndabanka: minnkuð í mest 2000 px og smámynd búin til. */
+async function uploadImage(file: File, meta: { credit?: string } = {}): Promise<string> {
+  if (!/^image\/(jpeg|png|webp|gif|avif|heic|heif)$/.test(file.type) && !/\.(jpe?g|png|webp|heic|avif)$/i.test(file.name)) {
+    throw new Error(`${file.name}: ekki myndaskrá.`);
+  }
+  let bmp: ImageBitmap;
+  try { bmp = await createImageBitmap(file); } catch { throw new Error(`${file.name}: vafrinn getur ekki lesið þessa mynd. Prófaðu JPEG.`); }
+  let max = 2000;
+  let main = await toJpeg(bmp, max, 0.85);
+  if (main.size > 1_600_000) main = await toJpeg(bmp, (max = 1800), 0.75);
+  if (main.size > 1_700_000) main = await toJpeg(bmp, (max = 1600), 0.68);
+  const thumb = await toJpeg(bmp, 480, 0.8);
+  const scale = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const fd = new FormData();
+  fd.append('file', main, 'mynd.jpg');
+  fd.append('thumb', thumb, 'smamynd.jpg');
+  fd.append('name', file.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').slice(0, 120));
+  fd.append('width', String(Math.round(bmp.width * scale)));
+  fd.append('height', String(Math.round(bmp.height * scale)));
+  if (meta.credit) fd.append('credit', meta.credit);
+  return (await api('media', { method: 'POST', body: fd })).id;
+}
+
+/** Opnar glugga; lokast með close(). */
+function modal(title: string, wide = false) {
+  const d = h('dialog', { class: `dialog${wide ? ' dialog-wide' : ''}` });
+  const body = h('div', { class: 'modal-body' });
+  const close = () => { d.close(); d.remove(); };
+  d.append(h('div', { class: 'modal-head' }, h('h2', { text: title }), h('button', { class: 'icon-btn', type: 'button', text: '×', 'aria-label': 'Loka', on: { click: close } })), body);
+  d.addEventListener('cancel', () => d.remove());
+  document.body.append(d);
+  d.showModal();
+  return { body, close };
+}
+
+/** Velja mynd úr myndabanka (eða hlaða upp nýrri). */
+function pickImage(): Promise<Media | null> {
+  return new Promise((resolve) => {
+    const m = modal('Velja mynd úr myndabanka', true);
+    let done = false;
+    const finish = (x: Media | null) => { if (!done) { done = true; resolve(x); } m.close(); };
+    m.body.closest('dialog')!.addEventListener('close', () => { if (!done) { done = true; resolve(null); } });
+    const grid = h('div', { class: 'media-grid pick' });
+    const up = h('input', { type: 'file', accept: 'image/*', hidden: true });
+    let items: Media[] = [];
+    const load = async () => {
+      items = (await api('media')).items;
+      grid.replaceChildren(...(items.length ? items.map((it) => h('button', { class: 'media-card', type: 'button', title: it.name || '', on: { click: () => finish(it) } },
+        h('img', { src: `/media/${it.id}?s=t`, alt: it.alt_is || '', loading: 'lazy' }),
+        h('span', { class: 'media-name', text: it.name || 'Án heitis' }))) : [h('p', { class: 'empty', text: 'Myndabankinn er tómur. Hladdu upp mynd.' })]));
+    };
+    up.addEventListener('change', async () => {
+      const f = up.files?.[0];
+      if (!f) return;
+      try {
+        toast('Hleð upp mynd…');
+        const id = await uploadImage(f);
+        await load();
+        finish(items.find((x) => x.id === id) || null);
+      } catch (e) { fail(e); }
+    });
+    m.body.append(h('div', { class: 'toolbar' }, h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: '+ Hlaða upp nýrri mynd', on: { click: () => up.click() } }), up), grid);
+    load().catch(fail);
+  });
+}
+
+// ---------- Myndabanki ----------
+async function viewMedia() {
+  const up = h('input', { type: 'file', accept: 'image/*', multiple: true, hidden: true });
+  const v = setView('Myndabanki', h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: '+ Hlaða upp myndum', on: { click: () => up.click() } }));
+  const credit = h('input', { type: 'text', placeholder: 'T.d. Ljósmynd: Hákon …', style: 'max-width:22rem' });
+  const search = h('input', { type: 'search', placeholder: 'Leita…' });
+  const drop = h('div', { class: 'dropzone' },
+    h('div', null, h('strong', { text: 'Dragðu myndir hingað' }), ' eða ',
+      h('button', { class: 'linkish', type: 'button', text: 'veldu skrár', on: { click: () => up.click() } })),
+    h('div', { class: 'muted small', text: 'Myndir eru minnkaðar sjálfkrafa í mest 2000 px. Notaðu aðeins myndir sem félagið hefur leyfi til að birta.' }),
+    h('label', { class: 'drop-credit' }, 'Höfundur/heimild fyrir nýjar myndir (valfrjálst):', credit));
+  const progress = h('p', { class: 'muted', hidden: true });
+  const grid = h('div', { class: 'media-grid' });
+  v.append(drop, progress, h('div', { class: 'toolbar' }, search), grid, up);
+  let items: Media[] = [];
+
+  const draw = () => {
+    const q = search.value.trim().toLowerCase();
+    const shown = items.filter((it) => !q || `${it.name} ${it.credit} ${it.alt_is} ${it.alt_en}`.toLowerCase().includes(q));
+    grid.replaceChildren(...(shown.length ? shown.map((it) => h('button', { class: 'media-card', type: 'button', on: { click: () => edit(it) } },
+      h('img', { src: `/media/${it.id}?s=t`, alt: it.alt_is || '', loading: 'lazy' }),
+      h('span', { class: 'media-name', text: it.name || 'Án heitis' }),
+      h('span', { class: 'media-meta', text: [it.width && it.height ? `${it.width}×${it.height}` : '', it.credit || ''].filter(Boolean).join(' · ') }),
+      it.used?.length ? h('span', { class: 'media-used', text: `Í notkun: ${it.used.join(', ')}` }) : null,
+    )) : [h('p', { class: 'empty', text: items.length ? 'Engin mynd passar við leitina.' : 'Engar myndir enn.' })]));
+  };
+  const load = async () => { items = (await api('media')).items; draw(); };
+
+  const uploadMany = async (files: File[]) => {
+    if (!files.length) return;
+    progress.hidden = false;
+    let ok = 0;
+    for (const [i, f] of files.entries()) {
+      progress.textContent = `Hleð upp ${i + 1} af ${files.length}: ${f.name}…`;
+      try { await uploadImage(f, { credit: credit.value.trim() }); ok++; } catch (e) { fail(e); }
+    }
+    progress.hidden = true;
+    toast(`${ok} ${ok === 1 ? 'mynd komin' : 'myndir komnar'} í myndabankann.`);
+    await load();
+  };
+
+  const edit = (it: Media) => {
+    const m = modal(it.name || 'Mynd', true);
+    const name = h('input', { type: 'text', value: it.name || '' });
+    const cr = h('input', { type: 'text', value: it.credit || '', placeholder: 'Ljósmynd: …' });
+    const altIs = h('input', { type: 'text', value: it.alt_is || '' });
+    const altEn = h('input', { type: 'text', value: it.alt_en || '' });
+    const url = `${location.origin}/media/${it.id}`;
+    m.body.append(h('div', { class: 'media-edit' },
+      h('a', { href: `/media/${it.id}`, target: '_blank', rel: 'noopener' }, h('img', { src: `/media/${it.id}`, alt: '' })),
+      h('div', { class: 'ed' },
+        h('label', { class: 'f' }, 'Heiti (sést aðeins hér)', name),
+        h('label', { class: 'f' }, 'Ljósmyndari / heimild', cr),
+        h('label', { class: 'f' }, 'Lýsing á íslensku (fyrir skjálesara)', altIs),
+        h('label', { class: 'f' }, 'Lýsing á ensku', altEn),
+        h('p', { class: 'muted small', text: `${it.width ?? '?'}×${it.height ?? '?'} px · ${it.size ? Math.round(it.size / 1024) + ' KB' : ''} · ${fmt(it.created_at)}${it.created_by ? ' · ' + it.created_by : ''}` }),
+        it.used?.length ? h('p', { class: 'small', text: `Í notkun: ${it.used.join(', ')}` }) : null,
+        h('div', { class: 'actions' },
+          h('button', { class: 'btn btn-primary btn-sm', type: 'button', text: 'Vista', on: { click: async () => {
+            try {
+              await api(`media/${it.id}`, { method: 'PUT', json: { name: name.value, credit: cr.value, alt_is: altIs.value, alt_en: altEn.value } });
+              toast('Vistað.'); m.close(); await load();
+            } catch (e) { fail(e); }
+          } } }),
+          h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Afrita slóð', on: { click: async () => {
+            try { await navigator.clipboard.writeText(url); toast('Slóð afrituð.'); } catch { prompt('Slóð myndar:', url); }
+          } } }),
+          h('button', { class: 'btn btn-ghost btn-sm danger', type: 'button', text: 'Eyða mynd', on: { click: async () => {
+            if (!confirm('Eyða þessari mynd varanlega?')) return;
+            try { await api(`media/${it.id}`, { method: 'DELETE' }); toast('Mynd eytt.'); m.close(); await load(); } catch (e) { fail(e); }
+          } } }),
+        ))));
+  };
+
+  up.addEventListener('change', () => { uploadMany([...(up.files || [])]); up.value = ''; });
+  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('over');
+    uploadMany([...(e.dataTransfer?.files || [])].filter((f) => f.type.startsWith('image/') || /\.(jpe?g|png|webp|heic)$/i.test(f.name)));
+  });
+  search.addEventListener('input', draw);
+  await load();
 }
 
 async function viewItem(key: string, id: string) {
@@ -566,25 +727,38 @@ async function viewItem(key: string, id: string) {
       return h('input', { type, value: val, placeholder: f.type === 'url' ? 'https://' : '', on });
     };
     if (f.type === 'image') {
-      const img = h('img', { alt: '', src: data[f.key] ? `/media/${data[f.key]}` : '', hidden: !data[f.key] });
-      const file = h('input', { type: 'file', accept: 'image/jpeg,image/png,image/webp' });
+      const wide = key !== 'board';
+      const img = h('img', { alt: '', class: wide ? 'wide' : '', src: data[f.key] ? `/media/${data[f.key]}?s=t` : '', hidden: !data[f.key] });
+      const file = h('input', { type: 'file', accept: 'image/*', hidden: true });
       const removeBtn = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Fjarlægja mynd', hidden: !data[f.key] });
+      const setImg = (m: { id: string; credit?: string | null; alt_is?: string | null; alt_en?: string | null }) => {
+        data[f.key] = m.id;
+        img.src = `/media/${m.id}?s=t`;
+        img.hidden = removeBtn.hidden = false;
+        // Fylla út höfund og lýsingu úr myndabanka ef þeir reitir eru tómir
+        let filled = false;
+        if ('credit' in data && !data.credit && m.credit) { data.credit = m.credit; filled = true; }
+        if (data.alt && typeof data.alt === 'object') {
+          if (!data.alt.is && m.alt_is) { data.alt.is = m.alt_is; filled = true; }
+          if (!data.alt.en && m.alt_en) { data.alt.en = m.alt_en; filled = true; }
+        }
+        changed();
+        if (filled) render();
+      };
       file.addEventListener('change', async () => {
         const fl = file.files?.[0];
         if (!fl) return;
         try {
           toast('Hleð upp mynd…');
-          const blob = await shrinkImage(fl);
-          const r = await api('media', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob });
-          data[f.key] = r.id;
-          img.src = `/media/${r.id}`;
-          img.hidden = removeBtn.hidden = false;
-          changed();
-          toast('Mynd komin – mundu að vista.');
+          setImg({ id: await uploadImage(fl) });
+          toast('Mynd komin í myndabankann – mundu að vista.');
         } catch (e) { fail(e); } finally { file.value = ''; }
       });
       removeBtn.addEventListener('click', () => { data[f.key] = ''; img.hidden = removeBtn.hidden = true; changed(); });
-      return h('div', { class: 'fld' }, lbl, h('div', { class: 'img-field' }, img, h('div', null, file, removeBtn)));
+      return h('div', { class: 'fld' }, lbl, h('div', { class: 'img-field' }, img, h('div', { class: 'actions' },
+        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Velja úr myndabanka', on: { click: async () => { const m = await pickImage(); if (m) setImg(m); } } }),
+        h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Hlaða upp nýrri', on: { click: () => file.click() } }),
+        removeBtn, file)));
     }
     if (f.bilingual) {
       return h('div', { class: 'fld' }, lbl, h('div', { class: 'bi' }, ...LANGS.map((l) =>
@@ -609,11 +783,12 @@ async function viewItem(key: string, id: string) {
   };
   saveBtn.addEventListener('click', save);
   published.addEventListener('change', changed);
-  v.append(h('div', { class: 'ed' },
+  const render = () => v.replaceChildren(h('div', { class: 'ed' },
     ...def.fields.map(field),
     h('label', { class: 'check-row' }, published, 'Birt á vefnum'),
     h('div', { class: 'ed-bar' }, h('button', { class: 'btn btn-primary', type: 'button', text: 'Vista', on: { click: save } }), h('a', { class: 'btn btn-ghost btn-sm', href: `#/c/${key}`, text: 'Hætta við' })),
   ));
+  render();
 }
 
 // ---------- Notendur ----------

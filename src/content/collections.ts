@@ -32,8 +32,35 @@ export type NewsItem = { slug: string; date: string; title: Bi; summary: Bi; bod
 export type EventItem = { date: string; time?: string; title: Bi; location: Bi; description: Bi; link?: string };
 export type BoardItem = { name: string; role: Bi; country: 'IS' | 'BT'; bio?: Bi; photo?: string };
 export type FocusItem = { slug: string; icon: string; title: Bi; short: Bi; body: Bi };
+export type HeroItem = { image: string; alt: Bi; caption?: Bi; credit?: string; position?: string };
 
 export const COLLECTIONS: Record<string, CollectionDef> = {
+  hero: {
+    key: 'hero',
+    label: 'Forsíðumyndir',
+    itemLabel: 'forsíðumynd',
+    titleField: 'alt',
+    fields: [
+      { key: 'image', label: 'Mynd', type: 'image', required: true, help: 'Breið landslagsmynd, helst a.m.k. 2000 px á breidd.' },
+      { key: 'alt', label: 'Lýsing myndar', type: 'text', bilingual: true, required: true, help: 'Fyrir skjálesara, t.d. „Taktsang-klaustrið í Paro-dal“.' },
+      { key: 'caption', label: 'Myndatexti', type: 'text', bilingual: true, help: 'Valfrjálst – birtist smátt neðst á myndinni.' },
+      { key: 'credit', label: 'Ljósmyndari / heimild', type: 'text', help: 'T.d. „Ljósmynd: Hákon …“. Skylt ef ljósmyndari eða leyfi krefst þess.' },
+      {
+        key: 'position',
+        label: 'Fókus myndar',
+        type: 'select',
+        help: 'Hvaða hluti myndarinnar á að sjást ef hún er skorin.',
+        options: [
+          { value: 'center', label: 'Miðja' },
+          { value: 'top', label: 'Efri hluti' },
+          { value: 'bottom', label: 'Neðri hluti' },
+          { value: 'left', label: 'Vinstri' },
+          { value: 'right', label: 'Hægri' },
+        ],
+      },
+    ],
+    defaults: () => [],
+  },
   news: {
     key: 'news',
     label: 'Fréttir',
