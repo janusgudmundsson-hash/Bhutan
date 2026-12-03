@@ -6,8 +6,8 @@ compatibility_date = "2025-06-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "ibs-db"
-# Setja inn auðkenni eftir `npx wrangler d1 create ibs-db`
-database_id = "00000000-0000-0000-0000-000000000000"
+# Stofnaður 3. des. 2026 í Vestur-Evrópu (WEUR)
+database_id = "7f996a6a-cebf-4a45-b18f-6894b3a8d1cb"
 migrations_dir = "migrations"
 
 [vars]
