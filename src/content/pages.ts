@@ -96,7 +96,7 @@ export const PAGE_DEFAULTS = {
       whyImageBT: '',
       eyebrow: 'Ísland · Bútan',
       title: 'Stórhugur smárra þjóða',
-      lead: 'Íslensk-bútanska félagið vinnur að því að efla tengsl Íslands og Bútans og skapa ný tækifæri til samstarfs. Sérstök áhersla er lögð á viðskipti og menntun og að efla vináttu milli þjóðanna.',
+      lead: 'Íslensk-bútanska félagið vinnur að því að efla tengsl Íslands og Bútans og skapa ný tækifæri til samstarfs. Sérstök áhersla er lögð á viðskipti, menntun og menningu í þeirri viðleitni að efla vináttu milli þjóðanna.',
       cta2: 'Um félagið',
       whyTitle: 'Margt sameinar þjóðirnar',
       why: [
@@ -120,7 +120,7 @@ export const PAGE_DEFAULTS = {
       whyImageBT: '',
       eyebrow: 'Iceland · Bhutan',
       title: 'Small nations, great ambitions',
-      lead: 'The Iceland–Bhutan Society works to strengthen ties between Iceland and Bhutan and create new opportunities for cooperation, with a particular focus on business, education and friendship between the two nations.',
+      lead: 'The Iceland–Bhutan Society works to strengthen ties between Iceland and Bhutan and create new opportunities for cooperation, with a particular focus on business, education and culture as a way to deepen friendship between the two nations.',
       cta2: 'About the Society',
       whyTitle: 'What brings us together',
       why: [
