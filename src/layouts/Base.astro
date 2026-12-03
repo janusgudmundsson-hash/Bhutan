@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0E1B2E" />
+    <meta name="theme-color" content="#15354C" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={fullTitle} />
@@ -216,7 +216,7 @@ const year = new Date().getFullYear();
   .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
   .lang { padding: 0.3rem 0.65rem; font-size: 0.8rem; font-weight: 600; text-decoration: none; color: var(--muted); }
   .lang.current { background: var(--navy); color: #fff; }
-  @media all { .lang.current { background: var(--gold); color: var(--night); } }
+  @media (prefers-color-scheme: dark) { .lang.current { background: var(--gold); color: var(--night); } }
   a.lang:hover { background: var(--surface-2); color: var(--ink); }
   :global(.btn-sm) { padding: 0.5rem 1rem; font-size: 0.9rem; white-space: nowrap; }
 

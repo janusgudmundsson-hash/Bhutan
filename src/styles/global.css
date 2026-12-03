@@ -36,10 +36,10 @@
   --radius: 14px;
   --wrap: 72rem;
   --shadow: 0 1px 2px rgb(21 53 76 / 0.05), 0 8px 24px rgb(21 53 76 / 0.06);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-@media all {
+@media (prefers-color-scheme: dark) {
   :root {
     --bg: var(--night);
     --surface: #152438;
@@ -121,7 +121,7 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-accent { background: var(--gold); color: var(--navy); }
 .btn-accent:hover { background: #dda345; }
 .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
-@media all {
+@media (prefers-color-scheme: dark) {
   .btn-primary { background: var(--gold); color: var(--night); }
   .btn-primary:hover { background: #dda345; }
 }

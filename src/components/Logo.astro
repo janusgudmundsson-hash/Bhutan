@@ -1,6 +1,6 @@
 ---
 // Merki félagsins: hrafnarnir tveir (merkjahandbók v0.1, des. 2026).
-// Vefurinn er alltaf í dökku útliti (Deep night), svo hvítt + gull er notað.
+// variant="auto": dökkblátt + gull á ljósum grunni, hvítt + gull í dökkum ham.
 // variant="reverse": hvítt + gull, fyrir dökkan grunn (t.d. fót).
 interface Props { size?: number; class?: string; variant?: 'auto' | 'reverse' }
 const { size = 40, class: cls, variant = 'auto' } = Astro.props;
@@ -10,7 +10,10 @@ const h = Math.round(size * 640 / 717);
   variant === 'reverse' ? (
     <img class:list={['logo', cls]} src="/brand/raven-reverse.png" width={size} height={h} alt="" decoding="async" />
   ) : (
-    <img class:list={['logo', cls]} src="/brand/raven-reverse.png" width={size} height={h} alt="" decoding="async" />
+    <picture>
+      <source srcset="/brand/raven-reverse.png" media="(prefers-color-scheme: dark)" />
+      <img class:list={['logo', cls]} src="/brand/raven-primary.png" width={size} height={h} alt="" decoding="async" />
+    </picture>
   )
 }
 <style>

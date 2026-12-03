@@ -197,7 +197,7 @@ const c = await getPage(Astro, 'home', lang);
   }
 
   .hero { position: relative; overflow: hidden; min-height: clamp(32rem, 78vh, 44rem); display: flex; align-items: flex-start; background: linear-gradient(90deg, #e4e8ec, var(--ivory) 55%, #f3e4c6); }
-  @media all { .hero { background: linear-gradient(90deg, #15354c, var(--night) 55%, #241c12); } }
+  @media (prefers-color-scheme: dark) { .hero { background: linear-gradient(90deg, #15354c, var(--night) 55%, #241c12); } }
   .hero-inner { position: relative; padding-block: clamp(3rem, 7vw, 5rem) clamp(11rem, 26vw, 20rem); }
   .hero h1 { max-width: 16ch; color: var(--navy); }
   .hero .lead { color: #2c4256; }
@@ -205,7 +205,7 @@ const c = await getPage(Astro, 'home', lang);
   .hero-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
   .hero .btn-ghost { color: var(--navy); }
   .names { margin-top: 1.5rem; font-size: 0.85rem; color: #4f5d6b; }
-  @media all {
+  @media (prefers-color-scheme: dark) {
     .hero h1, .hero .btn-ghost { color: var(--ink); }
     .hero .lead, .names { color: var(--muted); }
     .hero .eyebrow { color: var(--accent); }
@@ -249,7 +249,7 @@ const c = await getPage(Astro, 'home', lang);
   .empty { color: var(--muted); }
 
   .join-band { background: var(--navy); color: #fff; padding-block: clamp(2.5rem, 6vw, 4rem); }
-  @media all { .join-band { background: #15354c; } }
+  @media (prefers-color-scheme: dark) { .join-band { background: #15354c; } }
   .join-inner { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; justify-content: space-between; }
   .join-inner p { margin: 0; max-width: 40rem; color: #e8e3d6; }
 </style>
