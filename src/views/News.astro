@@ -13,7 +13,7 @@ const c = await getPage(Astro, 'news', lang);
 ---
 
 <Base lang={lang} route="news" title={c.title}>
-  <PageHead title={c.title} lead={c.lead} />
+  <PageHead title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
   <div class="section">
     <div class="wrap narrow">
       <ul class="list">

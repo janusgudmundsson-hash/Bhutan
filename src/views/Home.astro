@@ -4,6 +4,7 @@ import type { EventItem, FocusItem, HeroItem, NewsItem } from '../content/collec
 import { FOCUS_ICONS } from '../data/focus';
 import Base from '../layouts/Base.astro';
 import HeroArt from '../components/HeroArt.astro';
+import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, url, formatDate, type Lang } from '../i18n';
 
@@ -69,6 +70,14 @@ const c = await getPage(Astro, 'home', lang);
         {c.stats.map((s) => <li><strong>{s.n}</strong><span>{s.l}</span></li>)}
       </ul>
     </div>
+    {
+      (c.whyImageIS || c.whyImageBT) && (
+        <div class="wrap duo">
+          {c.whyImageIS && <Photo id={c.whyImageIS} lang={lang} class="duo-photo" />}
+          {c.whyImageBT && <Photo id={c.whyImageBT} lang={lang} class="duo-photo" />}
+        </div>
+      )
+    }
   </section>
 
   <section class="section section-alt">
@@ -199,6 +208,9 @@ const c = await getPage(Astro, 'home', lang);
     .hero .eyebrow { color: var(--accent); }
   }
 
+  .duo { display: grid; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+  @media (min-width: 700px) { .duo { grid-template-columns: 1fr 1fr; } }
+  .duo :global(.duo-photo) { aspect-ratio: 4 / 3; }
   .why { display: grid; gap: 2.5rem; align-items: center; }
   @media (min-width: 900px) { .why { grid-template-columns: 1.4fr 1fr; } }
   .stats { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }

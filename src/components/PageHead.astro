@@ -1,6 +1,8 @@
 ---
-interface Props { eyebrow?: string; title: string; lead?: string }
-const { eyebrow, title, lead } = Astro.props;
+import Photo from './Photo.astro';
+import type { Lang } from '../i18n';
+interface Props { eyebrow?: string; title: string; lead?: string; image?: string; lang?: Lang }
+const { eyebrow, title, lead, image, lang = 'is' } = Astro.props;
 ---
 <header class="page-head">
   <div class="wrap">
@@ -9,4 +11,11 @@ const { eyebrow, title, lead } = Astro.props;
     {lead && <p class="lead">{lead}</p>}
     <slot />
   </div>
+  {image && <div class="wrap head-photo"><Photo id={image} lang={lang} class="banner" eager /></div>}
 </header>
+
+<style>
+  .head-photo { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+  .head-photo :global(.banner) { aspect-ratio: 21 / 8; max-height: 28rem; width: 100%; }
+  @media (max-width: 700px) { .head-photo :global(.banner) { aspect-ratio: 4 / 3; } }
+</style>

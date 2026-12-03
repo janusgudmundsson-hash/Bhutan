@@ -17,7 +17,7 @@ const nameRows = [SITE.name.is, SITE.name.en, SITE.name.dz];
 ---
 
 <Base lang={lang} route="about" title={c.title}>
-  <PageHead eyebrow={SITE.name[lang]} title={c.title} lead={c.lead} />
+  <PageHead eyebrow={SITE.name[lang]} title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
   <div class="section">
     <div class="wrap about">
       <article class="prose">

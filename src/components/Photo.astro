@@ -1,0 +1,36 @@
+---
+// Ljósmynd úr myndabanka með höfundi. Birtir ekkert ef myndin er ekki til.
+import { getMedia } from '../../server/content';
+import type { Lang } from '../i18n';
+
+interface Props { id?: string | null; lang: Lang; class?: string; alt?: string; credit?: string; eager?: boolean; position?: string }
+const { id, lang, class: cls, alt, credit, eager, position } = Astro.props;
+const m = await getMedia(Astro, id);
+const altText = alt ?? (lang === 'en' ? m?.alt_en || m?.alt_is : m?.alt_is || m?.alt_en) ?? '';
+const by = credit ?? m?.credit;
+---
+{
+  m && (
+    <figure class:list={['photo', cls]}>
+      <img
+        src={`/media/${m.id}`}
+        alt={altText}
+        width={m.width ?? undefined}
+        height={m.height ?? undefined}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        style={position ? `object-position:${position}` : undefined}
+      />
+      {by && <figcaption>{by}</figcaption>}
+    </figure>
+  )
+}
+
+<style>
+  .photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface-2); }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .photo figcaption {
+    position: absolute; right: 0.6rem; bottom: 0.45rem; font-size: 0.72rem; color: rgb(255 255 255 / 0.9);
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.7); max-width: 80%; text-align: right;
+  }
+</style>

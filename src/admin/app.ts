@@ -381,6 +381,24 @@ async function viewPage(key: string) {
 
   const renderNode = (path: Path, def: Json, label: string): HTMLElement => {
     // Strengur: íslenska og enska hlið við hlið
+    if (typeof def === 'string' && /image/i.test(String(path[path.length - 1]))) {
+      // Myndareitur: sama mynd á báðum tungumálum
+      const cur = () => String(getAt(vals.is, path) || '');
+      const img = h('img', { class: 'wide', alt: '', src: cur() ? `/media/${cur()}?s=t` : '', hidden: !cur() });
+      const removeBtn = h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Fjarlægja mynd', hidden: !cur() });
+      const set = (id: string) => {
+        for (const l of LANGS) setAt(vals[l], path, id);
+        img.src = id ? `/media/${id}?s=t` : '';
+        img.hidden = removeBtn.hidden = !id;
+        changed();
+      };
+      removeBtn.addEventListener('click', () => set(''));
+      return h('div', { class: 'fld' },
+        h('div', { class: 'fld-label' }, label, h('span', { class: 'help-t', text: 'Höfundur myndar birtist sjálfkrafa úr myndabankanum.' })),
+        h('div', { class: 'img-field' }, img, h('div', { class: 'actions' },
+          h('button', { class: 'btn btn-ghost btn-sm', type: 'button', text: 'Velja úr myndabanka', on: { click: async () => { const m = await pickImage(); if (m) set(m.id); } } }),
+          removeBtn)));
+    }
     if (typeof def === 'string') {
       const isMd = path[path.length - 1] === 'body' && /\n|##|\*\*/.test(def);
       return h('div', { class: 'fld' },

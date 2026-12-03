@@ -10,6 +10,6 @@ const c = await getPage(Astro, 'privacy', lang);
 ---
 
 <Base lang={lang} route="privacy" title={c.title}>
-  <PageHead title={c.title} lead={c.lead} />
+  <PageHead title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
   <div class="section"><article class="wrap prose" set:html={markdown(c.body)} /></div>
 </Base>

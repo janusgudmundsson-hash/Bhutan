@@ -132,3 +132,21 @@ export function markdown(src: string | undefined): string {
   if (!src) return '';
   return md.parse(src) as string;
 }
+
+export type MediaMeta = { id: string; alt_is: string | null; alt_en: string | null; credit: string | null; width: number | null; height: number | null };
+
+/** Sækir lýsingu og höfund mynda úr myndabanka (geymt í minni fyrir beiðnina). */
+export async function getMedia(ctx: Ctx, id: string | undefined | null): Promise<MediaMeta | null> {
+  if (!id || !/^[a-f0-9]{32}$/.test(id)) return null;
+  const m = memo(ctx);
+  const key = `media:${id}`;
+  if (m.has(key)) return m.get(key) as MediaMeta | null;
+  let row: MediaMeta | null = null;
+  try {
+    row = await getEnv().DB.prepare('SELECT id, alt_is, alt_en, credit, width, height FROM media WHERE id = ?').bind(id).first<MediaMeta>();
+  } catch (e) {
+    console.error('Gat ekki lesið mynd', id, e);
+  }
+  m.set(key, row);
+  return row;
+}

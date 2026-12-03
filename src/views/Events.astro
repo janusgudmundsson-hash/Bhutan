@@ -16,7 +16,7 @@ const c = await getPage(Astro, 'events', lang);
 ---
 
 <Base lang={lang} route="events" title={c.title}>
-  <PageHead title={c.title} lead={c.lead} />
+  <PageHead title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
   <div class="section">
     <div class="wrap narrow">
       <h2>{t.upcoming}</h2>

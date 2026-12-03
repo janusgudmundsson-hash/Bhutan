@@ -92,6 +92,8 @@ export const PAGE_DEFAULTS = {
   },
   home: {
     is: {
+      whyImageIS: '',
+      whyImageBT: '',
       eyebrow: 'Ísland · Bútan',
       title: 'Tvær fjallaþjóðir, ein vinátta',
       lead: 'Íslensk-bútanska félagið eflir tengsl Íslands og Bútans – einkum á sviði viðskipta og menntunar – og ræktar vináttu og samskipti milli þjóðanna tveggja.',
@@ -114,6 +116,8 @@ export const PAGE_DEFAULTS = {
       joinText: 'Félagið er opið einstaklingum, fyrirtækjum og stofnunum sem vilja efla tengsl Íslands og Bútans. Stjórn fer yfir allar umsóknir.',
     },
     en: {
+      whyImageIS: '',
+      whyImageBT: '',
       eyebrow: 'Iceland · Bhutan',
       title: 'Two mountain nations, one friendship',
       lead: 'The Iceland–Bhutan Society strengthens ties between Iceland and Bhutan – particularly in trade and education – and fosters friendship and exchange between the two nations.',
@@ -138,6 +142,7 @@ export const PAGE_DEFAULTS = {
   },
   about: {
     is: {
+      headImage: '',
       title: 'Um félagið',
       lead: 'Íslensk-bútanska félagið var stofnað 25. nóvember 2026. Það er óháð stjórnmálasamtökum og ekki rekið í hagnaðarskyni.',
       names: 'Heiti félagsins',
@@ -149,6 +154,7 @@ export const PAGE_DEFAULTS = {
       langs: ['á íslensku', 'á ensku', 'á dzongkha, ríkismáli Bútans'],
     },
     en: {
+      headImage: '',
       title: 'About the Society',
       lead: 'The Iceland–Bhutan Society was founded on 25 November 2026. It is independent of political organisations and not operated for profit.',
       names: 'Name of the Society',
@@ -162,6 +168,7 @@ export const PAGE_DEFAULTS = {
   },
   board: {
     is: {
+      headImage: '',
       title: 'Stjórn',
       lead: 'Stjórn félagsins er kjörin á aðalfundi til eins árs í senn. Samkvæmt samþykktum er leitast við að í stjórn sitji bæði íslenskir og bútanskir ríkisborgarar.',
       bioPending: 'Æviágrip væntanlegt.',
@@ -170,6 +177,7 @@ export const PAGE_DEFAULTS = {
       contact: 'Hafa samband við stjórn',
     },
     en: {
+      headImage: '',
       title: 'Board',
       lead: 'The board is elected at the Annual General Meeting for a term of one year. Under the Articles of Association, the board seeks to include both Icelandic and Bhutanese citizens.',
       bioPending: 'Biography coming soon.',
@@ -180,6 +188,7 @@ export const PAGE_DEFAULTS = {
   },
   bylaws: {
     is: {
+      headImage: '',
       title: 'Samþykktir',
       lead: 'Samþykktir Íslensk-bútanska félagsins, samþykktar á stofnfundi 25. nóvember 2026.',
       toc: 'Efnisyfirlit',
@@ -190,6 +199,7 @@ export const PAGE_DEFAULTS = {
       signed: 'Samþykkt á stofnfundi í Reykjavík 25. nóvember 2026. Stjórn: Janus Arn Guðmundsson (formaður), Ngawang Gyeltshen, Valgeir Guðmundur Magnússon og Þengill Björnsson.',
     },
     en: {
+      headImage: '',
       title: 'Articles of Association',
       lead: 'Articles of Association of the Iceland–Bhutan Society, adopted at the founding meeting on 25 November 2026.',
       toc: 'Contents',
@@ -202,11 +212,13 @@ export const PAGE_DEFAULTS = {
   },
   focus: {
     is: {
+      headImage: '',
       title: 'Áherslusvið',
       lead: 'Samkvæmt samþykktum leggur félagið sérstaka áherslu á viðskipti og menntun og starfar á sex meginsviðum.',
       cta: 'Hefur þú hugmynd að samstarfi eða verkefni? Hafðu samband við stjórn.',
     },
     en: {
+      headImage: '',
       title: 'Focus areas',
       lead: 'Under its Articles of Association, the Society places particular emphasis on trade and education, and works in six main areas.',
       cta: 'Do you have an idea for cooperation or a project? Get in touch with the board.',
@@ -214,6 +226,7 @@ export const PAGE_DEFAULTS = {
   },
   countries: {
     is: {
+      headImage: '',
       title: 'Ísland & Bútan',
       lead: 'Tvær fámennar þjóðir, meira en 8.000 kílómetra hvor frá annarri, sem eiga ótrúlega margt sameiginlegt.',
       sideTitle: 'Hlið við hlið',
@@ -259,6 +272,7 @@ export const PAGE_DEFAULTS = {
       source: 'Heimildir: Hagstofa Íslands, National Statistics Bureau of Bhutan, Global Peace Index 2026 og opinberlega birtar upplýsingar um samstarf landanna. Tölur staðfestar í nóvember 2026.',
     },
     en: {
+      headImage: '',
       title: 'Iceland & Bhutan',
       lead: 'Two small nations, more than 8,000 kilometres apart, with a remarkable amount in common.',
       sideTitle: 'Side by side',
@@ -306,6 +320,7 @@ export const PAGE_DEFAULTS = {
   },
   join: {
     is: {
+      headImage: '',
       title: 'Gerast félagi',
       lead: 'Félagið er opið öllum sem vilja efla tengsl Íslands og Bútans – einstaklingum, fyrirtækjum og stofnunum.',
       typesTitle: 'Aðildarflokkar',
@@ -352,6 +367,7 @@ export const PAGE_DEFAULTS = {
       ok: 'Takk fyrir! Umsókn þín hefur borist. Stjórn fer yfir hana og hefur samband við þig í tölvupósti.',
     },
     en: {
+      headImage: '',
       title: 'Become a member',
       lead: 'The Society is open to everyone who wants to strengthen ties between Iceland and Bhutan – individuals, companies and institutions.',
       typesTitle: 'Membership categories',
@@ -399,15 +415,16 @@ export const PAGE_DEFAULTS = {
     },
   },
   events: {
-    is: { title: 'Viðburðir', lead: 'Fundir, kynningar, fyrirlestrar og menningarviðburðir á vegum félagsins.', join: 'Félagsmenn fá boð á alla viðburði.' },
-    en: { title: 'Events', lead: 'Meetings, presentations, lectures and cultural events organised by the Society.', join: 'Members are invited to all events.' },
+    is: { headImage: '', title: 'Viðburðir', lead: 'Fundir, kynningar, fyrirlestrar og menningarviðburðir á vegum félagsins.', join: 'Félagsmenn fá boð á alla viðburði.' },
+    en: { headImage: '', title: 'Events', lead: 'Meetings, presentations, lectures and cultural events organised by the Society.', join: 'Members are invited to all events.' },
   },
   news: {
-    is: { title: 'Fréttir', lead: 'Fréttir og tilkynningar frá félaginu.' },
-    en: { title: 'News', lead: 'News and announcements from the Society.' },
+    is: { headImage: '', title: 'Fréttir', lead: 'Fréttir og tilkynningar frá félaginu.' },
+    en: { headImage: '', title: 'News', lead: 'News and announcements from the Society.' },
   },
   contact: {
     is: {
+      headImage: '',
       title: 'Hafa samband',
       lead: 'Hefur þú spurningu, hugmynd að samstarfi eða viltu koma á framfæri ábendingu? Sendu okkur línu.',
       formTitle: 'Senda fyrirspurn',
@@ -419,6 +436,7 @@ export const PAGE_DEFAULTS = {
       joinQ: 'Viltu gerast félagi?', joinA: 'Sæktu um aðild hér',
     },
     en: {
+      headImage: '',
       title: 'Contact',
       lead: 'Do you have a question, an idea for cooperation or a suggestion? Send us a message.',
       formTitle: 'Send a message',
@@ -432,11 +450,13 @@ export const PAGE_DEFAULTS = {
   },
   privacy: {
     is: {
+      headImage: '',
       title: 'Persónuverndarstefna',
       lead: 'Síðast uppfært 3. desember 2026.',
       body: "## Ábyrgðaraðili\n\nÁbyrgðaraðili vinnslu persónuupplýsinga er Íslensk-bútanska félagið, Reykjavík. Fyrirspurnir um persónuvernd má senda á info@icelandbhutan.is.\n\n## Hvaða upplýsingum er safnað?\n\n- **Umsókn um aðild:** nafn, netfang, búsetuland og eftir atvikum símanúmer, heimilisfang, kennitala, upplýsingar um nám, áhugasvið og annað sem umsækjandi kýs að gefa upp. Fyrir aðildarfyrirtæki einnig heiti, skráningarnúmer, heimilisfang og starfssvið, ásamt nafni, netfangi og starfsheiti tengiliðar og fulltrúa.\n- **Fyrirspurnir:** nafn, netfang og efni skilaboða.\n\n## Í hvaða tilgangi?\n\n- Til að afgreiða umsóknir um aðild og halda félagaskrá, sbr. 5. gr. samþykkta félagsins.\n- Til að boða til aðalfundar og annarra félagsfunda og innheimta félagsgjöld.\n- Til að svara fyrirspurnum.\n- Til að senda fréttabréf og tilkynningar um viðburði – aðeins ef þú hefur sérstaklega samþykkt það. Þú getur afturkallað samþykkið hvenær sem er.\n\nVinnslan byggir á samningi (aðild að félaginu), lögmætum hagsmunum félagsins af því að svara fyrirspurnum og, hvað fréttabréf varðar, á samþykki.\n\n## Hverjir hafa aðgang?\n\nAðeins stjórn félagsins. Upplýsingar eru ekki seldar eða afhentar þriðja aðila. Vefurinn er hýstur hjá Cloudflare, sem vinnur gögn fyrir hönd félagsins sem vinnsluaðili. Gagnagrunnurinn er í Vestur-Evrópu.\n\n## Hversu lengi?\n\nUpplýsingar um félagsmenn eru varðveittar á meðan aðild varir. Þeim er eytt eigi síðar en 12 mánuðum eftir úrsögn eða synjun umsóknar, nema lög krefjist annars (t.d. bókhaldsgögn). Fyrirspurnum er eytt þegar þeim hefur verið svarað og ekki er lengur þörf á þeim, að hámarki eftir 12 mánuði.\n\n## Vafrakökur og vefmælingar\n\nVefurinn notar ekki vafrakökur til rakningar. Ef notaðar eru vefmælingar eru þær án vafrakaka og án persónugreinanlegra upplýsinga. Ruslpóstvörn (Cloudflare Turnstile) á formum metur hvort notandi sé manneskja án þess að safna upplýsingum í markaðsskyni. Stjórnborð vefsins notar eina nauðsynlega innskráningarköku fyrir stjórnarmenn.\n\n## Réttindi þín\n\nÞú átt rétt á að fá aðgang að upplýsingum um þig, fá þær leiðréttar eða þeim eytt, andmæla vinnslu og fá þær afhentar. Hafðu samband á info@icelandbhutan.is. Þú getur einnig kvartað til Persónuverndar (personuvernd.is).",
     },
     en: {
+      headImage: '',
       title: 'Privacy policy',
       lead: 'Last updated 3 December 2026.',
       body: "## Controller\n\nThe controller of personal data is the Iceland–Bhutan Society (Íslensk-bútanska félagið), Reykjavík. Questions about privacy can be sent to info@icelandbhutan.is.\n\n## What we collect\n\n- **Membership applications:** name, email, country of residence and, where provided, phone number, address, Icelandic ID number, student status, interests and anything else the applicant chooses to share. For member companies also name, registration number, address and field of activity, and the name, email and job title of the contact person and representatives.\n- **Enquiries:** name, email and the content of the message.\n\n## Why\n\n- To process membership applications and keep a register of members, as required by Article 5 of the Articles of Association.\n- To give notice of the Annual General Meeting and other meetings, and to collect membership fees.\n- To reply to enquiries.\n- To send newsletters and event announcements – only if you have specifically agreed. You may withdraw consent at any time.\n\nProcessing is based on contract (membership of the Society), the Society's legitimate interest in replying to enquiries and, for newsletters, consent.\n\n## Who has access\n\nOnly the board of the Society. Data is never sold or passed to third parties. The website is hosted by Cloudflare, which processes data on the Society's behalf as a processor. The database is located in Western Europe.\n\n## How long\n\nMember data is kept for as long as the membership lasts and deleted no later than 12 months after resignation or rejection of an application, unless the law requires otherwise (e.g. accounting records). Enquiries are deleted once answered and no longer needed, at the latest after 12 months.\n\n## Cookies and analytics\n\nThe website does not use tracking cookies. Any analytics used are cookie-free and do not identify individuals. Spam protection on forms (Cloudflare Turnstile) checks whether a visitor is human without collecting data for marketing. The website's admin area uses a single necessary sign-in cookie for board members.\n\n## Your rights\n\nYou have the right to access, rectify or erase your data, to object to processing and to data portability. Contact info@icelandbhutan.is. You may also lodge a complaint with the Icelandic Data Protection Authority (Persónuvernd, personuvernd.is).",
@@ -462,6 +482,9 @@ export const PAGE_META: Record<keyof typeof PAGE_DEFAULTS, { label: string; rout
 
 /** Íslensk heiti reita í stjórnborði. Reitir sem ekki eru hér fá heiti úr lyklinum. */
 export const FIELD_LABELS: Record<string, string> = {
+  headImage: 'Mynd efst á síðu (valfrjálst)',
+  whyImageIS: 'Mynd frá Íslandi',
+  whyImageBT: 'Mynd frá Bútan',
   eyebrow: 'Yfirlína (litlir hástafir)',
   title: 'Fyrirsögn',
   lead: 'Inngangur',
