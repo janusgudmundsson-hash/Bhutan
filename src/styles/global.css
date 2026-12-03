@@ -161,5 +161,5 @@ img { max-width: 100%; height: auto; display: block; }
 }
 
 /* Fáni-rönd */
-.flagbar { height: 5px; background: linear-gradient(90deg, var(--navy) 0 50%, var(--gold) 50% 100%); }
+.flagbar { height: 4px; background: var(--gold); }
 .btn-sm { padding: 0.5rem 1rem; font-size: 0.9rem; white-space: nowrap; }

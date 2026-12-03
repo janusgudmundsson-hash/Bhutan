@@ -70,7 +70,7 @@ const year = new Date().getFullYear();
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={url(lang, 'home')} aria-label={siteName}>
-          <Logo size={46} />
+          <Logo size={46} variant="reverse" />
           <span class="brand-text">
             <span class="brand-name">{siteName}</span>
             <span class="brand-sub">{lang === 'is' ? SITE.name.en : SITE.name.is}</span>
@@ -194,30 +194,28 @@ const year = new Date().getFullYear();
 <style>
   .site-header {
     position: sticky; top: 0; z-index: 50;
-    background: color-mix(in srgb, var(--bg) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(10px);
-    border-bottom: 1px solid var(--line);
+    background: var(--navy); color: #fff;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
   }
   .header-inner { display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; }
-  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: var(--ink); margin-right: auto; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: #fff; margin-right: auto; min-width: 0; }
   .brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
   .brand-name { font-family: var(--font-serif); font-weight: 600; font-size: 1.08rem; }
-  .brand-sub { font-size: 0.78rem; color: var(--muted); }
+  .brand-sub { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 0.15rem; }
   @media (max-width: 380px) { .brand-sub { display: none; } }
 
   .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.15rem; }
   .site-nav ul a {
-    display: block; padding: 0.5rem 0.65rem; border-radius: 8px; color: var(--ink);
+    display: block; padding: 0.5rem 0.65rem; border-radius: 8px; color: rgb(255 255 255 / 0.92);
     text-decoration: none; font-weight: 500; font-size: 0.95rem; white-space: nowrap;
   }
-  .site-nav ul a:hover { background: var(--surface-2); }
-  .site-nav ul a[aria-current='page'] { color: var(--accent); }
+  .site-nav ul a:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+  .site-nav ul a[aria-current='page'] { color: var(--gold); }
   .nav-actions { display: flex; align-items: center; gap: 0.75rem; }
-  .lang-switch { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .lang { padding: 0.3rem 0.65rem; font-size: 0.8rem; font-weight: 600; text-decoration: none; color: var(--muted); }
-  .lang.current { background: var(--navy); color: #fff; }
-  @media (prefers-color-scheme: dark) { .lang.current { background: var(--gold); color: var(--night); } }
-  a.lang:hover { background: var(--surface-2); color: var(--ink); }
+  .lang-switch { display: flex; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 999px; overflow: hidden; }
+  .lang { padding: 0.3rem 0.65rem; font-size: 0.8rem; font-weight: 600; text-decoration: none; color: rgb(255 255 255 / 0.75); }
+  .lang.current { background: #fff; color: var(--navy); }
+  a.lang:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
   :global(.btn-sm) { padding: 0.5rem 1rem; font-size: 0.9rem; white-space: nowrap; }
 
   .menu-btn { display: none; }
@@ -228,7 +226,7 @@ const year = new Date().getFullYear();
   @media (max-width: 1180px) {
     .menu-btn {
       display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem;
-      border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer;
+      border: 1px solid rgb(255 255 255 / 0.3); border-radius: 10px; background: transparent; color: #fff; cursor: pointer;
     }
     .menu-icon, .menu-icon::before, .menu-icon::after {
       display: block; width: 18px; height: 2px; background: currentColor; border-radius: 2px; position: relative; transition: transform 0.2s;
@@ -242,12 +240,12 @@ const year = new Date().getFullYear();
 
     .site-nav {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
-      background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.75rem 1rem 1.25rem;
+      background: var(--navy); border-bottom: 3px solid var(--gold); padding: 0.75rem 1rem 1.25rem;
       box-shadow: var(--shadow); max-height: calc(100dvh - 4.5rem); overflow-y: auto;
     }
     .site-nav.open { display: block; }
     .site-nav ul { flex-direction: column; }
-    .site-nav ul a { padding: 0.8rem 0.5rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+    .site-nav ul a { padding: 0.8rem 0.5rem; font-size: 1.05rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); border-radius: 0; }
     .nav-actions { margin-top: 1rem; justify-content: space-between; }
   }
 
