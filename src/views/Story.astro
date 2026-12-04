@@ -36,9 +36,10 @@ const load = async (list: Block[]): Promise<Part[]> => {
   return parts;
 };
 const head = c.headImage ? await getMedia(Astro, c.headImage) : null;
+const box = c.box && c.box.items.length ? { ...c.box, m: c.box.image ? await getMedia(Astro, c.box.image) : null } : null;
 const sections = [
-  { title: c.journeyTitle, blocks: await load(c.journey) },
-  { title: c.lavaTitle, blocks: await load(c.lava) },
+  { title: c.journeyTitle, blocks: await load(c.journey), boxAt: -1 },
+  { title: c.lavaTitle, blocks: await load(c.lava), boxAt: box ? Number(c.box.after) - 1 : -1 },
 ];
 ---
 
@@ -69,7 +70,7 @@ const sections = [
         sections.map((s) => (
           <section>
             <h2>{s.title}</h2>
-            {s.blocks.map((b) => (
+            {s.blocks.map((b, i) => (
               <>
                 {b.float && (
                   <figure class:list={['inline', b.float.side]}>
@@ -80,6 +81,21 @@ const sections = [
                   </figure>
                 )}
                 <Fragment set:html={markdown(b.text)} />
+                {i === s.boxAt && box && (
+                  <aside class="factbox">
+                    {box.m && (
+                      <a class="fb-photo" href={`/media/${box.m.id}`} target="_blank" rel="noopener">
+                        <img src={`/media/${box.m.id}`} alt={box.name} width={box.m.width ?? undefined} height={box.m.height ?? undefined} loading="lazy" decoding="async" />
+                        <span class="by">{credit(box.m.credit)}</span>
+                      </a>
+                    )}
+                    <div>
+                      <p class="fb-label">{box.label}</p>
+                      <h3 class="fb-name">{box.name}</h3>
+                      <ul>{box.items.map((x) => <li>{x}</li>)}</ul>
+                    </div>
+                  </aside>
+                )}
                 {b.row && (
                   <div class:list={['row', `n${b.row.length}`]}>
                     {b.row.map((r) => (
@@ -135,5 +151,14 @@ const sections = [
     .inline.left { margin-left: -5rem; }
   }
 
+  .factbox { clear: both; display: grid; gap: 1.25rem; margin: 1.75rem 0 2rem; padding: 1.4rem 1.5rem; background: var(--surface-2); border-top: 4px solid var(--gold); border-radius: 0 0 var(--radius) var(--radius); font-size: 0.95rem; line-height: 1.55; }
+  @media (min-width: 600px) { .factbox { grid-template-columns: 11rem 1fr; align-items: start; } }
+  .fb-photo { display: block; text-decoration: none; }
+  .fb-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 35% 20%; border-radius: 8px; }
+  .fb-label { margin: 0 0 0.2rem !important; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+  .fb-name { margin: 0 0 0.6rem; font-size: 1.3rem; }
+  .factbox ul { margin: 0; padding-left: 1.1rem; }
+  .factbox li { margin-bottom: 0.35rem; }
+  .factbox li::marker { color: var(--gold); }
   .closing { clear: both; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--gold); font-family: var(--font-serif); font-size: clamp(1.25rem, 2.5vw, 1.55rem); line-height: 1.35; color: var(--ink); }
 </style>
