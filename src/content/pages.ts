@@ -198,47 +198,25 @@ export const PAGE_DEFAULTS = {
         'Með vináttu, samtali og markvissu samstarfi leggjum við grunn að varanlegum tengslum Íslands og Bútans.',
       ],
       journeyTitle: 'Upphaf sameiginlegrar vegferðar',
-      journey: `Saga okkar á rætur að rekja til vináttu þeirra Ngawang Gyeltshen og Janusar Guðmundssonar, sem leiddi til þess að okkur var boðið að sækja alþjóðlegu ráðstefnuna Asia Visionary Summit. Ráðstefnan var haldin í fyrsta sinn í Bútan dagana 6.–8. nóvember 2026 undir verndarvæng konungs Bútans.
-
-Í ferðinni hlotnaðist okkur sá mikli heiður að hitta konung Bútans, forsætisráðherra landsins, ráðherra og aðra framámenn í stjórnsýslu og atvinnulífi.
-
-Það var þó landið sjálft sem hafði hvað djúpstæðust áhrif á okkur. Við féllum fyrir náttúrufegurð Bútans, hlýju og gestrisni þjóðarinnar, ríkum menningararfi hennar og þeirri hugmyndafræði sem býr að baki vergri þjóðarhamingju (e. Gross National Happiness), þar sem velferð fólks, varðveisla menningararfs og samhljómur við náttúruna eru höfð að leiðarljósi við framþróun samfélagsins.
-
-Heillaðir af því sem við upplifðum og þeim fjölmörgu tækifærum sem við sáum til samstarfs þjóðanna ákváðum við, Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson og Ngawang Gyeltshen, að stofna Íslensk-bútanska félagið. Félagið var formlega stofnað í Reykjavík þann 25. nóvember 2026.`,
-      journeyPhotos: [
-        { image: '8fe70d1fda440adc8c0a8baa52560134', caption: 'Á Asia Visionary Summit með Ngawang Gyeltshen og starfsfólki prótókolls' },
-        { image: '59c710323945528d95d7d6ad103a00f5', caption: 'Konungur Bútans skoðar bók frá Íslandi með Janusi Arn Guðmundssyni, Valgeiri Guðmundi Magnússyni og Þengli Björnssyni' },
-        { image: 'd9f533d5fa157d9b620fa1a990bf1767', caption: 'Á fundi með H.E. Lyonchhen Dasho Tshering Tobgay, forsætisráðherra Bútans' },
+      journey: [
+        { text: 'Saga okkar á rætur að rekja til vináttu þeirra Ngawang Gyeltshen og Janusar Guðmundssonar, sem leiddi til þess að okkur var boðið að sækja alþjóðlegu ráðstefnuna Asia Visionary Summit. Ráðstefnan var haldin í fyrsta sinn í Bútan dagana 6.–8. nóvember 2026 undir verndarvæng konungs Bútans.', image: '8fe70d1fda440adc8c0a8baa52560134', caption: 'Á Asia Visionary Summit með Ngawang Gyeltshen og starfsfólki prótókolls' },
+        { text: 'Í ferðinni hlotnaðist okkur sá mikli heiður að hitta konung Bútans, forsætisráðherra landsins, ráðherra og aðra framámenn í stjórnsýslu og atvinnulífi.', image: 'd9f533d5fa157d9b620fa1a990bf1767', caption: 'Á fundi með H.E. Lyonchhen Dasho Tshering Tobgay, forsætisráðherra Bútans' },
+        { text: 'Það var þó landið sjálft sem hafði hvað djúpstæðust áhrif á okkur. Við féllum fyrir náttúrufegurð Bútans, hlýju og gestrisni þjóðarinnar, ríkum menningararfi hennar og þeirri hugmyndafræði sem býr að baki vergri þjóðarhamingju (e. Gross National Happiness), þar sem velferð fólks, varðveisla menningararfs og samhljómur við náttúruna eru höfð að leiðarljósi við framþróun samfélagsins.', image: '387e70a1079788b98182af4c5172c8ec', caption: 'Punakha Dzong við ána Mo Chhu' },
+        { text: 'Heillaðir af því sem við upplifðum og þeim fjölmörgu tækifærum sem við sáum til samstarfs þjóðanna ákváðum við, Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson og Ngawang Gyeltshen, að stofna Íslensk-bútanska félagið. Félagið var formlega stofnað í Reykjavík þann 25. nóvember 2026.', image: '59c710323945528d95d7d6ad103a00f5', caption: 'Konungur Bútans skoðar bók frá Íslandi með Janusi Arn Guðmundssyni, Valgeiri Guðmundi Magnússyni og Þengli Björnssyni' },
       ],
       lavaTitle: 'Brot úr Íslandi – tákn um frið',
-      lavaPhotos: [
-        { image: '685865948a18a685a5441e14e0128df2', caption: 'Arna Arnardóttir (Arna Stjarna), gullsmiður hjá Meba í Kringlunni, merkti hraunsteinana' },
-        { image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'Hraunsteinarnir þrír með merkiplötum' },
-        { image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'Hraunsteinn frá Grindavík með merkiplötu' },
-        { image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'Merkiplöturnar þrjár: „A piece of Iceland – volcanic lava from Grindavík“' },
-        { image: '58bf2095f34bbcde5dd86e6ef7b45401', caption: 'Valgeir Guðmundur Magnússon tekur hraunsteininn upp úr töskunni' },
-        { image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Íslenskur hraunmoli afhentur að gjöf' },
-        { image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Gjafir frá Íslandi afhentar konungi Bútans' },
+      lava: [
+        { text: 'Ein eftirminnilegasta saga ferðarinnar tengist óvenjulegri gjöf: íslenskum hraunsteinum.', image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'Hraunsteinarnir þrír með merkiplötum' },
+        { text: 'Í aðdraganda ferðarinnar fengum við leyfi Náttúrufræðistofnunar til að taka með okkur hraunsteina frá Svartsengi á Reykjanesskaga sem táknrænar vináttugjafir. Við fengum Örnu Arnardóttur gullsmið (Örnu Stjörnu) til að merkja steinana og gefa gjöfunum þannig persónulegan blæ íslensks handverks.', image: '685865948a18a685a5441e14e0128df2', caption: 'Arna Arnardóttir (Arna Stjarna), gullsmiður hjá Meba í Kringlunni, merkti hraunsteinana' },
+        { text: 'Tveir hraunsteinar voru færðir meðlimum konungsfjölskyldunnar að gjöf, þar á meðal konungi Bútans, sem einnig tók við gjöfinni *Peace of Iceland* frá Bláa Lóninu.', image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Gjafir frá Íslandi afhentar konungi Bútans' },
+        { text: 'Þriðji hraunsteinninn átti hins vegar eftir að rata á óvæntan og einstakan stað.', image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'Hraunsteinn frá Grindavík með merkiplötu' },
+        { text: 'Í kjölfar fundar Ngawang Gyeltshen með virtum andlegum lærimeistara innan búddismans var hraunsteinninn færður að gjöf til hofs sem nú er í byggingu í austurhluta Bútans. Hofið er helgað Gesar konungi af Ling, hinum goðsagnakennda stríðskonungi Himalajafjalla, sem samkvæmt búddískri trúarhefð öðlaðist andlega uppljómun.', image: '58bf2095f34bbcde5dd86e6ef7b45401', caption: 'Valgeir Guðmundur Magnússon tekur hraunsteininn upp úr töskunni' },
+        { text: 'Þar verður íslenska hraunið innsiglað í hofinu til frambúðar og verður þannig hluti af andlegum arfi þess.', image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Íslenskur hraunmoli afhentur að gjöf' },
+        { text: 'Lítið brot úr Íslandi mun því varðveitast í Himalajafjöllum um ókomnar kynslóðir, löngu eftir að okkar eigin vegferð lýkur.', image: '', caption: '' },
+        { text: 'Þrír Íslendingar, afkomendur víkinga, fluttu þrjá hraunsteina frá Íslandi til konungsríkisins Bútans. Tveir voru færðir konungsfjölskyldunni að gjöf en sá þriðji fann sér heimili í helgu búddísku hofi.', image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'Merkiplöturnar þrjár: „A piece of Iceland – volcanic lava from Grindavík“' },
+        { text: 'Frá landi víkinganna til lands þrumudrekans, frá íslenskum eldfjöllum til helgra fjalla Himalaja, mætast sögur þjóðanna, ekki á vígvellinum heldur í anda friðar og vináttu.', image: '', caption: '' },
+        { text: 'Í heimi sem of oft er sundraður af átökum minna þessir íslensku hraunsteinar okkur á að vinátta þekkir engin landamæri. Þótt þúsundir kílómetra skilji þjóðirnar að geta þær sameinast um lífsgildi, metnað og vonir um betri framtíð.', image: '', caption: '' },
       ],
-      lava: `Ein eftirminnilegasta saga ferðarinnar tengist óvenjulegri gjöf: íslenskum hraunsteinum.
-
-Í aðdraganda ferðarinnar fengum við leyfi Náttúrufræðistofnunar til að taka með okkur hraunsteina frá Svartsengi á Reykjanesskaga sem táknrænar vináttugjafir. Við fengum Örnu Arnardóttur gullsmið (Örnu Stjörnu) til að merkja steinana og gefa gjöfunum þannig persónulegan blæ íslensks handverks.
-
-Tveir hraunsteinar voru færðir meðlimum konungsfjölskyldunnar að gjöf, þar á meðal konungi Bútans, sem einnig tók við gjöfinni *Peace of Iceland* frá Bláa Lóninu.
-
-Þriðji hraunsteinninn átti hins vegar eftir að rata á óvæntan og einstakan stað.
-
-Í kjölfar fundar Ngawang Gyeltshen með búddískum meistara var steinninn færður að gjöf til hofs sem nú er í byggingu í austurhluta Bútans. Hofið er helgað Gesar konungi af Ling, hinum goðsagnakennda og upplýsta stríðskonungi Himalajafjalla.
-
-Þar verður íslenska hraunið innsiglað í hofinu til frambúðar og verður þannig hluti af andlegum arfi þess.
-
-Lítið brot úr Íslandi mun því varðveitast í Himalajafjöllum um ókomnar kynslóðir, löngu eftir að okkar eigin vegferð lýkur.
-
-Þrír Íslendingar, afkomendur víkinga, fluttu þrjá hraunsteina frá Íslandi til konungsríkisins Bútans. Tveir voru færðir konungsfjölskyldunni að gjöf en sá þriðji fann sér heimili í helgu búddísku hofi.
-
-Frá landi víkinganna til lands þrumudrekans, frá íslenskum eldfjöllum til helgra fjalla Himalaja, mætast sögur þjóðanna, ekki á vígvellinum heldur í anda friðar og vináttu.
-
-Í heimi sem of oft er sundraður af átökum minna þessir íslensku hraunsteinar okkur á að vinátta þekkir engin landamæri. Þótt þúsundir kílómetra skilji þjóðirnar að geta þær sameinast um lífsgildi, metnað og vonir um betri framtíð.`,
       closing: 'Það sem hófst með persónulegri vináttu hefur orðið að sameiginlegri framtíðarsýn.',
     },
     en: {
@@ -250,47 +228,25 @@ Frá landi víkinganna til lands þrumudrekans, frá íslenskum eldfjöllum til 
         'Through friendship, dialogue and meaningful cooperation, we are laying the foundations for a lasting partnership between Iceland and Bhutan.',
       ],
       journeyTitle: 'The beginning of a shared journey',
-      journey: `At the heart of our story is a friendship between Ngawang Gyeltshen and Janus Guðmundsson, which opened the door to an invitation to the inaugural Asia Visionary Summit, held in Bhutan from 6 to 8 November 2026 under the royal patronage of His Majesty the King of Bhutan.
-
-During our time in Bhutan, we had the honour of meeting His Majesty the King, the Prime Minister, government ministers and distinguished leaders from across Bhutanese society and the business community.
-
-But it was Bhutan itself that left the deepest impression on us. We were captivated by the beauty of the country, the warmth and generosity of its people, its rich cultural heritage and its philosophy of Gross National Happiness, a remarkable vision of progress that places human well-being and harmony with nature at its heart.
-
-Inspired by these experiences and recognising the immense potential for cooperation between our two nations, Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson and Ngawang Gyeltshen came together to establish the Iceland–Bhutan Society, formally founded in Reykjavík on 25 November 2026.`,
-      journeyPhotos: [
-        { image: '8fe70d1fda440adc8c0a8baa52560134', caption: 'At the Asia Visionary Summit with Ngawang Gyeltshen and protocol officers' },
-        { image: '59c710323945528d95d7d6ad103a00f5', caption: 'His Majesty the King of Bhutan looking at a book from Iceland with Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon and Þengill Björnsson' },
-        { image: 'd9f533d5fa157d9b620fa1a990bf1767', caption: 'Meeting H.E. Lyonchhen Dasho Tshering Tobgay, Prime Minister of the Kingdom of Bhutan' },
+      journey: [
+        { text: 'At the heart of our story is a friendship between Ngawang Gyeltshen and Janus Guðmundsson, which opened the door to an invitation to the inaugural Asia Visionary Summit, held in Bhutan from 6 to 8 November 2026 under the royal patronage of His Majesty the King of Bhutan.', image: '8fe70d1fda440adc8c0a8baa52560134', caption: 'At the Asia Visionary Summit with Ngawang Gyeltshen and protocol officers' },
+        { text: 'During our time in Bhutan, we had the honour of meeting His Majesty the King, the Prime Minister, government ministers and distinguished leaders from across Bhutanese society and the business community.', image: 'd9f533d5fa157d9b620fa1a990bf1767', caption: 'Meeting H.E. Lyonchhen Dasho Tshering Tobgay, Prime Minister of the Kingdom of Bhutan' },
+        { text: 'But it was Bhutan itself that left the deepest impression on us. We were captivated by the beauty of the country, the warmth and generosity of its people, its rich cultural heritage and its philosophy of Gross National Happiness, a remarkable vision of progress that places human well-being and harmony with nature at its heart.', image: '387e70a1079788b98182af4c5172c8ec', caption: 'Punakha Dzong on the Mo Chhu river' },
+        { text: 'Inspired by these experiences and recognising the immense potential for cooperation between our two nations, Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson and Ngawang Gyeltshen came together to establish the Iceland–Bhutan Society, formally founded in Reykjavík on 25 November 2026.', image: '59c710323945528d95d7d6ad103a00f5', caption: 'His Majesty the King of Bhutan looking at a book from Iceland with Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon and Þengill Björnsson' },
       ],
       lavaTitle: 'A piece of Iceland, a symbol of peace',
-      lavaPhotos: [
-        { image: '685865948a18a685a5441e14e0128df2', caption: 'Goldsmith Arna Arnardóttir (Arna Stjarna) of Meba in Kringlan marked the stones' },
-        { image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'The three pieces of lava with their engraved plaques' },
-        { image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'A piece of lava from Grindavík with its engraved plaque' },
-        { image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'The three engraved plaques: “A piece of Iceland – volcanic lava from Grindavík”' },
-        { image: '58bf2095f34bbcde5dd86e6ef7b45401', caption: 'Valgeir Guðmundur Magnússon taking the piece of lava out of its case' },
-        { image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Presenting a piece of Icelandic lava as a gift' },
-        { image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Presenting gifts from Iceland to His Majesty the King of Bhutan' },
+      lava: [
+        { text: 'Some of the most meaningful moments of our journey were connected to a rather unusual gift: pieces of Icelandic volcanic lava.', image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'The three pieces of lava with their engraved plaques' },
+        { text: 'With permission from the Icelandic Institute of Natural History, we collected lava from Svartsengi on the Reykjanes Peninsula. Icelandic goldsmith Arna Arnardóttir (Arna Stjarna) was entrusted with marking the stones, bringing a personal touch of Icelandic craftsmanship to these symbolic gifts.', image: '685865948a18a685a5441e14e0128df2', caption: 'Goldsmith Arna Arnardóttir (Arna Stjarna) of Meba in Kringlan marked the stones' },
+        { text: 'Two pieces were presented to members of the Bhutanese Royal Family, including His Majesty the King, who also received *Peace of Iceland* from the Blue Lagoon.', image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Presenting gifts from Iceland to His Majesty the King of Bhutan' },
+        { text: 'The third piece, however, was destined for an extraordinary journey of its own.', image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'A piece of lava from Grindavík with its engraved plaque' },
+        { text: 'Following a meeting between Ngawang Gyeltshen and a respected Buddhist spiritual master, the lava was presented as a gift to a temple under construction in eastern Bhutan. The temple is dedicated to King Gesar of Ling, the legendary warrior king of the Himalayas who, according to Buddhist tradition, attained spiritual enlightenment.', image: '58bf2095f34bbcde5dd86e6ef7b45401', caption: 'Valgeir Guðmundur Magnússon taking the piece of lava out of its case' },
+        { text: 'There, the Icelandic lava will be permanently sealed within the sacred temple, becoming an enduring part of its spiritual heritage.', image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Presenting a piece of Icelandic lava as a gift' },
+        { text: 'A small piece of Iceland will remain in the Himalayas for generations to come, long after our own journey has ended.', image: '', caption: '' },
+        { text: 'Three Icelanders, carrying the heritage of the Vikings, brought three pieces of volcanic lava to the Kingdom of Bhutan. Two were offered to the Royal Family, and the third found its home in a sacred Buddhist temple.', image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'The three engraved plaques: “A piece of Iceland – volcanic lava from Grindavík”' },
+        { text: 'From the land of the Vikings to the land of the Thunder Dragon, from the volcanic landscapes of Iceland to the sacred mountains of the Himalayas, our histories meet not through war, but through peace and friendship.', image: '', caption: '' },
+        { text: 'In a world too often divided by conflict, this small gesture serves as a powerful reminder that friendship knows no borders, and that even nations separated by thousands of kilometres can find common ground in their values, aspirations and hopes for the future.', image: '', caption: '' },
       ],
-      lava: `Some of the most meaningful moments of our journey were connected to a rather unusual gift: pieces of Icelandic volcanic lava.
-
-With permission from the Icelandic Institute of Natural History, we collected lava from Svartsengi on the Reykjanes Peninsula. Icelandic goldsmith Arna Arnardóttir (Arna Stjarna) was entrusted with marking the stones, bringing a personal touch of Icelandic craftsmanship to these symbolic gifts.
-
-Two pieces were presented to members of the Bhutanese Royal Family, including His Majesty the King, who also received *Peace of Iceland* from the Blue Lagoon.
-
-The third piece, however, was destined for an extraordinary journey of its own.
-
-Following an unexpected encounter between Ngawang Gyeltshen and a Buddhist master, the lava found its way to a temple under construction in eastern Bhutan, dedicated to King Gesar of Ling, the legendary enlightened warrior king of the Himalayas.
-
-There, the Icelandic lava will be permanently sealed within the sacred temple, becoming an enduring part of its spiritual heritage.
-
-A small piece of Iceland will remain in the Himalayas for generations to come, long after our own journey has ended.
-
-Three Icelanders, carrying the heritage of the Vikings, brought three pieces of volcanic lava to the Kingdom of Bhutan. Two were offered to the Royal Family, and the third found its home in a sacred Buddhist temple.
-
-From the land of the Vikings to the land of the Thunder Dragon, from the volcanic landscapes of Iceland to the sacred mountains of the Himalayas, our histories meet not through war, but through peace and friendship.
-
-In a world too often divided by conflict, this small gesture serves as a powerful reminder that friendship knows no borders, and that even nations separated by thousands of kilometres can find common ground in their values, aspirations and hopes for the future.`,
       closing: 'What began as a personal friendship has become a shared vision for the future.',
     },
   },
@@ -627,11 +583,10 @@ export const FIELD_LABELS: Record<string, string> = {
   storyImage: 'Sagan okkar: mynd',
   intro: 'Inngangur',
   journeyTitle: 'Fyrirsögn: Ferðalagið',
-  journey: 'Texti: Ferðalagið',
-  journeyPhotos: 'Myndir: Ferðalagið',
+  journey: 'Ferðalagið: efnisgreinar og myndir',
   lavaTitle: 'Fyrirsögn: Hraunið',
-  lava: 'Texti: Hraunið',
-  lavaPhotos: 'Myndir: Hraunið',
+  lava: 'Hraunið: efnisgreinar og myndir',
+  text: 'Texti',
   closing: 'Lokasetning',
   image: 'Mynd',
   caption: 'Myndatexti',
