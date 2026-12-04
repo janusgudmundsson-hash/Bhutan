@@ -9,7 +9,7 @@ const { lang } = Astro.props;
 const c = await getPage(Astro, 'story', lang);
 
 type Block = { text: string; image: string; caption: string };
-const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ') : s) || '';
+const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ').replace(/\baðsend$/i, 'supplied') : s) || '';
 // Myndir við langar efnisgreinar fljóta til hliðar; myndir við stuttar efnisgreinar
 // raðast saman í röð undir textanum svo þær fjarlægist ekki það sem þær eiga við.
 const FLOAT_MIN = 330;
