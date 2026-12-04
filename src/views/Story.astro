@@ -10,30 +10,13 @@ const c = await getPage(Astro, 'story', lang);
 
 type Block = { text: string; image: string; caption: string };
 const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ').replace(/\baðsend$/i, 'supplied') : s) || '';
-// Myndir við langar efnisgreinar fljóta til hliðar; myndir við stuttar efnisgreinar
-// raðast saman í röð undir textanum svo þær fjarlægist ekki það sem þær eiga við.
-const FLOAT_MIN = 330;
+// Allar myndir fljóta til skiptis hægra og vinstra megin í lesmálinu (tímaritsumbrot).
 type Pic = Block & { m: MediaMeta };
-type Part = { text: string; float?: Pic & { side: string }; row?: Pic[] };
+type Part = { text: string; float?: Pic & { side: string } };
+let side = 0;
 const load = async (list: Block[]): Promise<Part[]> => {
   const pics = await Promise.all(list.map(async (b) => ({ ...b, m: b.image ? await getMedia(Astro, b.image) : null })));
-  const parts: Part[] = [];
-  let side = 0;
-  let row: Pic[] = [];
-  pics.forEach((b, i) => {
-    const part: Part = { text: b.text };
-    if (b.m) {
-      const pic = b as Pic;
-      const plain = b.text.replace(/[*_]/g, '');
-      if (plain.length >= FLOAT_MIN && row.length === 0 && !parts.at(-1)?.float) part.float = { ...pic, side: side++ % 2 ? 'left' : 'right' };
-      else row.push(pic);
-    }
-    const next = pics[i + 1];
-    const nextJoins = next?.m && next.text.replace(/[*_]/g, '').length < FLOAT_MIN;
-    if (row.length && (!nextJoins || row.length === 3)) { part.row = row; row = []; }
-    parts.push(part);
-  });
-  return parts;
+  return pics.map((b) => (b.m ? { text: b.text, float: { ...(b as Pic), side: side++ % 2 ? 'left' : 'right' } } : { text: b.text }));
 };
 const head = c.headImage ? await getMedia(Astro, c.headImage) : null;
 const box = c.box && c.box.items.length ? { ...c.box, m: c.box.image ? await getMedia(Astro, c.box.image) : null } : null;
@@ -96,24 +79,17 @@ const sections = [
                     </div>
                   </aside>
                 )}
-                {b.row && (
-                  <div class:list={['row', `n${b.row.length}`]}>
-                    {b.row.map((r) => (
-                      <figure>
-                        <a href={`/media/${r.m.id}`} target="_blank" rel="noopener">
-                          <img src={`/media/${r.m.id}`} alt={r.caption} width={r.m.width ?? undefined} height={r.m.height ?? undefined} loading="lazy" decoding="async" />
-                        </a>
-                        <figcaption>{r.caption}<span class="by">{credit(r.m.credit)}</span></figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                )}
               </>
             ))}
           </section>
         ))
       }
       <p class="closing">{c.closing}</p>
+      <div class="emblem">
+        <img src="/brand/raven-reverse.png" alt="" width="96" height="96" loading="lazy" />
+        <p class="em-tag">{lang === 'en' ? <>Small nations,<br />great ambitions</> : <>Stórhugur<br />smárra þjóða</>}</p>
+        <p class="em-name">Iceland–Bhutan Society</p>
+      </div>
     </article>
   </div>
 </Base>
@@ -129,26 +105,18 @@ const sections = [
   .article h2 { margin-top: 3rem; clear: both; }
   .article :global(p) { margin: 0 0 1.1rem; }
 
-  .inline, .row figure { margin: 0.35rem 0 1.25rem; }
-  .row { clear: both; display: grid; gap: 1rem; margin: 1.5rem 0 1.75rem; }
-  .row figure { margin: 0; }
-  .row img { aspect-ratio: 3 / 2; object-fit: cover; }
-  @media (min-width: 600px) { .row.n2 { grid-template-columns: 1fr 1fr; } .row.n3 { grid-template-columns: repeat(3, 1fr); } }
-  @media (min-width: 1100px) { .row.n2, .row.n3 { margin-inline: -5rem; } }
-  .inline img, .row img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); transition: opacity 0.15s; }
-  .inline a:hover img, .row a:hover img, .hero-shot a:hover img { opacity: 0.9; }
-  figcaption { font-size: 0.85rem; line-height: 1.45; color: var(--ink); margin-top: 0.45rem; }
-  .by { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
+  .inline { margin: 0.35rem 0 1.25rem; }
+  .inline img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--surface-2); transition: opacity 0.15s; }
+  .inline a:hover img, .hero-shot a:hover img { opacity: 0.9; }
+  figcaption { font-size: 0.8rem; line-height: 1.4; color: var(--muted); margin-top: 0.4rem; }
+  .by { display: block; font-size: 0.72rem; color: var(--muted); opacity: 0.85; margin-top: 0.1rem; }
+  .hero-shot .by { margin-top: 0.4rem; }
 
-  @media (min-width: 760px) {
-    .inline { width: 40%; }
-    .inline img { aspect-ratio: 3 / 2; object-fit: cover; }
-    .inline.right { float: right; clear: both; margin-left: 1.75rem; }
-    .inline.left { float: left; clear: both; margin-right: 1.75rem; }
-  }
-  @media (min-width: 1100px) {
-    .inline.right { margin-right: -5rem; }
-    .inline.left { margin-left: -5rem; }
+  @media (min-width: 700px) {
+    .inline { width: 38%; }
+    .inline img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .inline.right { float: right; clear: both; margin-left: 1.6rem; }
+    .inline.left { float: left; clear: both; margin-right: 1.6rem; }
   }
 
   .factbox { clear: both; display: grid; gap: 1.25rem; margin: 1.75rem 0 2rem; padding: 1.4rem 1.5rem; background: var(--surface-2); border-top: 4px solid var(--gold); border-radius: 0 0 var(--radius) var(--radius); font-size: 0.95rem; line-height: 1.55; }
@@ -160,5 +128,9 @@ const sections = [
   .factbox ul { margin: 0; padding-left: 1.1rem; }
   .factbox li { margin-bottom: 0.35rem; }
   .factbox li::marker { color: var(--gold); }
+  .emblem { clear: both; margin: 3rem auto 0; max-width: 20rem; aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--navy); color: #fff; padding: 2rem 1.5rem; }
+  .emblem img { width: 5.5rem; height: auto; }
+  .emblem .em-tag { margin: 1.4rem 0 1.1rem !important; font-family: var(--font-serif); font-size: 1.55rem; line-height: 1.3; color: #fff; }
+  .emblem .em-name { margin: 0 !important; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
   .closing { clear: both; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--gold); font-family: var(--font-serif); font-size: clamp(1.25rem, 2.5vw, 1.55rem); line-height: 1.35; color: var(--ink); }
 </style>
