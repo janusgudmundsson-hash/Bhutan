@@ -55,7 +55,7 @@ const lavaPhotos = await load(c.lavaPhotos);
     <div class="wrap narrow">
       <h2>{c.lavaTitle}</h2>
     </div>
-    <div class="wrap shots two">
+    <div class="wrap shots">
       {lavaPhotos.map((p) => (
         <figure>
           <a href={`/media/${p.image}`} target="_blank" rel="noopener"><img src={`/media/${p.image}`} alt={p.caption} width={p.m!.width ?? undefined} height={p.m!.height ?? undefined} loading="lazy" decoding="async" /></a>

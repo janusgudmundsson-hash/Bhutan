@@ -212,6 +212,10 @@ Heillaðir af því sem við upplifðum og þeim fjölmörgu tækifærum sem vi�
       ],
       lavaTitle: 'Brot úr Íslandi – tákn um frið',
       lavaPhotos: [
+        { image: '685865948a18a685a5441e14e0128df2', caption: 'Arna Arnardóttir (Arna Stjarna), gullsmiður hjá Meba í Kringlunni, merkti hraunsteinana' },
+        { image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'Hraunsteinarnir þrír með merkiplötum' },
+        { image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'Hraunsteinn frá Grindavík með merkiplötu' },
+        { image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'Merkiplöturnar þrjár: „A piece of Iceland – volcanic lava from Grindavík“' },
         { image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Íslenskur hraunmoli afhentur að gjöf' },
         { image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Gjafir frá Íslandi afhentar konungi Bútans' },
       ],
@@ -259,6 +263,10 @@ Inspired by these experiences and recognising the immense potential for cooperat
       ],
       lavaTitle: 'A piece of Iceland, a symbol of peace',
       lavaPhotos: [
+        { image: '685865948a18a685a5441e14e0128df2', caption: 'Goldsmith Arna Arnardóttir (Arna Stjarna) of Meba in Kringlan marked the stones' },
+        { image: '6e9fbfd25e8725ddd8b5870329c4fffa', caption: 'The three pieces of lava with their engraved plaques' },
+        { image: '6a87dc93b56cd55d50ffd8125e2691ee', caption: 'A piece of lava from Grindavík with its engraved plaque' },
+        { image: '9ea9c5b8d023c7f030e3a5b6d87f4f26', caption: 'The three engraved plaques: “A piece of Iceland – volcanic lava from Grindavík”' },
         { image: 'd57b27dab4d76efd1613707a0791937b', caption: 'Presenting a piece of Icelandic lava as a gift' },
         { image: '35830b17cd85f05cc3ce2a320bc8060e', caption: 'Presenting gifts from Iceland to His Majesty the King of Bhutan' },
       ],
