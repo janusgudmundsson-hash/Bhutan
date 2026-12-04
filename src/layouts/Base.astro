@@ -37,7 +37,7 @@ const nav: { key: RouteKey; label: string }[] = [
   { key: 'contact', label: t.nav.contact },
 ];
 const isActive = (k: RouteKey) =>
-  route === k || (k === 'about' && (route === 'board' || route === 'bylaws'));
+  route === k || (k === 'about' && (route === 'board' || route === 'bylaws' || route === 'story'));
 const year = new Date().getFullYear();
 ---
 
@@ -152,6 +152,7 @@ const year = new Date().getFullYear();
         <div>
           <ul class="footer-links">
             <li><a href={url(lang, 'about')}>{t.nav.about}</a></li>
+            <li><a href={url(lang, 'story')}>{t.footer.story}</a></li>
             <li><a href={url(lang, 'board')}>{t.nav.board}</a></li>
             <li><a href={url(lang, 'bylaws')}>{t.footer.bylaws}</a></li>
             <li><a href={url(lang, 'join')}>{t.join}</a></li>

@@ -26,6 +26,7 @@ export const PAGE_DEFAULTS = {
         email: 'Netfang',
         privacy: 'Persónuverndarstefna',
         bylaws: 'Samþykktir',
+        story: 'Sagan okkar',
         follow: 'Fylgdu okkur',
       },
       readMore: 'Lesa meira',
@@ -69,6 +70,7 @@ export const PAGE_DEFAULTS = {
         email: 'Email',
         privacy: 'Privacy policy',
         bylaws: 'Articles of Association',
+        story: 'Our story',
         follow: 'Follow us',
       },
       readMore: 'Read more',
@@ -98,6 +100,14 @@ export const PAGE_DEFAULTS = {
       title: 'Stórhugur smárra þjóða',
       lead: 'Íslensk-bútanska félagið vinnur að því að efla tengsl Íslands og Bútans og skapa ný tækifæri til samstarfs. Sérstök áhersla er lögð á viðskipti, menntun og menningu í þeirri viðleitni að efla vináttu milli þjóðanna.',
       cta2: 'Um félagið',
+      storyEyebrow: 'Sagan okkar',
+      storyTitle: 'Við byggjum brýr milli Íslands og Bútans',
+      story: [
+        'Það sem hófst með heimsókn til Bútans hefur vaxið í sameiginlegan metnað til að byggja upp varanleg tengsl milli tveggja þjóða sem eiga margt sameiginlegt og hafa margt fram að færa hvor annarri.',
+        'Með vináttu, samtali og markvissu samstarfi leggjum við grunn að traustu samstarfi Íslands og Bútans.',
+      ],
+      storyLink: 'Lesa söguna okkar',
+      storyImage: '54ea2df1002fab4f7d9ad3f88f138dc9',
       whyTitle: 'Margt sameinar þjóðirnar',
       why: [
         'Þótt meira en 8.000 kílómetrar skilji Ísland og Bútan að eiga þjóðirnar margt sameiginlegt. Báðar eru fámennar, búa í nágrenni stórvelda og hafa varðveitt tungu sína, menningu og sérkenni. Náttúran hefur mótað sögu þeirra og líf íbúanna og bæði löndin framleiða nær allt rafmagn sitt úr endurnýjanlegum orkugjöfum.',
@@ -124,6 +134,14 @@ export const PAGE_DEFAULTS = {
       title: 'Small nations, great ambitions',
       lead: 'The Iceland–Bhutan Society works to strengthen ties between Iceland and Bhutan and create new opportunities for cooperation, with a particular focus on business, education and culture as a way to deepen friendship between the two nations.',
       cta2: 'About the Society',
+      storyEyebrow: 'Our story',
+      storyTitle: 'Building bridges between Iceland and Bhutan',
+      story: [
+        'What began with a visit to Bhutan has grown into a shared ambition to build lasting ties between two nations with much in common and much to offer one another.',
+        'Through friendship, dialogue and meaningful cooperation, we are laying the foundations for a lasting partnership between Iceland and Bhutan.',
+      ],
+      storyLink: 'Read our story',
+      storyImage: '54ea2df1002fab4f7d9ad3f88f138dc9',
       whyTitle: 'What brings us together',
       why: [
         'More than 8,000 kilometres separate Iceland and Bhutan, yet the two nations have much in common. Both are small nations living alongside great powers, and both have preserved their languages, cultures and identities. Nature has shaped their history and the lives of their people, and both countries generate almost all their electricity from renewable sources.',
@@ -168,6 +186,78 @@ export const PAGE_DEFAULTS = {
       membershipText: 'Membership is open to individuals who support the Society\'s purpose, as well as companies, institutions and other organisations as member companies. The board may also appoint honorary members.',
       more: 'More',
       langs: ['in Icelandic', 'in English', 'in Dzongkha, the national language of Bhutan'],
+    },
+  },
+  story: {
+    is: {
+      headImage: '54ea2df1002fab4f7d9ad3f88f138dc9',
+      eyebrow: 'Sagan okkar',
+      title: 'Við byggjum brýr milli Íslands og Bútans',
+      lead: 'Það sem hófst með heimsókn til Bútans hefur vaxið í sameiginlegan metnað til að byggja upp varanleg tengsl milli tveggja þjóða sem eiga margt sameiginlegt og hafa margt fram að færa hvor annarri.',
+      body: `## Ferðalagið okkar
+
+Saga okkar hófst með vináttu Ngawang Gyeltshen og Janusar Arnar Guðmundssonar, sem leiddi til þess að okkur var boðið á Asia Visionary Summit í Bútan í nóvember 2026.
+
+Í heimsókninni hlotnaðist okkur sá einstaki heiður að hitta hans hátign konung Bútans, meðlimi konungsfjölskyldunnar, forystufólk þjóðarinnar og fulltrúa atvinnulífsins í Bútan.
+
+Við heilluðumst af Bútan, fólkinu, einstakri gestrisni þess og hugmyndafræðinni um verga þjóðarhamingju, framtíðarsýn þar sem velferð fólks, menningararfur og samhljómur við náttúruna eru í forgrunni.
+
+Innblásnir af þessari reynslu og tækifærunum til samstarfs milli þjóðanna ákváðu Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson og Ngawang Gyeltshen að stofna Íslensk-bútanska félagið.
+
+## Brot af Íslandi, tákn friðar
+
+Áður en við héldum til Bútans fengum við leyfi Náttúrufræðistofnunar til að taka með okkur hraunmola úr Svartsengi á Reykjanesskaga sem táknrænar vináttugjafir. Við fengum Örnu Arnardóttur gullsmið (Arna Stjarna) til að merkja steinana og ljá gjöfunum þannig persónulegt handbragð íslensks handverks.
+
+Tveir molar voru afhentir meðlimum konungsfjölskyldu Bútans, þar á meðal hans hátign konunginum, sem fékk einnig *Peace of Iceland* frá Bláa lóninu.
+
+Þriðji hraunmolinn fann sér óvæntan og djúpt merkingarbæran áfangastað.`,
+      image2: 'd57b27dab4d76efd1613707a0791937b',
+      body2: `Fyrir tilstilli einstakra kynna Ngawang Gyeltshen og búddísks meistara var síðasti molinn gefinn hofi sem verið er að reisa í austurhluta Bútans og helgað er Gesar konungi af Ling, hinum goðsagnakennda upplýsta stríðskonungi Himalajafjalla.
+
+Þar verður íslenska hraunið varanlega innsiglað í hofinu og verður hluti af andlegum arfi þess. Lítið brot af Íslandi mun þannig dvelja í Himalajafjöllum um ókomnar kynslóðir, varanlegt tákn friðar, vináttu og tengsla þjóðanna.
+
+Þrír Íslendingar, arftakar víkinganna, fluttu þrjá hraunmola til Bútans. Tveir voru færðir konungsfjölskyldunni en sá þriðji fann sér heimili í helgu búddahofi.
+
+Frá landi víkinganna til lands þrumudrekans, frá eldfjallalandslagi Norður-Atlantshafsins til helgra fjalla Himalaja, mætast sögur okkar ekki í stríði heldur í friði og vináttu.
+
+Í heimi sem of oft er sundraður af átökum eru þessir íslensku hraunmolar orðnir tákn vináttu, gagnkvæmrar virðingar og þeirra varanlegu tengsla sem geta sameinað tvær þjóðir, hversu langt sem er á milli þeirra.
+
+**Það sem hófst sem persónuleg vinátta er orðið sameiginleg framtíðarsýn.**`,
+    },
+    en: {
+      headImage: '54ea2df1002fab4f7d9ad3f88f138dc9',
+      eyebrow: 'Our story',
+      title: 'Building bridges between Iceland and Bhutan',
+      lead: 'What began with a visit to Bhutan has grown into a shared ambition to build lasting ties between two nations with much in common and much to offer one another.',
+      body: `## Our journey
+
+Our story began with a friendship between Ngawang Gyeltshen and Janus Arn Guðmundsson, which led to an invitation to attend the Asia Visionary Summit in Bhutan in November 2026.
+
+During our visit, we had the extraordinary privilege of meeting His Majesty the King of Bhutan, members of the Royal Family, national leaders and representatives of Bhutan’s business community.
+
+We fell in love with Bhutan, its people, its remarkable hospitality and its philosophy of Gross National Happiness, a vision of progress that places human well-being, cultural heritage and harmony with nature at its heart.
+
+Inspired by these experiences and the opportunities for cooperation between our nations, Janus Arn Guðmundsson, Valgeir Guðmundur Magnússon, Þengill Björnsson and Ngawang Gyeltshen decided to establish the Iceland–Bhutan Society.
+
+## A piece of Iceland, a symbol of peace
+
+Before travelling to Bhutan, we obtained permission from the Icelandic Institute of Natural History to bring pieces of volcanic lava from Svartsengi on the Reykjanes Peninsula as symbolic gifts of friendship. We entrusted Icelandic goldsmith Arna Arnardóttir (Arna Stjarna) with the task of marking the stones, adding a personal touch of Icelandic craftsmanship to these gifts.
+
+Two pieces were presented to members of the Bhutanese Royal Family, including His Majesty the King, who also received *Peace of Iceland* from the Blue Lagoon.
+
+The third piece of lava found an unexpected and deeply meaningful destination.`,
+      image2: 'd57b27dab4d76efd1613707a0791937b',
+      body2: `Through a remarkable encounter between Ngawang Gyeltshen and a Buddhist master, the final piece of lava was offered to a temple being built in eastern Bhutan, dedicated to King Gesar of Ling, the legendary enlightened warrior king of the Himalayas.
+
+There, the Icelandic lava will be permanently sealed within the sacred temple, becoming an enduring part of its spiritual heritage. A small piece of Iceland will thus remain in the Himalayas for generations to come, a lasting symbol of peace, friendship and the bond between our two nations.
+
+Three Icelanders, carrying the heritage of the Vikings, brought three pieces of volcanic lava to Bhutan. Two were offered to the Royal Family, while the third found its home in a sacred Buddhist temple.
+
+From the land of the Vikings to the land of the Thunder Dragon, from the volcanic landscapes of the North Atlantic to the sacred mountains of the Himalayas, our histories meet not through war, but through peace and friendship.
+
+In a world too often divided by conflict, these pieces of Icelandic lava have become a symbol of friendship, mutual respect and the enduring bonds that can unite two nations, however far apart they may be.
+
+**What began as a personal friendship has become a shared vision for the future.**`,
     },
   },
   board: {
@@ -473,6 +563,7 @@ export const PAGE_META: Record<keyof typeof PAGE_DEFAULTS, { label: string; rout
   common: { label: 'Valmynd, hnappar og fótur' },
   home: { label: 'Forsíða', route: 'home' },
   about: { label: 'Um félagið', route: 'about' },
+  story: { label: 'Sagan okkar', route: 'story' },
   board: { label: 'Stjórn', route: 'board' },
   bylaws: { label: 'Samþykktir', route: 'bylaws' },
   focus: { label: 'Áherslusvið', route: 'focus' },
@@ -494,7 +585,14 @@ export const FIELD_LABELS: Record<string, string> = {
   lead: 'Inngangur',
   body: 'Meginmál',
   cta2: 'Texti á seinni hnappi',
-  whyTitle: 'Fyrirsögn: Langt á milli',
+  whyTitle: 'Fyrirsögn: Margt sameinar',
+  storyEyebrow: 'Sagan okkar: yfirlína',
+  storyTitle: 'Sagan okkar: fyrirsögn',
+  story: 'Sagan okkar: málsgreinar',
+  storyLink: 'Sagan okkar: texti á tengli',
+  storyImage: 'Sagan okkar: mynd',
+  image2: 'Mynd í miðjum texta',
+  body2: 'Meginmál, seinni hluti',
   why: 'Málsgreinar',
   stats: 'Tölur',
   n: 'Tala',

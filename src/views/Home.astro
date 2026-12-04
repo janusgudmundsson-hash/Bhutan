@@ -59,6 +59,18 @@ const c = await getPage(Astro, 'home', lang);
     </div>
   </section>
 
+  <section class="section section-alt">
+    <div class="wrap story">
+      <div class="story-text">
+        <p class="eyebrow">{c.storyEyebrow}</p>
+        <h2>{c.storyTitle}</h2>
+        {c.story.map((p) => <p>{p}</p>)}
+        <p><a class="story-link" href={url(lang, 'story')}>{c.storyLink} →</a></p>
+      </div>
+      {c.storyImage && <Photo id={c.storyImage} lang={lang} class="story-photo" />}
+    </div>
+  </section>
+
   <section class="section">
     <div class="wrap why">
       <div>
@@ -205,6 +217,12 @@ const c = await getPage(Astro, 'home', lang);
   .hero .btn-ghost { color: var(--navy); }
   .names { margin-top: 1.5rem; font-size: 0.85rem; color: #4f5d6b; }
 
+  .story { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 900px) { .story { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .story-text p:not(.eyebrow) { font-size: 1.08rem; }
+  .story-text .eyebrow { color: var(--accent); }
+  .story-link { font-weight: 700; }
+  .story :global(.story-photo) { aspect-ratio: 4 / 3; }
   .duo { display: grid; gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
   @media (min-width: 700px) { .duo { grid-template-columns: 1fr 1fr; } }
   .duo :global(.duo-photo) { aspect-ratio: 4 / 3; }

@@ -15,6 +15,7 @@ import News from '../../views/News.astro';
 import NewsArticle from '../../views/NewsArticle.astro';
 import Contact from '../../views/Contact.astro';
 import Privacy from '../../views/Privacy.astro';
+import Story from '../../views/Story.astro';
 
 const lang = Astro.params.lang as Lang;
 if (!LOCALES.includes(lang)) return new Response(null, { status: 404 });
@@ -31,7 +32,7 @@ if (!route) return new Response(null, { status: 404 });
 
 const views = {
   home: Home, about: About, board: Board, bylaws: Bylaws, focus: Focus, countries: Countries,
-  join: Join, events: Events, news: News, contact: Contact, privacy: Privacy,
+  join: Join, events: Events, news: News, contact: Contact, privacy: Privacy, story: Story,
 } as const;
 const View = views[route];
 ---

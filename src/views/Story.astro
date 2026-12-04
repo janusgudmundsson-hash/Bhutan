@@ -1,0 +1,27 @@
+---
+import { getPage, markdown } from '../../server/content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Photo from '../components/Photo.astro';
+import { type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = await getPage(Astro, 'story', lang);
+---
+
+<Base lang={lang} route="story" title={c.eyebrow} description={c.lead}>
+  <PageHead eyebrow={c.eyebrow} title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
+  <div class="section story">
+    <article class="wrap prose">
+      <Fragment set:html={markdown(c.body)} />
+      {c.image2 && <Photo id={c.image2} lang={lang} class="story-photo" />}
+      <Fragment set:html={markdown(c.body2)} />
+    </article>
+  </div>
+</Base>
+
+<style>
+  .story :global(.story-photo) { margin: 2rem 0; aspect-ratio: 3 / 2; }
+  .story :global(p:last-child strong) { font-family: var(--font-serif); font-weight: 500; font-size: 1.2rem; }
+</style>

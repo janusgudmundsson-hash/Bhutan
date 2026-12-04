@@ -17,6 +17,7 @@ export const ROUTES = {
   about: { is: 'um-felagid', en: 'about' },
   board: { is: 'um-felagid/stjorn', en: 'about/board' },
   bylaws: { is: 'um-felagid/samthykktir', en: 'about/articles-of-association' },
+  story: { is: 'um-felagid/sagan-okkar', en: 'about/our-story' },
   focus: { is: 'aherslusvid', en: 'focus-areas' },
   countries: { is: 'island-og-butan', en: 'iceland-and-bhutan' },
   join: { is: 'gerast-felagi', en: 'join' },
