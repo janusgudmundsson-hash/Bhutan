@@ -59,18 +59,6 @@ const c = await getPage(Astro, 'home', lang);
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="wrap story">
-      <div class="story-text">
-        <p class="eyebrow">{c.storyEyebrow}</p>
-        <h2>{c.storyTitle}</h2>
-        {c.story.map((p) => <p>{p}</p>)}
-        <p><a class="story-link" href={url(lang, 'story')}>{c.storyLink} →</a></p>
-      </div>
-      {c.storyImage && <Photo id={c.storyImage} lang={lang} class="story-photo" />}
-    </div>
-  </section>
-
   <section class="section">
     <div class="wrap why">
       <div>
@@ -90,6 +78,20 @@ const c = await getPage(Astro, 'home', lang);
         </div>
       )
     }
+  </section>
+
+  <section class="section story-sec">
+    <div class="wrap">
+      <div class="story">
+        <div class="story-text">
+          <p class="eyebrow">{c.storyEyebrow}</p>
+          <h2><a href={url(lang, 'story')}>{c.storyTitle}</a></h2>
+          {c.story.map((p) => <p>{p}</p>)}
+          <p><a class="story-link" href={url(lang, 'story')}>{c.storyLink} →</a></p>
+        </div>
+        {c.storyImage && <a class="story-img" href={url(lang, 'story')} tabindex="-1" aria-hidden="true"><Photo id={c.storyImage} lang={lang} class="story-photo" /></a>}
+      </div>
+    </div>
   </section>
 
   <section class="section section-alt">
@@ -217,8 +219,13 @@ const c = await getPage(Astro, 'home', lang);
   .hero .btn-ghost { color: var(--navy); }
   .names { margin-top: 1.5rem; font-size: 0.85rem; color: #4f5d6b; }
 
-  .story { display: grid; gap: 2rem; align-items: center; }
+  .story-sec { padding-top: 0; }
+  .story { display: grid; gap: 2rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2.5rem); box-shadow: var(--shadow); }
   @media (min-width: 900px) { .story { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .story h2 a { color: var(--ink); text-decoration: none; }
+  .story h2 a:hover { color: var(--accent); }
+  .story-img { display: block; }
+  .story-img:hover :global(img) { opacity: 0.92; }
   .story-text p:not(.eyebrow) { font-size: 1.08rem; }
   .story-text .eyebrow { color: var(--accent); }
   .story-link { font-weight: 700; }

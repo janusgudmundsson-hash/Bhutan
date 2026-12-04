@@ -1,27 +1,89 @@
 ---
-import { getPage, markdown } from '../../server/content';
+import { getPage, getMedia, markdown } from '../../server/content';
 import Base from '../layouts/Base.astro';
-import PageHead from '../components/PageHead.astro';
-import Photo from '../components/Photo.astro';
 import { type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = await getPage(Astro, 'story', lang);
+
+type Shot = { image: string; caption: string };
+const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ') : s) || '';
+const load = async (list: Shot[]) =>
+  (await Promise.all(list.map(async (p) => ({ ...p, m: await getMedia(Astro, p.image) })))).filter((p) => p.m);
+const head = c.headImage ? await getMedia(Astro, c.headImage) : null;
+const journeyPhotos = await load(c.journeyPhotos);
+const lavaPhotos = await load(c.lavaPhotos);
 ---
 
-<Base lang={lang} route="story" title={c.eyebrow} description={c.lead}>
-  <PageHead eyebrow={c.eyebrow} title={c.title} lead={c.lead} image={c.headImage} lang={lang} />
+<Base lang={lang} route="story" title={c.eyebrow} description={c.intro[0]}>
+  <header class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">{c.eyebrow}</p>
+      <h1>{c.title}</h1>
+    </div>
+    {
+      head && (
+        <div class="wrap">
+          <figure class="hero-shot">
+            <a href={`/media/${head.id}`} target="_blank" rel="noopener">
+              <img src={`/media/${head.id}`} alt={(lang === 'en' ? head.alt_en || head.alt_is : head.alt_is) ?? ''} width={head.width ?? undefined} height={head.height ?? undefined} fetchpriority="high" />
+            </a>
+            {head.credit && <figcaption class="by">{credit(head.credit)}</figcaption>}
+          </figure>
+        </div>
+      )
+    }
+  </header>
+
   <div class="section story">
-    <article class="wrap prose">
-      <Fragment set:html={markdown(c.body)} />
-      {c.image2 && <Photo id={c.image2} lang={lang} class="story-photo" />}
-      <Fragment set:html={markdown(c.body2)} />
-    </article>
+    <div class="wrap narrow">
+      {c.intro.map((p) => <p class="lead">{p}</p>)}
+
+      <h2>{c.journeyTitle}</h2>
+      <div class="prose" set:html={markdown(c.journey)} />
+    </div>
+    <div class="wrap shots">
+      {journeyPhotos.map((p) => (
+        <figure>
+          <a href={`/media/${p.image}`} target="_blank" rel="noopener"><img src={`/media/${p.image}`} alt={p.caption} width={p.m!.width ?? undefined} height={p.m!.height ?? undefined} loading="lazy" decoding="async" /></a>
+          <figcaption>{p.caption}<span class="by">{credit(p.m!.credit)}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="wrap narrow">
+      <h2>{c.lavaTitle}</h2>
+    </div>
+    <div class="wrap shots two">
+      {lavaPhotos.map((p) => (
+        <figure>
+          <a href={`/media/${p.image}`} target="_blank" rel="noopener"><img src={`/media/${p.image}`} alt={p.caption} width={p.m!.width ?? undefined} height={p.m!.height ?? undefined} loading="lazy" decoding="async" /></a>
+          <figcaption>{p.caption}<span class="by">{credit(p.m!.credit)}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="wrap narrow">
+      <div class="prose" set:html={markdown(c.lava)} />
+      <p class="closing">{c.closing}</p>
+    </div>
   </div>
 </Base>
 
 <style>
-  .story :global(.story-photo) { margin: 2rem 0; aspect-ratio: 3 / 2; }
-  .story :global(p:last-child strong) { font-family: var(--font-serif); font-weight: 500; font-size: 1.2rem; }
+  .hero-shot { margin: clamp(1.5rem, 3vw, 2.25rem) 0 0; }
+  .hero-shot img { display: block; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: center 30%; border-radius: var(--radius); background: var(--surface-2); }
+  @media (max-width: 700px) { .hero-shot img { aspect-ratio: 4 / 3; } }
+  .narrow { max-width: 46rem; }
+  .story h2 { margin-top: 3rem; }
+  .story .lead { margin-top: 0; }
+  .shots { display: grid; gap: 1.25rem; margin-top: 2rem; max-width: 64rem; }
+  @media (min-width: 700px) { .shots { grid-template-columns: repeat(3, 1fr); } .shots.two { grid-template-columns: repeat(2, 1fr); } }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); background: var(--surface-2); transition: opacity 0.15s; }
+  .shots a:hover img, .hero-shot a:hover img { opacity: 0.9; }
+  figcaption { font-size: 0.9rem; color: var(--ink); margin-top: 0.45rem; line-height: 1.45; }
+  .by { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+  .shots.two + .narrow .prose { margin-top: 2rem; }
+  .closing { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 2px solid var(--gold); font-family: var(--font-serif); font-size: clamp(1.25rem, 2.5vw, 1.55rem); line-height: 1.35; color: var(--ink); }
 </style>
