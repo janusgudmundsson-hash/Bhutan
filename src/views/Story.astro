@@ -10,34 +10,20 @@ const c = await getPage(Astro, 'story', lang);
 
 type Block = { text: string; image: string; caption: string };
 const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ').replace(/\baðsend$/i, 'supplied') : s) || '';
-// Allar myndir fljóta í lesmálinu (tímaritsumbrot). Hliðin víxlast þegar textinn hefur
-// náð niður fyrir fyrri mynd; annars raðast myndin beint undir fyrri mynd sömu megin svo
-// hvorki myndist eyður né þröngur dálkur á milli tveggja mynda.
+// Allar myndir fljóta í lesmálinu til skiptis hægra og vinstra megin (tímaritsumbrot).
+// Efnisgrein með mynd byrjar alltaf jafnfætis myndinni sinni.
 type Pic = Block & { m: MediaMeta };
 type Part = { text: string; float?: Pic & { side: string } };
-const FLOAT_H = 265; // áætluð hæð myndar + myndatexta (px) við 38% breidd
-const textH = (t: string) => Math.ceil(t.replace(/[*_]/g, '').length / 58) * 28.8 + 18;
-let lastSide = 'left';
-const load = async (list: Block[], boxAt = -1): Promise<Part[]> => {
+let n = 0;
+const load = async (list: Block[]): Promise<Part[]> => {
   const pics = await Promise.all(list.map(async (b) => ({ ...b, m: b.image ? await getMedia(Astro, b.image) : null })));
-  let overhang = 0;
-  return pics.map((b, i) => {
-    const part: Part = { text: b.text };
-    if (b.m) {
-      if (overhang <= 0) { lastSide = lastSide === 'left' ? 'right' : 'left'; overhang = FLOAT_H; }
-      else overhang += FLOAT_H;
-      part.float = { ...(b as Pic), side: lastSide };
-    }
-    overhang -= textH(b.text);
-    if (i === boxAt) overhang = 0;
-    return part;
-  });
+  return pics.map((b) => (b.m ? { text: b.text, float: { ...(b as Pic), side: n++ % 2 ? 'left' : 'right' } } : { text: b.text }));
 };
 const head = c.headImage ? await getMedia(Astro, c.headImage) : null;
 const box = c.box && c.box.items.length ? { ...c.box, m: c.box.image ? await getMedia(Astro, c.box.image) : null } : null;
 const sections = [
   { title: c.journeyTitle, blocks: await load(c.journey), boxAt: -1 },
-  { title: c.lavaTitle, blocks: await load(c.lava, box ? Number(c.box.after) - 1 : -1), boxAt: box ? Number(c.box.after) - 1 : -1 },
+  { title: c.lavaTitle, blocks: await load(c.lava), boxAt: box ? Number(c.box.after) - 1 : -1 },
 ];
 ---
 
@@ -70,6 +56,7 @@ const sections = [
             <h2>{s.title}</h2>
             {s.blocks.map((b, i) => (
               <>
+                <div class:list={['para', b.float && 'with-pic']}>
                 {b.float && (
                   <figure class:list={['inline', b.float.side]}>
                     <a href={`/media/${b.float.m.id}`} target="_blank" rel="noopener">
@@ -79,6 +66,7 @@ const sections = [
                   </figure>
                 )}
                 <Fragment set:html={markdown(b.text)} />
+                </div>
                 {i === s.boxAt && box && (
                   <aside class="factbox">
                     {box.m && (
@@ -120,7 +108,8 @@ const sections = [
   .article h2 { margin-top: 3rem; clear: both; }
   .article :global(p) { margin: 0 0 1.1rem; }
 
-  .inline { margin: 0.35rem 0 1.25rem; }
+  .with-pic { clear: both; }
+  .inline { margin: 0.35rem 0 1.1rem; }
   .inline img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--surface-2); transition: opacity 0.15s; }
   .inline a:hover img, .hero-shot a:hover img { opacity: 0.9; }
   figcaption { font-size: 0.8rem; line-height: 1.4; color: var(--muted); margin-top: 0.4rem; }
@@ -130,8 +119,8 @@ const sections = [
   @media (min-width: 700px) {
     .inline { width: 38%; }
     .inline img { aspect-ratio: 3 / 2; object-fit: cover; }
-    .inline.right { float: right; clear: right; margin-left: 1.6rem; }
-    .inline.left { float: left; clear: left; margin-right: 1.6rem; }
+    .inline.right { float: right; clear: both; margin-left: 1.6rem; }
+    .inline.left { float: left; clear: both; margin-right: 1.6rem; }
   }
 
   .factbox { clear: both; display: grid; gap: 1.25rem; margin: 1.75rem 0 2rem; padding: 1.4rem 1.5rem; background: var(--surface-2); border-top: 4px solid var(--gold); border-radius: 0 0 var(--radius) var(--radius); font-size: 0.95rem; line-height: 1.55; }
