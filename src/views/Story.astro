@@ -10,14 +10,30 @@ const c = await getPage(Astro, 'story', lang);
 
 type Block = { text: string; image: string; caption: string };
 const credit = (s: string | null | undefined) => (s && lang === 'en' ? s.replace(/^Ljósmynd:\s*/i, 'Photo: ') : s) || '';
-const load = async (list: Block[]) => {
-  let n = 0;
-  return Promise.all(
-    list.map(async (b) => {
-      const m: MediaMeta | null = b.image ? await getMedia(Astro, b.image) : null;
-      return { ...b, m, side: m ? (n++ % 2 === 0 ? 'right' : 'left') : '' };
-    }),
-  );
+// Myndir við langar efnisgreinar fljóta til hliðar; myndir við stuttar efnisgreinar
+// raðast saman í röð undir textanum svo þær fjarlægist ekki það sem þær eiga við.
+const FLOAT_MIN = 330;
+type Pic = Block & { m: MediaMeta };
+type Part = { text: string; float?: Pic & { side: string }; row?: Pic[] };
+const load = async (list: Block[]): Promise<Part[]> => {
+  const pics = await Promise.all(list.map(async (b) => ({ ...b, m: b.image ? await getMedia(Astro, b.image) : null })));
+  const parts: Part[] = [];
+  let side = 0;
+  let row: Pic[] = [];
+  pics.forEach((b, i) => {
+    const part: Part = { text: b.text };
+    if (b.m) {
+      const pic = b as Pic;
+      const plain = b.text.replace(/[*_]/g, '');
+      if (plain.length >= FLOAT_MIN && row.length === 0 && !parts.at(-1)?.float) part.float = { ...pic, side: side++ % 2 ? 'left' : 'right' };
+      else row.push(pic);
+    }
+    const next = pics[i + 1];
+    const nextJoins = next?.m && next.text.replace(/[*_]/g, '').length < FLOAT_MIN;
+    if (row.length && (!nextJoins || row.length === 3)) { part.row = row; row = []; }
+    parts.push(part);
+  });
+  return parts;
 };
 const head = c.headImage ? await getMedia(Astro, c.headImage) : null;
 const sections = [
@@ -55,18 +71,27 @@ const sections = [
             <h2>{s.title}</h2>
             {s.blocks.map((b) => (
               <>
-                {b.m && (
-                  <figure class:list={['inline', b.side]}>
-                    <a href={`/media/${b.m.id}`} target="_blank" rel="noopener">
-                      <img src={`/media/${b.m.id}`} alt={b.caption} width={b.m.width ?? undefined} height={b.m.height ?? undefined} loading="lazy" decoding="async" />
+                {b.float && (
+                  <figure class:list={['inline', b.float.side]}>
+                    <a href={`/media/${b.float.m.id}`} target="_blank" rel="noopener">
+                      <img src={`/media/${b.float.m.id}`} alt={b.float.caption} width={b.float.m.width ?? undefined} height={b.float.m.height ?? undefined} loading="lazy" decoding="async" />
                     </a>
-                    <figcaption>
-                      {b.caption}
-                      <span class="by">{credit(b.m.credit)}</span>
-                    </figcaption>
+                    <figcaption>{b.float.caption}<span class="by">{credit(b.float.m.credit)}</span></figcaption>
                   </figure>
                 )}
                 <Fragment set:html={markdown(b.text)} />
+                {b.row && (
+                  <div class:list={['row', `n${b.row.length}`]}>
+                    {b.row.map((r) => (
+                      <figure>
+                        <a href={`/media/${r.m.id}`} target="_blank" rel="noopener">
+                          <img src={`/media/${r.m.id}`} alt={r.caption} width={r.m.width ?? undefined} height={r.m.height ?? undefined} loading="lazy" decoding="async" />
+                        </a>
+                        <figcaption>{r.caption}<span class="by">{credit(r.m.credit)}</span></figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
               </>
             ))}
           </section>
@@ -88,9 +113,14 @@ const sections = [
   .article h2 { margin-top: 3rem; clear: both; }
   .article :global(p) { margin: 0 0 1.1rem; }
 
-  .inline { margin: 0.35rem 0 1.25rem; }
-  .inline img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); transition: opacity 0.15s; }
-  .inline a:hover img, .hero-shot a:hover img { opacity: 0.9; }
+  .inline, .row figure { margin: 0.35rem 0 1.25rem; }
+  .row { clear: both; display: grid; gap: 1rem; margin: 1.5rem 0 1.75rem; }
+  .row figure { margin: 0; }
+  .row img { aspect-ratio: 3 / 2; object-fit: cover; }
+  @media (min-width: 600px) { .row.n2 { grid-template-columns: 1fr 1fr; } .row.n3 { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .row.n2, .row.n3 { margin-inline: -5rem; } }
+  .inline img, .row img { display: block; width: 100%; height: auto; border-radius: 10px; background: var(--surface-2); transition: opacity 0.15s; }
+  .inline a:hover img, .row a:hover img, .hero-shot a:hover img { opacity: 0.9; }
   figcaption { font-size: 0.85rem; line-height: 1.45; color: var(--ink); margin-top: 0.45rem; }
   .by { display: block; font-size: 0.74rem; color: var(--muted); margin-top: 0.15rem; }
 
